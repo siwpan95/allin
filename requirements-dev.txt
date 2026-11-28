@@ -72,4 +72,8 @@ pip-audit>=2.7
 # 缺它时全部报 "No module named allin_governance" —— CI 上实测过一次
 # （2026-11-25，三个 job 全红，28 项失败，根因就是 .venv 没装它）。
 # 版本 pin 到 README 自述的当前版本，换版本时两处一起改（check_readme_refs 会核对）。
-allin-governance==2.5.10
+# 消费形态（2026-11-29 定调：本包只服务 allin）：
+#   部署/新机/CI —— 用下面这条已发布版本（索引上的基线，可复现）；
+#   本机开发    —— `pip install -e ../allin-governance`，源码领先时**不要**改这一行；
+#                  发版后把基线抬到新版本号。两边都是 2.x 同一套判据，不存在两份实现。
+allin-governance==2.5.11
