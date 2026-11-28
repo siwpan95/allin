@@ -52,7 +52,21 @@ import tempfile
 try:
     from allin_governance._gatesuite.runtime import docs_contract  # noqa: E402
 except ImportError:
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "governance", "runtime"))
+    # 回退顺序：仓内旧副本 → 同工作区的公共核源码（repos/allin-governance）。
+    # 2026-11-29 实测：裸 clone 时前者不存在，门禁直接 ModuleNotFoundError；
+    # 判据其实一直住在公共核里，这里补上第二个落点。
+    _here = os.path.dirname(os.path.abspath(__file__))
+    _cands = [
+        os.path.join(_here, "governance", "runtime"),
+        os.path.join(_here, "..", "..", "..", "allin-governance",
+                     "src", "allin_governance", "_gatesuite", "runtime"),
+    ]
+    for _c in _cands:
+        if os.path.isdir(_c) and os.path.isfile(os.path.join(_c, "docs_contract.py")):
+            sys.path.insert(0, _c)
+            break
+    else:
+        raise SystemExit("docs_contract 不可用：装 allin-governance 或补齐公共核源码路径")
     import docs_contract  # noqa: E402
 
 EXIT_OK, EXIT_FAIL, EXIT_USAGE, EXIT_ENV = 0, 1, 2, 3

@@ -4,7 +4,7 @@
 > **怎么用**：想找东西先在这里搜；**不要**靠翻目录。找"规矩"看 `规范/`，找"现在的值"看 `事实源/`，找"当时怎么发生的"看 `记录/`。
 > **谁保证它不过期**：`python tools/gate/docs_index.py`（判据 D1–D19）——文件没登记、登记没文件、规范缺头部、规范名带日期、分类错位、ASCII 别名缺失、交接卷断号、计划闭环、事实源留痕、**本行自述份数与实际不符**，任一条都报红。
 > **分类判据与命名规则**：见 [`规范/SPEC-005-文档枢纽契约.md`](规范/SPEC-005-文档枢纽契约.md)。
-> **时点** 2026-11-25 ｜ **覆盖** 根 4 + 规范 21 + 事实源 30 + 记录 91 = **146 份**（不含 `md/` 历史树 232 篇）
+> **时点** 2026-11-29 ｜ **覆盖** 根 4 + 规范 21 + 事实源 30 + 记录 92 = **147 份**（不含 `md/` 历史树 232 篇）
 > ⚠ **本行份数由门禁 D8 逐次核对**：改完文档忘了改这里的数字会直接报红（2026-09-28 曾出现「头部写 51 / 实际 49」）。
 
 | 类别 | 目录 | ASCII 别名 | 是什么 | 可变性 |
@@ -104,7 +104,7 @@
 | FACT-20 | [runtime_defaults.json](事实源/runtime_defaults.json) | 2026-11-11 | **运行时超时默认值结构化权威源**（机器可读、零第三方依赖）：`unit=seconds` + key→正整数秒；由 `tools/runtime_defaults.py` 统一读取，消费方为首批 8 处 + venv_security 9 处 subprocess/urlopen 超时（值不变，仅换字面量为 `timeout(key)`） | `tools/runtime_defaults.py` · `tools/gate/runtime_defaults_check.py`（审计 M-10 / P2 #20） |
 | FACT-21 | [registry分类词表.md](事实源/registry分类词表.md) | 2026-11-13 | **registry `category` 受控枚举唯一事实源**（机器可读孪生 = `platform/registry/categories.yaml`）：13 类（`game`/`engine`/`ai`/`content`/`media`/`music`/`player`/`crawler`/`tool`/`automation`/`platform`/`prototype`/`unclassified`）+ 类型优先的归类判据 + 本轮 19 条重分类清单 + 与 `build_batch.mjs` 的已知耦合 + 借鉴记账（Wikipedia CC BY-SA 4.0 / GitHub Topics） | `platform/registry/projects/*.yaml` 的 `category` 字段 · 与 [工具分类索引](事实源/工具分类索引.md)（人向七类）、[组合分级决策索引](事实源/组合分级决策索引.md)（决策层）三者分层 |
 
-## 四、记录（`记录/`，91 份，**只增不改，不作为约束**）
+## 四、记录（`记录/`，92 份，**只增不改，不作为约束**）
 
 ### 4.1 交接（逐轮事实流水，按月分卷）
 
@@ -243,6 +243,7 @@
 | REC-TE-02 | [ET 会话记录样例（portalProxy）](记录/测试/ET会话记录样例_portalProxy_2026-11-08.md) | 以门户代理联调为对象的会话记录填写样例 |
 | REC-TE-03 | [周期演练台账模板](记录/测试/周期演练台账模板_2026-11-08.md) | 按月登记备份恢复、门禁复验等周期演练结果的台账骨架 |
 | REC-TE-04 | [探索性测试章程模板](记录/测试/探索性测试章程模板_2026-11-08.md) | 章程、范围、启发式与风险清单的空白模板 |
+| REC-ML-01 | [月账草稿 · 2026-11（DESKTOP-8RSV60V）](记录/月账草稿/2026-11-29-月账草稿-DESKTOP-8RSV60V.md) | 由 `allin-governance ledger draft` 从本机 205 份日报聚合：28 天 / 231 节 / 5 处时钟可疑；对照本机月账已入账 7 天、**未入账 21 天**（草稿，不代替事实源） |
 | REC-TE-05 | [探索性测试章程样例（restore-drill）](记录/测试/探索性测试章程样例_restore-drill_2026-11-08.md) | 以恢复演练为对象的章程填写样例 |
 
 ## 五、历史树（`md/`，232 篇，**冻结**）
