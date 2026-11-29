@@ -1,5 +1,5 @@
 {
-  "//": "allin 治理仓的推荐编辑器配置（对应 docs/新人开发上手指南.md 附录 A 第 2 条）。本文件是给新人的建议，不是门禁判据；删掉不影响任何检查。",
+  "//": "allin 治理仓的推荐编辑器配置（对应 agent/docs/guide/dev.html「1 · 环境」一节）。本文件是给新人的建议，不是门禁判据；删掉不影响任何检查。",
   "recommendations": [
     "ms-python.python",
     "dbaeumer.vscode-eslint",

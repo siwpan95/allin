@@ -2,7 +2,7 @@
 schema: agent-entry-contract/v1
 repo: allin
 role: 各机事实源的持有者（分区、月账、registry、扫描观测态）
-entrypoint: docs/新人开发上手指南.md
+entrypoint: repos/agent/docs/guide/index.html（新指南；旧 docs/新人开发上手指南.md 已退役为迁移页）
 verification: npm run check
 controlled_by: agent
 owns: 各机事实源/项目登记观测态/消费方契约

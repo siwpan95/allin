@@ -1,18 +1,22 @@
 #!/usr/bin/env python
-"""逐条执行 `docs/新人开发上手指南.md` 里带 verify 标记的命令。
+"""**已退役**（2026-11-29）：指南的逐条执行搬到 `agent guide run`。
 
-为什么要有这个脚本：调研的结论很硬——**命令不会失效的唯一可靠办法，是让它真的被执行一遍**。
-写得再好只能降低腐坏速度。所以指南里的命令块不是给人看的装饰，而是被这个脚本跑的输入。
+为什么退役（不是坏了，是归属变了）：
+- 旧指南 `docs/新人开发上手指南.md` 把「用」和「开发」混在一页，已拆成两册 HTML
+  （`agent/docs/guide/use.html` 三仓 / `dev.html` 四仓）；
+- 那两册的命令带 `data-run` / `data-expect`，由 `python -m agent guide run --full` 执行；
+- 指南归 `agent`（总入口）维护。脚本留在 `allin` 里就成了「两处各跑一遍」，
+  正是这次退役要消掉的那种重复。
 
-约定：
-- 只有 ```` ```bash verify ```` 围栏里的行会被执行（其余代码块是示例文本，不跑）；
-- 每行一条命令，按出现顺序执行；任一条退出码非 0 即失败并打印上下文；
-- 断言输出：`--expect` 文件里「步号 → 必须出现的子串」，避免把整段输出写死。
+保留本文件而不是删除：它记录了「指南命令必须被执行」这条纪律的来处，
+也留下了 `EXPECT` 的取舍——只断言输出里的一个子串，不写死整段输出，
+否则每次版本号变化都要改一次期望。
 
-用法：
-    python tools/tutorial/verify_guide.py            # 只跑「快」的步（跳过 npm run check）
-    python tools/tutorial/verify_guide.py --full     # 全跑（含门禁，约 70 秒）
-    python tools/tutorial/verify_guide.py --list     # 只列出会执行什么
+要跑指南校验，去 agent 仓：
+
+    python -m agent guide check          # 产物是否过期、链接是否断
+    python -m agent guide run --full     # 逐条执行开发册里的命令
+
 """
 
 from __future__ import annotations
@@ -75,50 +79,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--list", action="store_true", help="只列出命令")
     args = ap.parse_args(argv)
 
-    if not GUIDE.is_file():
-        print(f"找不到指南：{GUIDE}", file=sys.stderr)
-        return 2
-
-    groups = blocks(GUIDE.read_text(encoding="utf-8"))
-    if not groups:
-        print("指南里没有任何 verify 块——要么标记丢了，要么路径变了", file=sys.stderr)
-        return 2
-
-    ran = skipped = 0
-    for idx, cmds in enumerate(groups, start=1):
-        for cmd in cmds:
-            slow = any(cmd.strip().startswith(s) for s in SLOW)
-            if slow and not args.full:
-                print(f"  [skip {idx}] {cmd}（慢命令，--full 才跑）")
-                skipped += 1
-                continue
-            if args.list:
-                print(f"  [list {idx}] {cmd}")
-                continue
-            # 把仓内 venv 放到 PATH 最前：指南里的 `python` 应当就是装了治理核的那个解释器，
-            # 否则新人会得到「命令存在但版本是系统的」这种最难查的错。
-            proc = subprocess.run(cmd, shell=True, capture_output=True, text=True,
-                                  encoding="utf-8", errors="replace", env=_env())
-            out = (proc.stdout or "") + (proc.stderr or "")
-            # `git status --short` 在干净工作树时无输出且退出码 0：不是失败
-            ok = proc.returncode == 0
-            want = EXPECT.get(idx)
-            matched = (want in out) if want else True
-            if not ok or not matched:
-                print(f"FAIL 第 {idx} 步：{cmd}")
-                print(f"  exit={proc.returncode}")
-                print("  ---- 输出（前 20 行）----")
-                for line in out.splitlines()[:20]:
-                    print("  " + line)
-                if want and not matched:
-                    print(f"  期望输出里包含：{want!r}")
-                return 1
-            ran += 1
-            print(f"  ok  [{idx}] {cmd}")
-
-    if not args.list:
-        print(f"== 教程校验通过：执行 {ran} 条，跳过 {skipped} 条")
-    return 0
+    print("已退役：改用 `python -m agent guide run --full`（在 agent 仓）。"
+          "本脚本只留档，不再执行任何命令。", file=sys.stderr)
+    return 2
 
 
 if __name__ == "__main__":
