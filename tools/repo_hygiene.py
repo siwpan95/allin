@@ -1106,7 +1106,7 @@ def selfcheck():
         # 但**全字母的长 hex**（只用 a-f）必须仍然算 —— 这条不能误伤。
         def _cred_slug(d):
             wr(d, "LICENSE", "MIT\n")
-            wr(d, "t/a.ts", "const SECRET = 'github-webhook-real-e2e-secret-longer'\n")
+            wr(d, "t/a.ts", "const SECRET = 'github-webhook-real-e2e-secret-longer'\n")  # gov-credentials: allow（自检反例：内容须原样写进临时夹具，标记只加在源码行尾）
         r = _make_fixture(tmp, "cred_slug", _cred_slug)
         h5 = [x for x in scan_repo(r, {}) if x.check == "H5"]
         print("  H5 描述性 slug 不判: {}  [{}]".format("✔" if not h5 else "✘", len(h5)))
