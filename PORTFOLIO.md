@@ -1,11 +1,12 @@
 # Gitee 项目组合索引（siwpan）
 
-> 本文件由 [`tools/build_portfolio.py`](tools/build_portfolio.py) 从 Gitee API 自动生成（生成于 2026-11-26），是**索引**而非源码镜像。
+> 本文件由 [`tools/build_portfolio.py`](tools/build_portfolio.py) 从 Gitee API 自动生成（生成于 2026-11-29），是**索引**而非源码镜像。
 > **治理原则：源码按需懒拉取**——只有开始具体开发某项目时，才 `git clone` 到本地 `/repos/<仓名>`；
 > 不预先克隆全量仓库。本索引随远端变化而过期，需刷新时重跑：`python tools/build_portfolio.py --apply`。
 > 简介列里的多段盘符路径已按铁律 5 机械去符盘（远端原文可能仍含盘符）。
+> 5 个仓的远端简介是乱码（GBK 时代写坏的，本地修不了）：修复要改 Gitee 网页上的 description，改完重跑本脚本。
 
-**共 77 个仓库**（公开 77 · 私有 0）。
+**共 78 个仓库**（公开 78 · 私有 0）。
 
 ## 全量清单（按仓库名排序）
 
@@ -14,6 +15,7 @@
 | [siwpan/3dworld](https://gitee.com/siwpan/3dworld.git) | — | 0 | 公开 | pyglet 三维世界与动画演出：48s 五幕编排 + kkrieger 96s 四幕 + 9 个单文件 demos，MIT |
 | [siwpan/3dworld-demos](https://gitee.com/siwpan/3dworld-demos.git) | — | 0 | 公开 | 3dworld 三维引擎的演示程序集（39 个演示 + 成片录制/exe 打包/批量验收工具；引擎本体在 siwpan/3dworld） |
 | [siwpan/3dworld-globe](https://gitee.com/siwpan/3dworld-globe.git) | — | 0 | 公开 | 交互地球仪：真实海岸线 + 177 国国界(Natural Earth)，真实 UTC 昼夜/城市夜灯，程序化地形/云层/大气；最新 v0.2.1 |
+| [siwpan/agent](https://gitee.com/siwpan/agent.git) | — | 0 | 公开 | 四仓分工的总控入口：选路与契约校验 |
 | [siwpan/allin](https://gitee.com/siwpan/allin.git) | Python | 0 | 公开 | do it better than future |
 | [siwpan/allin-governance](https://gitee.com/siwpan/allin-governance.git) | — | 0 | 公开 | 工作区治理中枢的公共核：可执行门禁 + 文档枢纽契约 + 仓库体检 + 机器事实采集 |
 | [siwpan/an-engine](https://gitee.com/siwpan/an-engine.git) | Python | 0 | 公开 | 统一 Python 游戏引擎：ECS + 事件总线 + 世界模型 + 卡牌战斗 + AI 叙事 + 音频合成 + TRPG 规则内核 |
@@ -40,6 +42,7 @@
 | [siwpan/dungeon](https://gitee.com/siwpan/dungeon.git) | Python | 0 | 公开 | 地下城小游戏 |
 | [siwpan/dwarf-scrolls](https://gitee.com/siwpan/dwarf-scrolls.git) | — | 0 | 公开 | dwarf_scrolls（自 game-collection 拆分） |
 | [siwpan/game-prototypes](https://gitee.com/siwpan/game-prototypes.git) | — | 0 | 公开 | Tier③ 收敛归档仓：收纳薄原型/薄工具/薄游戏，保留 git 历史（archive/<repo> 分支） |
+| [siwpan/govrule](https://gitee.com/siwpan/govrule.git) | — | 0 | 公开 | 治理规则 DSL：四值判据 + 证据 + 基线棘轮（离线、零依赖） |
 | [siwpan/hushi_twrj](https://gitee.com/siwpan/hushi_twrj.git) | — | 0 | 公开 | 胡适留学日记全集抓取/OCR/校验归档（纯标准库，零第三方依赖）｜/repos/hushi_twrj |
 | [siwpan/image-scraper](https://gitee.com/siwpan/image-scraper.git) | — | 0 | 公开 | 30 源统一图片 / 视频抓取引擎：JSON 配置驱动、自动注册、断点续传、防盗链绕过 + Playwright / Edge 抓包探针 |
 | [siwpan/lab](https://gitee.com/siwpan/lab.git) | — | 0 | 公开 | /projects/lab — 多语言国际象棋引擎移植实验场 |
@@ -87,5 +90,4 @@
 | [siwpan/worldwright](https://gitee.com/siwpan/worldwright.git) | — | 0 | 公开 | 《造界》—— 3dworld 的表现层：worldbuilder 出世界数据，3dworld 出画面。三区（河谷/城邦/洞窟）  84 秒成片 |
 | [siwpan/write](https://gitee.com/siwpan/write.git) | — | 0 | 公开 | 网文创作与素材工作区：多部连载网文的正文/设定/素材 ＋ 通用模板包 ＋ 仓级工具链（审校与校验流水线，npm run check） |
 | [siwpan/write-agent](https://gitee.com/siwpan/write-agent.git) | — | 0 | 公开 | 智能小说创作 Agent：大纲/章节生成、多轮润色、续写改写风格切换、剧情走向调整、基于工作区素材的知识库问答（逐条标注依据）。Python FastAPI + 原生前端，OpenAI 兼容接口，MIT 开源。 |
-| [siwpan/zhuangtaiji](https://gitee.com/siwpan/zhuangtaiji.git) | — | 0 | 公开 | ??????(/local ???? 4,2026-08-27) |
 

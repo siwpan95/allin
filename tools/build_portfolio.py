@@ -90,6 +90,7 @@ def main():
     today = __import__("datetime").date.today().isoformat()
 
     L = []
+    garbled = [r["path"] for r in repos if "??" in (r.get("description") or "")]
     L.append("# Gitee 项目组合索引（%s）" % owner)
     L.append("")
     L.append("> 本文件由 [`tools/build_portfolio.py`](tools/build_portfolio.py) 从 Gitee API 自动生成"
@@ -97,6 +98,9 @@ def main():
     L.append("> **治理原则：源码按需懒拉取**——只有开始具体开发某项目时，才 `git clone` 到本地 `/repos/<仓名>`；")
     L.append("> 不预先克隆全量仓库。本索引随远端变化而过期，需刷新时重跑：`python tools/build_portfolio.py --apply`。")
     L.append("> 简介列里的多段盘符路径已按铁律 5 机械去符盘（远端原文可能仍含盘符）。")
+    if garbled:
+        L.append("> %d 个仓的远端简介是乱码（GBK 时代写坏的，本地修不了）："
+                 "修复要改 Gitee 网页上的 description，改完重跑本脚本。" % len(garbled))
     L.append("")
     L.append("**共 %d 个仓库**（公开 %d · 私有 %d）。" % (len(repos), pub, priv))
     L.append("")
