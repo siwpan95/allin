@@ -480,6 +480,20 @@ run "$PY" tools/gate/agent_parity.py
 # 同时跑 `--selfcheck`：三条负对照（造假节号 / 缺来源标注 / 未归属数字不符）
 # 不红就等于没判；`--mutate a|b|c` 是变异验证，摘掉判红分支后自检**必须**变红。
 run "$PY" tools/gate/check_machine_ledger.py --root "$ROOT"
+
+# 跨仓判据：govrule 是同一批判据的声明式表达（agent 的全局入口靠它）。
+# 判据版本钉在 requirements-dev（govrule==1.31.3）；规则目录默认取并列仓。
+# 缺规则/缺包 ⇒ note_skip（真实 SKIP，不算通过）——「没跑」与「跑过且绿」必须分得开。
+if "$PY" -c "import govrule" >/dev/null 2>&1; then
+  GOVRULE_RULES_DIR="${GOVRULE_RULES:-$ROOT/../govrule/rules}"
+  if [ -d "$GOVRULE_RULES_DIR" ]; then
+    run "$PY" -m govrule run --rules "$GOVRULE_RULES_DIR" --root "$ROOT" --quiet
+  else
+    note_skip "govrule:skip(no-rules)" "规则目录缺失：$GOVRULE_RULES_DIR（用 GOVRULE_RULES 指定）"
+  fi
+else
+  note_skip "govrule:skip(not-installed)" "govrule 未安装：python -m pip install -r requirements-dev.txt"
+fi
 run "$PY" tools/gate/check_machine_ledger.py --root "$ROOT" --selfcheck
 # 机器归属 trailer 判据（2026-11-26 接入；registry 之外，登记于 tools/gate/README.md §12）。
 # 为什么不是 g 编号：它判的不是"仓库长得合不合规"，而是一条**跨机的归属一致性**——

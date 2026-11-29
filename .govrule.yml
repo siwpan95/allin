@@ -10,3 +10,8 @@ exclude:
     - "docs/记录/**"
   g19.command-targets:
     - "docs/记录/**"
+  # 派生数据不是源码：`facts/materials.json` 的 title 抄自文档标题，
+  # 里面出现历史盘符（"源自 E:\lab harness 模式"）是**文档的账**，不是源码的账。
+  # 判它等于让同一处历史被 g01（文档豁免）与 govrule（不豁免）各判一次，结论相反。
+  g01.dead-root:
+    - "facts/**"
