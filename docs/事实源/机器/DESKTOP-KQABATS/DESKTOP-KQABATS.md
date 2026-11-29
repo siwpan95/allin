@@ -1,5 +1,63 @@
 # 机器事实 · `DESKTOP-KQABATS`
 
+> **时点** 2026-11-29 20:20（**@`DESKTOP-KQABATS` 双检出清退入备份区 + `ALLIN_ROOT` 订正 + 月账草稿落地** ——
+>   用户四项指令 + 两次补充一次落地：① pyinstaller / zhuangtaiji 两检出按 `py_test_runner` 惯例移入既定备份区
+>   `E:\projects\_repos_frozen_backup_2026-11-24\`（移动前预检 origin 在、HEAD 非空；zhuangtaiji 携带
+>   11-23 许可段补写的未提交改动随档保全）；发布区 78 → 76、备份区 67 → 69；
+>   ② 用户指认远端 78 项目、@`DESKTOP-KQABATS` 本机缺 `paixu` ⇒ 克隆补检出（HEAD `ad5a5d6`），随后
+>   `discover_repos.mjs` 三面对账 local=78 / remote=78 **全零差集**（登记以扫描为准，未手写）；
+>   ③ `ALLIN_ROOT` User 级更新为 `E:\projects\repos\allin`（Machine 级需提权写注册表被拒，旧值残留
+>   无害——Windows 非路径变量 User 级优先于 Machine 级，生效值已正确，待用户提权清理）；
+>   ③ 月账草稿机制落地：`allin-governance ledger draft` 从 `C:\Users\13122\WorkBuddy` 聚合
+>   2026-11 会话日报（20 天 / 106 节，已入账 4 天、未入账 16 天），登记 `REC-ML-02`；
+>   ④ 11-28~29 未提交订正复核后全部有效，随本批提交推送。
+>   **可机检断言**（判据见 `g20-facts`，现场复测 2026-11-29，10 项）：
+>   仓根 `E:\projects\repos\allin` **现存**；
+>   旧根 `E:\projects\allin` **已不存在**；
+>   发布区 `E:\projects\repos` **78** 个目录（11-28 时点 78：清退 pyinstaller + zhuangtaiji −2、
+>   补 `paixu` 检出 +1；`discover_repos.mjs` 三面对账 local=78 / remote=78 全零差集，登记以扫描为准）；
+>   主 Python `D:\Python314\python.exe` **现存**；`D:\musickit` **现存**；
+>   `D:\private-radio-stations` **现存**；`E:\projects\reference` **现存**；
+>   `E:\projects\_governance` **现存**；`E:\projects\foolproof-operation-master` **现存**；
+>   仓内门禁解释器 `E:\projects\repos\allin\.venv\Scripts\python.exe`（3.13.14）**现存**。）
+> **留痕** [交接卷 2026-11 §二百三十九](../../../记录/交接/2026-11.md)（@`DESKTOP-KQABATS` 清退回执）；
+>   实施流水 [@`DESKTOP-KQABATS` 月账 2026-11](月账/2026-11.md)（@`DESKTOP-KQABATS` 自留痕）
+
+> **时点** 2026-11-28 20:04（**@`DESKTOP-KQABATS` 双仓双次远端拉取 + 公共核升级 + `agent` 总入口检出 + 事实源订正** ——
+>   用户指令链「allin 和本仓拉取远端新增内容」→「暂存后拉取」→「`siwpan/agent` 拉取到 repos，
+>   总入口，以后统一走这里」：allin 两批快进 `a9c5304 → 37aa7e8 → e250999`（新增 `.govrule.yml`、
+>   `platform/registry/projects/agent.yaml`、prototype-01 归档、`agent.contract.yml`、
+>   `platform/scripts/import_catalog.py` 等，g09 红项 `tools/build_portfolio.py:71` 已随远端修复；
+>   `requirements-dev.txt` 公共核钉值终升 `2.5.6`）；govrule 检出两批
+>   （WorkBuddy 会话区 `C:\Users\13122\WorkBuddy\2026-11-27-05-42-02\govrule`）
+>   `4f50231 → eadd693 → f940a3c`（新增 `agent_contract.py`、`observed_contract.py`、`runs.py`、
+>   `agent-entrypoint` / `ledger-ownership` / `registry-observed` / `registry-snapshot` 规则与 CI，
+>   tag 至 v0.97.0）。
+>   **公共核升级**：@`DESKTOP-KQABATS` `.venv` `2.4.2` → `2.5.1` → 按钉值升 `2.5.6`，
+>   `pip check` 干净（顺带清理 site-packages 内旧 2.0.2 中断卸载的损坏分发残留 `~llin_governance*`）。
+>   ⚠ 流程教训：首轮门禁误用旧 2.4.2 套件（误报 g15 红）——拉取后必先升公共核再跑门禁，
+>   门禁结论必须连同公共核版本一起记。
+>   **总入口检出**：按用户指令克隆 `siwpan/agent` → `E:\projects\repos\agent`
+>   （HEAD `3af4e49`，远端 registry 已带 `agent.yaml` 登记）。
+>   **门禁终态**（公共核 2.5.6）：拉取后 19/20（仅剩 g17 pyinstaller）；
+>   总入口检出后 18/20 —— g20 当场抓到发布区计数漂移，本时点块随之订正。
+>   存量红仅剩 g17 `repos/pyinstaller`（注册表项已被远端删除而 @`DESKTOP-KQABATS` 检出仍在，
+>   同 `py_test_runner` 跨机同步场景，待清退）。
+>   ⚠ **发现**：`ALLIN_ROOT` 环境变量（**User + Machine 双级**）仍指旧根
+>   `E:\projects\allin`（已不存在）——locate 第 1 步「其下 `docs/MEMORY.md` 存在」守卫必然失守，
+>   回退按仓根判定仍正确，未见误用。@`DESKTOP-KQABATS` 分区文件 §1/§3/§5.1/§6 旧根表述
+>   已就地订正（旧值以「原 …」保留）；环境变量本身未代改，待用户裁决。
+>   **可机检断言**（判据见 `g20-facts`，现场复测 2026-11-28，10 项）：
+>   仓根 `E:\projects\repos\allin` **现存**；
+>   旧根 `E:\projects\allin` **已不存在**；
+>   发布区 `E:\projects\repos` **78** 个目录（11-25 时点 77，2026-11-28 新增 `agent` 总入口检出 +1）；
+>   主 Python `D:\Python314\python.exe` **现存**；`D:\musickit` **现存**；
+>   `D:\private-radio-stations` **现存**；`E:\projects\reference` **现存**；
+>   `E:\projects\_governance` **现存**；`E:\projects\foolproof-operation-master` **现存**；
+>   仓内门禁解释器 `E:\projects\repos\allin\.venv\Scripts\python.exe`（3.13.14）**现存**。）
+> **留痕** [交接卷 2026-11 §二百三十九](../../../记录/交接/2026-11.md)（@`DESKTOP-KQABATS` 跨机结论）；
+>   实施流水 [@`DESKTOP-KQABATS` 月账 2026-11](月账/2026-11.md)（@`DESKTOP-KQABATS` 自留痕）
+
 > **时点** 2026-11-25 19:35（**@`DESKTOP-KQABATS` allin + allin-governance 双仓迁入发布区 —— 发布区 76 → 77** ——
 >   用户指令「将 allin 和 allin·governance 移到 repos 下」：两仓从工作区同级迁入 `E:\projects\repos\`。
 >   先拆 `repos/allin` junction（只删链接不动真身），allin 逐顶层项移动；`docs/` 因句柄占用
@@ -194,7 +252,7 @@
 | 内存 | 15.7 GB | `Win32_ComputerSystem.TotalPhysicalMemory` |
 | 系统 | Microsoft Windows 11 家庭版 中文版 10.0.26300（build 26300） | `Win32_OperatingSystem`（measure.py 一致） |
 | 物理盘 | 1 块 NVMe `TWSC TSC3AN1T0-F6Q10S`（954 GB）+ 2 个 USB 读不到容量 | `Get-Disk`（measure.py） |
-| 本仓仓根 | `E:\projects\allin` | `git rev-parse --show-toplevel` |
+| 本仓仓根 | **`E:\projects\repos\allin`**（原 `E:\projects\allin`，2026-11-25 迁入发布区） | `git rev-parse --show-toplevel` |
 | **受管凭据库** | `C:\Users\13122\.dsvault\vault.enc`（**DPAPI CurrentUser 信封加密**，密文与本用户+本机绑定；工具 `~/.dsvault/dsvault.py`；**明文零落盘**，取用走子进程 stdout、退出即清） | `dsvault.py list` / `selftest` |
 | 发布区 | `E:\projects\repos` | 与仓根同级 |
 
@@ -214,7 +272,7 @@
 
 | 落点 | 内容 |
 | --- | --- |
-| `E:\projects\allin` | **本仓**（治理 / 文档枢纽 / preset 载体），远端 `siwpan/allin` |
+| `E:\projects\repos\allin` | **本仓**（治理 / 文档枢纽 / preset 载体），远端 `siwpan/allin`（原 `E:\projects\allin`，2026-11-25 迁入发布区） |
 | `E:\projects\repos` | **发布区：137 个仓**（2026-11-08 全量拉齐，见 §4；原 23 个仓，部分检出） |
 | `E:\projects\reference` | 参考源码区：`blender/`、`blender-legacy-bloom/`、`blender-notes.md`（**非 git 仓**） |
 | `E:\projects\_governance` | 2026-10-26 的体检输出存档（`repocheck_allin_selfA/B.txt`、`check_repos*.txt`、`repocheck_repos.json`） |
@@ -279,7 +337,7 @@
 | --- | --- | --- | --- |
 | `D:\Python314\python.exe` | **3.14.7** | **有**（Tk 9.0） | ✅ **本机主 Python**（唯一带 tkinter 的） |
 | `C:\Users\13122\.workbuddy\binaries\python\versions\3.13.12\python.exe` | 3.13.14 | **无** | WorkBuddy 便携工具链（**精简构建**）；路径里的 `3.13.12` 是**目录名**，判版本一律 `python -V` |
-| `E:\projects\allin\.venv\Scripts\python.exe` | 3.13.14 | **无** | **本仓门禁套件实际使用的解释器**（`scripts/run_all_gates.sh` 钉死它） |
+| `E:\projects\repos\allin\.venv\Scripts\python.exe` | 3.13.14 | **无** | **本仓门禁套件实际使用的解释器**（`scripts/run_all_gates.sh` 钉死它；原 `E:\projects\allin\.venv`，随 2026-11-25 迁入） |
 | `C:\Users\13122\AppData\Local\Microsoft\WindowsApps\python.exe` | —— | —— | ⚠ **Microsoft Store 占位符**，执行即报「Python was not found」—— **不是解释器**，脚本里别误选 |
 
 - ⚠ **本机没有"随便哪个都行"的余地**：唯一带 tkinter 的是 `D:\Python314\python.exe`（3.14.7）；
@@ -293,6 +351,7 @@
 
 | 变量 | 本机状态 | 依据 |
 | --- | --- | --- |
+| `ALLIN_ROOT` | **User 级已更新 = `E:\projects\repos\allin`**（2026-11-29 用户放行）；**Machine 级旧值 `E:\projects\allin` 残留待提权清理**（写 HKLM 需管理员，注册表访问被拒；Windows 非路径变量 User 级优先于 Machine 级，生效值已正确） | 2026-11-28 复测发现双级旧根；2026-11-29 User 级 `[Environment]::SetEnvironmentVariable(…,'User')` 成功、Machine 级被拒 |
 | `KONTAKT_TRANSCODE_ROOT` | **未设置**，且**本机 0 个消费者** | `D:\musickit\remix\tools\make_{brass,bst,bww1}_wanted.py` 三脚本**均不读** `os.environ`（逐文件 grep 实测） |
 | `RIME_SRC` | **未设置**，本机**无落点** | 扫 `D:\`、`E:\` 与常见 RIME 路径（`AppData\Roaming\RIME` 等）均无 rime-ice |
 | `GITEE_TOKEN` | **未设置** | `gitee_release.py` 走 `~/.git-credentials` 首段 hex 的 `--token-file` 口径 |
