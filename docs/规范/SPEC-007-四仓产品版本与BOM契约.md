@@ -2,7 +2,7 @@
 
 > **编号** SPEC-007 ｜ **效力** 铁律 ｜ **状态** 生效
 > **生效** 2026-11-30 ｜ **最后修订** 2026-11-30 ｜ **适用面** 四仓整体打包、回滚、定位
-> **承载体** `tools/gate/product_version.py`（BOM 生成与门禁）
+> **承载体** `tools/gate/product_version.py`（`--bump` 生成 / 默认校验 / `--resolve` 反查 / `--selfcheck` 自测）
 > **引用格式** SPEC-007 §N
 
 ## 0. 一句话
@@ -61,14 +61,50 @@ components:
 4. **版本现场一致**：每个组件的 `version` 能从该仓现场文件读到且相等（allin/agent → package.json/pyproject.toml，govrule → `_version.py`，governance → `VERSION`）。
 5. **四仓齐备**：必须正好四个组件，缺仓/多仓判红（防止只登记三仓造成回滚漏一个）。
 6. **时点有效**：`generated_at` 可解析为带时区的 ISO 8601。
+7. **tag 绑定**（2026-11-30 补）：每个 BOM 必须有同名产品版本 tag `v<版本>`，且该 tag 指向的提交树里**包含这个 BOM 文件**（`git cat-file -e v<版本>:docs/事实源/<文件>`）。防「BOM 与 tag 脱钩」——tag 打在别的提交上、或 tag 建了但 BOM 没进去，都会让定位断链。
 
-退出码：`0` 全绿 · `1` 有违规 · `2` 用法错。与所有in门禁一致，**SKIP 不算通过**。
+退出码：`0` 全绿 · `1` 有违规 · `2` 用法错。与所有门禁一致，**SKIP 不算通过**。
 
 ## 5. 回滚与定位流程
 
-- **定位**：安装包日志打产品版本 → 打开对应 BOM → 查到四仓 commit + 组件版本。
+- **定位**：`python tools/gate/product_version.py --resolve <产品版本>` 打出四仓版本/tag/commit 与回滚命令。
 - **回滚**：取旧产品版本的 BOM → 四仓各自 checkout 到记录的 commit → 重新安装打包。
 - BOM 里的 commit 是回滚的唯一依据，因此**禁止修改已发布 BOM**（门禁不检查「是否被改」，靠 append-only + git 历史保证）。
+
+## 5.1 tag 命名分类（2026-11-30 补）
+
+仓库里会同时存在三类 tag，**机器必须能区分**，命名不得混用：
+
+| 类别 | 形态 | 例子 | 谁打 |
+|---|---|---|---|
+| **产品版本** | `release-vX.Y.Z` | `release-v1.0.0` | 整体打包时，打在产品版本提交（含该 BOM） |
+| **组件版本** | `<组件>-vX.Y.Z` | `allin-v0.1.0`、`allin-governance-v1.0.3` | 各组件独立发版 |
+| **历史归档** | `<原仓>-vX.Y.Z` | `repocheck-v2.0.0`、`platform-v1.0.0` | 仓合并/压缩前的原仓发行版，tag 说明必须写明原始 commit 与 release 链接 |
+
+**产品版本为什么带 `release-` 前缀**（2026-11-30 定，两条既有判据逼出来的）：
+
+1. `tools/gate/check_tags.py` 明确禁止 monorepo 使用裸 `vX.Y.Z`——allin 并入了多个仓，裸号会与并入仓的 tag 撞名；
+2. `allin_governance repocheck` 的版本一致性判据只把**裸** `vX.Y.Z` 当"本仓自身发布版本"，拿它跟 `package.json` 比对。产品版本是四仓整体的号，不该被当成 allin 单仓的发布版本。
+
+于是三类 tag 前缀各自机器可辨：`release-` = 产品、`<组件>-` = 组件、`<原仓>-` = 历史归档。裸 `vX.Y.Z` 在本仓**不得新增**。
+
+tag 实况由 `check_tags.py` 与 `product_version.py` 机检，不在本文手抄（本机时点值见各机事实源）。
+
+## 5.2 发版节奏
+
+- **产品版本只在「整体打包」时递增**，不随组件发版走。组件一年发几十版，产品版本可能只发几版——两者节奏本来就不同，不要为了对齐而连发产品版本。
+- 递增判据：安装包布局/依赖/入口不兼容 → MAJOR；整体新增能力 → MINOR；装出来的东西不变、只修组件 bug → PATCH。
+- **禁止清理或归档旧 BOM**。单份 BOM 约 0.7 KB，一年 12 版不足 10 KB；删旧 BOM 等于删掉对应产品版本的回滚能力。GitHub 官方对 release 的方向是 *immutable releases*（发布后资产与 tag 不可改），清理与这个方向相反。
+
+## 5.3 发版前集成门禁
+
+产品版本对应的是「四仓作为一个整体」，所以发版前必须跑：
+
+1. `python -m agent check`（四仓例行判据）
+2. `python -m agent wiring`（接线自检，0 fail）
+3. `bash scripts/run_all_gates.sh`（allin 全量，`status=clean`）
+
+结果写进该产品版本的 release notes / CHANGELOG，**不塞进 BOM**——BOM 是纯快照，门禁结果会过期，混进去会让「BOM 是否可信」变得不可判。
 
 ## 6. 已知边界
 

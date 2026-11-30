@@ -147,9 +147,20 @@ def parse(text: str) -> dict:
     return out
 
 
+def _tag_holds_bom(tag: str, bom: Path, allin: Path) -> tuple[bool, str]:
+    """产品版本 tag 必须指向**包含该 BOM 文件**的提交（防 BOM 与 tag 脱钩）。"""
+    r = subprocess.run(["git", "-C", str(allin), "cat-file", "-e", f"{tag}:docs/事实源/{bom.name}"],
+                       capture_output=True, text=True, timeout=20)
+    if r.returncode != 0:
+        return False, f"tag {tag} 指向的提交树里没有 {bom.name}"
+    return True, ""
+
+
 def check(repos: Path) -> tuple[bool, list[str]]:
     boms = list_boms()
     problems: list[str] = []
+    # tag 绑定只在真实仓根下判：自测用临时目录，没有 git 上下文
+    check_tags = repos.resolve() == REPOS.resolve()
     if not boms:
         return False, ["没有任何 BOM 文件——整体打包无版本可定位（SPEC-007 §4）"]
     for p in boms:
@@ -192,12 +203,44 @@ def check(repos: Path) -> tuple[bool, list[str]]:
                     problems.append(f"{label}/{name}: BOM 版本 {ver} ≠ 现场 {live}")
             except (OSError, ValueError, RuntimeError) as exc:
                 problems.append(f"{label}/{name}: 现场版本读不到：{exc}")
+        if check_tags:
+            ok_tag, why = _tag_holds_bom(f"release-v{version}", p, repos / "allin")
+            if not ok_tag:
+                problems.append(f"{label}: {why}（产品版本 tag 必须锚定含该 BOM 的提交）")
     return not problems, problems
+
+
+def resolve(version: str, repos: Path) -> int:
+    """产品版本 → 四仓定位：打印快照内容与可直接执行的回滚命令（只读）。"""
+    p = bom_path(version)
+    if not p.is_file():
+        print(f"没有产品版本 {version} 的 BOM（{p}）", file=sys.stderr)
+        return EXIT_BLOCKING
+    try:
+        data = parse(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(f"BOM 解析失败：{exc}", file=sys.stderr)
+        return EXIT_BLOCKING
+    comps = data.get("components") or {}
+    print(f"产品版本 {version}（生成于 {data.get('generated_at', '-')}）")
+    print(f"{'组件':<18}{'版本':<12}{'tag':<14}commit")
+    for name in COMPONENTS:
+        c = comps.get(name) or {}
+        print(f"{name:<18}{c.get('version','-'):<12}{str(c.get('tag') or '-'):<14}{c.get('commit','-')}")
+    print("\n# 回滚到该产品版本（逐仓执行，先确认工作区干净）：")
+    for name in COMPONENTS:
+        c = comps.get(name) or {}
+        commit = c.get("commit", "")
+        if commit:
+            print(f"git -C {repos / name} checkout --detach {commit}")
+    print("\n# 核对：checkout 后各仓组件版本应等于上表；不一致说明快照被改过。")
+    return EXIT_OK
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="product-version", description="四仓产品版本 BOM 门禁")
     ap.add_argument("--bump", metavar="VERSION", help="从四仓现场生成新 BOM（只增不改）")
+    ap.add_argument("--resolve", metavar="VERSION", help="产品版本 → 四仓定位与回滚命令（只读）")
     ap.add_argument("--repos", type=Path, default=REPOS, help="发布区根（默认仓的父目录）")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--selfcheck", action="store_true", help="夹具自测：篡改 BOM 必须判红")
@@ -228,6 +271,9 @@ def main(argv: list[str] | None = None) -> int:
                 return EXIT_BLOCKING
         print(f"[OK] product-version selfcheck: 空 BOM 判红、伪造 BOM 判红（{len(p1)} 处）")
         return EXIT_OK
+
+    if args.resolve:
+        return resolve(args.resolve, args.repos)
 
     if args.bump:
         if not SEMVER.fullmatch(args.bump):
