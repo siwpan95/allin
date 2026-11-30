@@ -71,24 +71,30 @@ components:
 - **回滚**：取旧产品版本的 BOM → 四仓各自 checkout 到记录的 commit → 重新安装打包。
 - BOM 里的 commit 是回滚的唯一依据，因此**禁止修改已发布 BOM**（门禁不检查「是否被改」，靠 append-only + git 历史保证）。
 
-## 5.1 tag 命名分类（2026-11-30 补）
+## 5.1 tag 口径（2026-11-30 定，全哥拍板）
 
-仓库里会同时存在三类 tag，**机器必须能区分**，命名不得混用：
+**allin 是一整个项目。** 带进来的内容（repocheck / platform / 内嵌 allin-governance 等）
+随 allin 整体一体化推进，**不再单独发版打标**——它们各自的 tag 体系已于 2026-11-30
+取缔删除（7 个：`repocheck-v1.0.0/v2.0.0`、`platform-v1.0.0`、
+`allin-governance-v1.0.0/v1.0.2/v1.0.3`、`allin-v0.1.0`；完整对象备份见
+`.backup/tags-removed-20261130.txt`，含恢复命令）。
 
-| 类别 | 形态 | 例子 | 谁打 |
+allin 仓内 tag 只允许三种，语义互斥：
+
+| 类别 | 形态 | 例子 | 性质 |
 |---|---|---|---|
-| **产品版本** | `release-vX.Y.Z` | `release-v1.0.0` | 整体打包时，打在产品版本提交（含该 BOM） |
-| **组件版本** | `<组件>-vX.Y.Z` | `allin-v0.1.0`、`allin-governance-v1.0.3` | 各组件独立发版 |
-| **历史归档** | `<原仓>-vX.Y.Z` | `repocheck-v2.0.0`、`platform-v1.0.0` | 仓合并/压缩前的原仓发行版，tag 说明必须写明原始 commit 与 release 链接 |
+| **产品版本** | `release-vX.Y.Z` | `release-v1.0.0` | 整体打包/回滚锚点，打在含对应 BOM 的提交 |
+| **开发纪念** | 无命名约束 | `nothing`（2026-08-27 分支转 tag 遗留，全哥拍板留作纪念） | 非发布、非版本 |
+| **存档保全** | `archive/*` | `archive/keep-pre-rebase-1030-20261103` | pre-rebase / stash 历史保全（铁律 70），不是发布 tag |
 
-**产品版本为什么带 `release-` 前缀**（2026-11-30 定，两条既有判据逼出来的）：
+**产品版本为什么带 `release-` 前缀**（两条既有判据逼出来的）：
 
-1. `tools/gate/check_tags.py` 明确禁止 monorepo 使用裸 `vX.Y.Z`——allin 并入了多个仓，裸号会与并入仓的 tag 撞名；
+1. `tools/gate/check_tags.py` 明确禁止 monorepo 使用裸 `vX.Y.Z`——会与并入仓的 tag 撞名；
 2. `allin_governance repocheck` 的版本一致性判据只把**裸** `vX.Y.Z` 当"本仓自身发布版本"，拿它跟 `package.json` 比对。产品版本是四仓整体的号，不该被当成 allin 单仓的发布版本。
 
-于是三类 tag 前缀各自机器可辨：`release-` = 产品、`<组件>-` = 组件、`<原仓>-` = 历史归档。裸 `vX.Y.Z` 在本仓**不得新增**。
-
-tag 实况由 `check_tags.py` 与 `product_version.py` 机检，不在本文手抄（本机时点值见各机事实源）。
+四仓里其余三仓（agent / govrule / allin-governance 独立仓）仍按各自组件版本打标
+（如 `v1.31.15`），BOM 如实记录它们的 tag 与 commit——那是**组件版本**，
+与 allin 的产品版本是两层，互不覆盖。
 
 ## 5.2 发版节奏
 

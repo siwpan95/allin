@@ -69,17 +69,17 @@ LEGACY_TAGS = {
 }
 
 #: 迟于这个日期的 tag，其指向的 commit 必须在 origin/master 上。
-#: 为什么要有这条线：`platform-v1.0.0` / `repocheck-v1.0.0` / `repocheck-v2.0.0`
-#: 打于 2026-10-26 —— 那时 platform 与 repocheck 还是**独立仓**，历史没有并入
-#: allin 的 master，它们的 commit 天然不在主线上。用日期切分而不是把它们塞进
-#: 白名单：新 tag 一律受「必须在主线」约束，历史 tag 不冒充通过、也不拦着不放。
+#: 为什么要有这条线：并入仓的独立 tag（platform-* / repocheck-* 等）打于
+#: 2026-11-01 之前——那时它们还是**独立仓**，commit 天然不在 allin 主线上。
+#: 2026-11-30 按全哥定调「allin 是一整个项目，并入内容的 tag 取缔」，
+#: 那批 tag 已三端删除（备份见 .backup/tags-removed-20261130.txt）；
+#: 切线本身保留：新 tag 一律受「必须在主线」约束，防孤儿 commit 被打 tag。
 MONOREPO_CUTOFF = "2026-11-01"
 
 #: tag 前缀 → 该包的版本清单。对不上号的前缀按「无可对账清单」豁免（打印理由）。
+#: 并入内容（repocheck / platform / 内嵌 allin-governance）的映射已随其 tag
+#: 一并取缔——allin 是一整个项目，子内容不再单独发版打标。
 VERSION_MANIFESTS = {
-    "allin-governance": "packages/allin-governance/pyproject.toml",
-    "repocheck": "tools/repocheck/pyproject.toml",
-    "platform": "platform/package.json",
 }
 
 TAG_NAME = re.compile(r"^(?P<name>[a-z0-9][a-z0-9._-]*)-v(?P<version>\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)$")
@@ -199,6 +199,20 @@ def check(remote: bool, as_json: bool) -> int:
         commit = peeled_commit(tag)
         if not commit:
             result.bad(tag, "解析不出指向的 commit")
+            continue
+
+        # 产品版本 tag（release-vX.Y.Z）：与 product_version.py 的 BOM 联动对账，
+        # 是一等发布形态，不走 VERSION_MANIFESTS 的组件对账分支。
+        if package == "release":
+            bom = ROOT / "docs" / "事实源" / f"产品版本-{version}.yml"
+            if not bom.is_file():
+                result.bad(tag, f"产品版本 tag 找不到对应 BOM：{bom.name}（SPEC-007 §4）")
+                continue
+            check = git("cat-file", "-e", f"{tag}:docs/事实源/{bom.name}")
+            if check.returncode != 0:
+                result.bad(tag, f"tag 树里没有 {bom.name} —— 产品版本 tag 必须锚定含该 BOM 的提交")
+            else:
+                result.ok(tag, f"产品版本 {version} → BOM 在位（SPEC-007）")
             continue
 
         tagged_at = git("for-each-ref", f"refs/tags/{tag}", "--format=%(taggerdate:short)").stdout.strip()
