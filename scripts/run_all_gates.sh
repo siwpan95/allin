@@ -450,6 +450,11 @@ run "$PY" tools/gate/docs_index.py
 # docs_index 自检（D1–D17 夹具）：此前只在手工跑（「写了不跑」），且 Windows 无符号链接
 # 权限时干净夹具恒被 D6 误报 ⇒ 修为「探测权限后显式 SKIP」并接入跑批。
 run "$PY" tools/gate/docs_index.py --selfcheck
+# SPEC-007 产品版本 BOM（2026-11-30）：两条同源——① 实测四仓 BOM 的 commit/版本
+#   与现场一致；② --selfcheck 证明空 BOM / 伪造 commit 仍会判红（护栏自身不失效）。
+#   整体打包要一个产品版本做回滚锚点，BOM 一旦过期就等于没有定位点。
+run "$PY" tools/gate/product_version.py
+run "$PY" tools/gate/product_version.py --selfcheck
 # P0 遗留独立核验项（§六第二阶段收口，2026-11-11）：审计/报告类**结论型文档**的
 # 证据锚点与结构自洽性（E1 锚点 / E2 章节 / E3 排序 / E4 无源 / E6 口径 / E7 疑点）。
 # 此前只手工跑、从未接跑批 —— 与 #12 同源的「写了不跑 = 没有检查」缺口。两条同源：
