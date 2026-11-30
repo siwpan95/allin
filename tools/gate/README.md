@@ -306,7 +306,8 @@ bash scripts/install_git_hooks.sh --check      # 看当前到底哪条生效（"
 
 <!-- registry-external-gates:begin -->
 # 格式：每行 `id | 入口文件（相对本目录） | 为什么不在 registry`；# 开头为注释，空行忽略。
-g21-agent-parity | agent_parity.py | 编排层判据：routes.yaml ⇄ SKILL.md 锚点 ⇄ GOVERNANCE 段锚点三方对账 + skill 入口存在性。它判的是**载体之间**是否一致，不是判仓库；registry 是「判仓库」的 20 道套件契约，装不下它。已由 run_all_gates.sh 与 npm run check 两处接线（本轮改动接进 npm check）
+# g21-agent-parity 已于 2026-11-30 随治理大脑迁往 agent 仓（agent/tools/gate/agent_parity.py，
+# 由 agent 仓 tests/test_brain_parity.py 常驻回归）。本仓不再声明该外部门禁。
 check_blind_gates | check_blind_gates.py | 元判据：判的是那 20 道门禁**有没有真的量了东西**（scanned 0 + exit 0 + 无 SKIP ⇒ 判红），以及它们的自检是否两半都验。判据对象是门禁自己，不是被管仓；不占 g 编号 —— 给它编号会让「20 道」这个被 README / ADR / SVG 多份文档引用的计数漂移，一个为了防漂移而引入的漂移源是净负收益
 check_machine_ledger | check_machine_ledger.py | 月账一致性判据：A 月账对交接卷的节引用必须落在真实存在的节上（D9 只判 docs/ 树内锚点、D18 只判交接卷最新一节有没有标 @机名，没有一道判「月账引的那一节还在不在」）；B 每份月账卷首必须声明归属通道（本机自持 / 代整理+待该机复核），「代整理」不配复核承诺就是拿铁律 6 的合法通道当免检章；C 「未归属提交」一节的数字必须与 git rev-list --count 实测一致。判的是**各机自持的运行时记录**，且 B 条的作用域是异机卷（与 g20「只判本机分区」相反），装不进「判仓库」的套件契约。三条各配负对照 + --mutate a/b/c 变异验证
 conflict-markers | check_conflict_markers.py | 冲突标记残留判据：`git ls-files` 的文本文件行首出现 `<<<<<<<` / `|||||||` / `>>>>>>>` 即红（不要求尾随空格 —— 被编辑器吞掉空格的残骸同样是没清干净）；`=======` 只在同文件已命中前三者之一时才算（单独判会把 Markdown 的 setext 标题与分隔线全打成误报）。它判的是**文件内容里的合并残骸**，不是仓库结构契约：事故现场 `docs/记录/交接/2026-11.md` 残留一行 `||||||| parent of fbb7940` 长期存活，而 docs_index（索引契约）/ relative_refs（链接）/ g15（节结构与锚点）三类判据都不看它，registry 里也没有一处安放这条口径。6 例负对照（含代码块内仍红、`=======` 单独不判）
@@ -417,7 +418,6 @@ conflict-markers | scanned | python tools/gate/check_conflict_markers.py | 实�
 machine-trailer | count:^machine_trailer:\s*scanned\s+\d+ | python tools/gate/check_machine_trailer.py | 实测 ~0.5s：读数是自己的 summary 行方言（`scanned N commit(s)` 非 file(s)，白名单不认，故用 count 登记）
 check_machine_ledger | scanned | python tools/gate/check_machine_ledger.py --root . | 实测 ~0.8s：判 5 份月账 + git 计数，读数 `scanned N file(s)`
 check_blind_gates | scanned | self | 由 --selfcheck 覆盖，不探针：探针跑自己 = 递归；selfcheck 的负对照就是它的读数证据
-g21-agent-parity | count:summary:\s*total=(\d+)\s+ok=(\d+)\s+drift=(\d+)(?:\s+warn=(\d+))? | python tools/gate/agent_parity.py | 实测 ~0.3s：扫描单位 = routes.yaml 台账条目（total），读数 = **现有** `summary: total=17 ok=17 drift=0 warn=0` 行（ADR-0013 D2：扫描单位由判据自己定义，不加新行）；若哪天这行没了或改了字段名，按本模式解析不到 ⇒ ext-unmeasured（红）
 <!-- python-criteria-readings:end -->
 
 **判定词汇与 §12.1 完全同一本账**（`RULES.md` 的 0/1/2/3，不另造一套）：exit 0 且读数

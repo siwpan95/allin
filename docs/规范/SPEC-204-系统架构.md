@@ -1,7 +1,7 @@
 # SPEC-204 · allin 系统架构
 
 > **编号** SPEC-204 ｜ **效力** 准则 ｜ **状态** 生效
-> **生效** 2026-11-04 ｜ **最后修订** 2026-11-09 ｜ **适用面** allin 仓全部子系统的结构与边界（含 `facts/` 数据面与 NetBox / Dolt / GraphRAG 派生层）
+> **生效** 2026-11-04 ｜ **最后修订** 2026-11-30 ｜ **适用面** allin 仓全部子系统的结构与边界（含 `facts/` 数据面与 NetBox / Dolt / GraphRAG 派生层）
 > **承载体** `architecture/system-architecture.svg` · `architecture/data-flow.svg`（图源）+ `architecture/adr/`（现行决策）
 > **引用格式** SPEC-204 §1（总览）· §2（分层模块）· §4（安全边界）
 
@@ -22,6 +22,8 @@
   Node 集成平台（`platform/` 门户）；外加 `tools/gate/` 治理门禁作「监工」。
   **`console/`（2026-11-22 起）是 platform 的可视客户端**，不是第三条执行面（见 §2.3.1）。
 - **治理大脑（Agent）** 以**双形态**落地：WorkBuddy 侧 skill 与 DSH 侧 preset 治理段，同源同步。
+  **2026-11-30 起真身已迁出本仓，住 `agent` 仓**（见 §2.1）——本仓不再持有大脑，
+  只保留 17 个专项技能真身（`.workbuddy/skills/`），供大脑跨仓路由。
 - **可安装产物**（`packages/`，2026-10-31 起）：`allin-governance`（PyPI），源码经 package-dir
   映射自本仓（对账门禁见 ADR-0008）；**对外站点**（`website/`，2026-11-02 起）：本地部署的
   开发与维护服务官网（端口 9042，AES-256-GCM 加密存储），与治理子系统零代码耦合，
@@ -34,9 +36,11 @@
             └──────────────────────────────────────────────────────────┘
                               ▲ 单写者渲染判据 (refresh-gov-block.py --check exit 3 / check:preset-sync)
             ┌───────────────────────────────────────────────────────┐
-  治理大脑  │  preset/allin/allin.patch.yml  GOVERNANCE:BEGIN/END   │
-   (Agent)  │        ──渲染──▶ .workbuddy/skills/…/SKILL.md         │
-            │  + 17 个专项 skill 路由表                             │
+  治理大脑  │  ⚠ 2026-11-30 起住 agent 仓（总入口），不在本仓：     │
+   (Agent)  │  agent/preset/allin/allin.patch.yml GOVERNANCE 段     │
+            │        ──渲染──▶ agent/.workbuddy/skills/…/SKILL.md   │
+            │  + 路由台账 agent/tools/orchestration/routes.yaml     │
+            │  + 对账门禁 agent/tools/gate/agent_parity.py (g21)    │
             └───────────────────────────────────────────────────────┘
                  │ 调度/放行                       │ 治理段文本注入(非运行时耦合)
         ┌───────────────────┐         ┌──────────────────────────────────┐
@@ -75,30 +79,38 @@
 - `docs/记录/`：审计 / 决策 / 交接 / 专题（只增不改）。
 - `docs/INDEX.md`：总目录，全部文档一张表；是文档索引契约门禁的登记面。
 
-### 2.1 治理大脑（Agent）—— 双形态落地
-- **WorkBuddy 侧**：`.workbuddy/skills/allin-governance-agent/SKILL.md`（本仓项目级 skill）。
-- **DSH 侧**：`preset/allin/allin.patch.yml` 的 `GOVERNANCE:BEGIN/END` 段（`config.id: allin`，
-  插入 `@deepseek-ai/dsh-agent-preset`）。
-- **DSH 治理段是唯一手改源，WorkBuddy 侧是它的事实投影**（2026-11-25 单写者口径，取代旧的「任一侧修改须同步另一侧」）：
-  `GOVERNANCE:BEGIN/END` 段**只**在 `preset/allin/allin.patch.yml` 里手改；`.workbuddy/skills/…/SKILL.md`
-  的治理段由 `preset/allin/refresh-gov-block.py --targets workbuddy` **渲染**而来 —— 它不是字节拷贝，
-  而是**事实子集**（仓名 / 定位仓根 / 开卷必读四份 / 铁律与规范编号 / 门禁道数与入口 / 派生副本清单 6 条），
-  散文不被覆盖但不得与投影表矛盾。四种形态合起来是 **三份字节副本**（agent 存档 / npm bundle / 挂载层，
-  靠 `reindent` 对齐缩进）+ **一份事实投影**（WorkBuddy 侧，渲染而来、不需要 `reindent`）。
-  漂移判据 = `preset/allin/refresh-gov-block.py --check`（落后 **exit 3**），已并入 `npm run check:preset-sync`；
-  `preset/allin/verify-mount.ps1` 的「同源层」仍在，但它只对**挂载层**记 WARN，不再是双端一致性的判据。
-- **路由表**：本仓已有 17 个专项 skill（`dsh-deploy-repair` / `c-drive-scan-clean` /
+### 2.1 治理大脑（Agent）—— 双形态落地，真身住 `agent` 仓（2026-11-30 迁出）
+
+> **归属变更**：按「大脑必须丢进 agent 总入口」定调（2026-11-30），大脑四件套已从本仓
+> 迁至 `agent` 仓：`preset/allin/`（DSH 部署包 + GOVERNANCE 手改真身 + 渲染器）、
+> `.workbuddy/skills/allin-governance-agent/`（WorkBuddy 形态）、
+> `tools/orchestration/routes.yaml`（路由台账）、`tools/gate/agent_parity.py`（g21 对账）。
+> 理由：本仓 `agent.contract.yml` 的 `forbids` 明列「会话总控」——大脑是总控人格，
+> 放本仓一直是历史违例；迁出后四仓边界与契约一致。
+> **本仓语义澄清**：大脑人格文本里说的「本仓」仍指**它治理的 allin 工作区**（不是 agent 仓）；
+> 只是文件物理位置换了，治理对象不变。
+
+- **真身位置**（`agent` 仓）：`preset/allin/allin.patch.yml` 的 `GOVERNANCE:BEGIN/END` 段
+  （`config.id: allin`，插入 `@deepseek-ai/dsh-agent-preset`），是**唯一手改源**。
+- **双形态**：WorkBuddy 侧 `agent/.workbuddy/skills/allin-governance-agent/SKILL.md` 是它的事实投影
+  （2026-11-25 单写者口径：`refresh-gov-block.py --targets workbuddy` **渲染**而来，非字节拷贝；
+  是**事实子集** —— 仓名 / 定位仓根 / 开卷必读四份 / 铁律与规范编号 / 门禁道数与入口 / 派生副本清单 6 条，
+  散文不被覆盖但不得与投影表矛盾）。
+- **漂移判据**：`agent/preset/allin/refresh-gov-block.py --check`（落后 exit 3），
+  已并入 agent 仓测试 `tests/test_brain_parity.py`。
+- **专项技能真身仍在本仓**：本仓有 **17 个专项 skill**（`dsh-deploy-repair` / `c-drive-scan-clean` /
   `cordis-v4-integration` / `electron-portable-gitee-release` / `gitee-blocked-file-fetch` /
   `gitee-push-from-extracted-dir` / `github-release-source-archive-download` /
   `lab-tournament-daily-automation` / `multilang-board-engine-lab` / `pluginplayer-win-build` /
   `pyglet-app-package-dist` / `pypi-publish-prep` / `repo-sync-remote-to-local` /
   `venv-security-audit` / `windows-node-env-diagnose` / `allin-audit-doc-check` /
-  `github-sync-audit`），匹配到即转交，不重造。**本段的数字与名单都是受判据管的**：
-  `python tools/gate/agent_parity.py` 核「这里写的 N == `routes.yaml` 条数 == `.workbuddy/skills/`
-  目录数 − 1（路由者自身，由台账 `router:` 字段声明）」——数字漏改、名单漏登记都会红（E106/E107）。
-  **2026-11-05 起该路由表有机器可读台账**（`tools/orchestration/routes.yaml`）与
-  **g21 四方对账门禁**（`tools/gate/agent_parity.py`，锚点计数=1 + 目录真身 + 声明数，已接 `run_all_gates.sh`；详见 §6）。
+  `github-sync-audit`），匹配即转交、不重造。大脑跨仓路由到它们（控制面编排执行知识）。
+- **对账判据（跨仓）**：`agent/tools/gate/agent_parity.py` 核「本段声明的 N == `routes.yaml` 条数
+  == 两仓 `.workbuddy/skills/` 目录并集 − 1（路由者自身，由台账 `router:` 字段声明）」。
+  它跨仓读本仓的 `docs/规范/SPEC-204-系统架构.md` 作声明载体之一——**真身在 agent、
+  叙事在被治理仓**是迁移后的既定形态，E106/E107/E108 任一不满足即红。
 - Agent 自身负责：治理放行判断、四事实源阅读、门禁总调度、文档新增流程、推送/发版纪律把守。
+
 
 ### 2.2 执行面 A —— allin Cordis CLI（`kernel/` + `allin_cli.py`）
 - **前门**：`allin_cli.py`（`argparse` 子命令 `tools` / `docs` / `platform` / `preset`），
@@ -173,8 +185,9 @@
 - **仓库体检** `allin-governance repocheck`（原 `repocheck/main.py`，2026-11-25 随公共核迁出本仓）：30 规则，0–10 健康分，text/json/csv/html 导出。
 - **仓库卫生** `repo_hygiene.py`：H1–H8 基线棘轮（`--all` 跑全量）。
 
-### 2.5 治理模式载体 —— `preset/allin/`
-- `allin.patch.yml`：DSH 声明式可重装副本（`config.id: allin`），含 `GOVERNANCE` 治理段。
+### 2.5 治理模式载体 —— `agent/preset/allin/`（2026-11-30 迁出本仓）
+- **整目录已迁 `agent` 仓**（见 §2.1 归属变更），本节只留索引；本仓不再有 `preset/`。
+- `allin.patch.yml`：DSH 声明式可重装副本（`config.id: allin`），含 `GOVERNANCE` 治理段（唯一手改源）。
 - `agent.cordis.yml`、`locate-root.ps1`（零配置跨机定位仓根）、`make-bundle.ps1`
   （封装 npm bundle，`-Check` 拦落后）、`verify-mount.ps1`（三层校验 + 漂移层）、
   `verify-upstream-merge.ps1`（上游 PR 合并门禁）、`bundle/`、`安装说明.md`。

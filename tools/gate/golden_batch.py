@@ -274,11 +274,18 @@ def _f_skill_tools():
     此前我断言写成「实际 >= 列出」（27>=2 恒真），等于没判；现在改等值比较。
     """
     root = Path(FACTS["root"]())
-    for p in (root / ".workbuddy" / "skills").glob("allin-governance-agent/SKILL.md"):
-        t = FACTS["_read"](p)
-        m = re.search(r"共\s*\*{0,2}(\d+)\*{0,2}\s*工具", t) or re.search(r"(\d+)\s*个工具", t)
-        if m:
-            return m.group(1)
+    # 大脑 2026-11-30 迁入 agent 总入口：SKILL.md 真身在 ../agent。两仓按序探测
+    # （本仓优先，兼容迁出前的旧布局；跨仓读是迁移后的既定形态，不是双源）。
+    candidates = [root / ".workbuddy" / "skills"]
+    sibling = root.parent / "agent" / ".workbuddy" / "skills"
+    if sibling.is_dir():
+        candidates.append(sibling)
+    for base in candidates:
+        for p in base.glob("allin-governance-agent/SKILL.md"):
+            t = FACTS["_read"](p)
+            m = re.search(r"共\s*\*{0,2}(\d+)\*{0,2}\s*工具", t) or re.search(r"(\d+)\s*个工具", t)
+            if m:
+                return m.group(1)
     return "<SKILL 无工具数自述>"
 
 

@@ -469,11 +469,9 @@ run "$PY" tools/gate/gate_metrics.py --selfcheck
 # agent 行为回归：门禁判得了仓库，判不了「agent 行为」（仓根自发现、工具面、人格自述与
 # registry 是否一致）。这组固定样例补的就是这一层 —— 改配置/提示词/工具面前后各跑一次。
 run "$PY" tools/gate/agent_regression.py
-# g21 agent-parity（2026-11-04 P2 编排工程化落地）：routes.yaml ⇄ SKILL.md 锚点 ⇄
-# GOVERNANCE 段锚点三方对账 + 15 个专项 skill 入口存在性（M5 skill 台账门禁化）。
-# 判据产物落 tools/gate/audit/g21-runs.jsonl（JSONL 逐行，audit/ 已被 .gitignore 覆盖）。
-# 放在 refresh-gov-block --check 之前：失败定位从「台账↔正文」到「正文↔副本」单向推进。
-run "$PY" tools/gate/agent_parity.py
+# g21 agent-parity（routes/SKILL/GOVERNANCE 三方对账）随治理大脑整体迁往 agent 仓
+# （2026-11-30 全哥定调「大脑必须丢进 agent 总入口」）；本仓门禁不再跑它，
+# 对账改由 agent 仓 tests/test_brain_parity.py 承接。
 # 月账一致性判据（2026-11-26 接入；registry 之外，登记于 tools/gate/README.md §12）。
 # 为什么不是 g 编号：它判的是 `docs/事实源/机器/<机>/月账/` 这种**各机自持**的运行时
 # 记录，不是「判仓库」的套件契约；而且其中 B 条要判**异机卷**的归属通道声明 ——
@@ -595,8 +593,6 @@ run "$PY" tools/gate/runtime_defaults_check.py --selftest
 run "$PY" tools/gate/runtime_defaults_check.py --check
 # 派生副本新鲜度：治理段一份正文 + 三份副本（存档件 / bundle / 已挂载 profile 层）。
 # 仓内门禁看不见仓外那份挂载层 —— 2026-10-29 它就落后了整整一代（仍写「15 道门禁」）。
-# 落后即 exit 3；本机没有挂载层时该脚本记 skipped（不是通过）。
-run "$PY" preset/allin/refresh-gov-block.py --check
 # monorepo 扫描口径已收编进 repocheck 本身（--profile，2026-11-07）：规则豁免
 # 语义由工具统一定义，不再在本脚本手写 --skip-rules（曾散落三处，属第二套口径的温床）。
 # 中间目录名单是本仓布局事实，仍由 --exclude 提供。

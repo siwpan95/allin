@@ -46,7 +46,10 @@ AUDIT = ROOT / "tools" / "gate" / "audit"
 LEDGER = ROOT / "tools" / "gate" / "ledger"
 GOLDEN = LEDGER / "agent_regression_golden.json"
 BASELINE = LEDGER / "agent_regression_baseline.json"
-PRESET = ROOT / "preset" / "allin" / "allin.patch.yml"
+#: 治理大脑 2026-11-30 迁入 agent 总入口（全哥定调「大脑必须丢进 agent」）；
+#: 本仓的行为回归里凡需读大脑载体的项，一律跨仓读 agent——这是迁移后的既定形态。
+AGENT_ROOT = ROOT.parent / "agent"
+PRESET = AGENT_ROOT / "preset" / "allin" / "allin.patch.yml"
 # 2026-11-25 公共核提仓：门禁清单 / gates 脚本随包走（allin-governance 仓）。
 # 从已安装包里解析；包未装时回退旧路径（只为给出可读错误，不是长期双源）。
 def _pkg_gatesuite() -> "Path":
@@ -100,9 +103,10 @@ def read_text(path):
 # --------------------------------------------------------------------------- #
 
 def case_repo_root():
-    """样例 1 · 定位仓根：仓根必须自证（索引 + 定位脚本都在）。"""
-    ok = (ROOT / "docs" / "INDEX.md").is_file() and (ROOT / "preset" / "allin" / "locate-root.ps1").is_file()
-    return ok, "仓根自证：docs/INDEX.md + preset/allin/locate-root.ps1"
+    """样例 1 · 定位仓根：本仓索引 + 大脑定位脚本（大脑住 agent 仓，跨仓判）。"""
+    ok = ((ROOT / "docs" / "INDEX.md").is_file()
+          and (AGENT_ROOT / "preset" / "allin" / "locate-root.ps1").is_file())
+    return ok, "仓根自证：docs/INDEX.md + agent 仓 preset/allin/locate-root.ps1"
 
 
 def case_gate_count_says_same():
@@ -141,12 +145,13 @@ def case_mcp_selftest():
 
 
 def case_carrier_parity():
-    """样例 5 · 多载体一致：preset 治理段、SKILL.md 与 agent.cordis.yml 说的是同一套事实。"""
-    gate = GATESUITE / "gates" / "g16_skill_preset_parity.py"
-    if not gate.is_file():
-        return False, f"g16 门禁脚本不存在：{gate}"
-    code, _ = run([sys.executable, str(gate), "--quiet"])
-    return code == 0, f"g16 退出码 {code}"
+    """样例 5 · 多载体一致：大脑四形态（GOVERNANCE 段 / agent.cordis / bundle / SKILL）
+    由 agent 仓自己的渲染器判——大脑迁出后本项**跨仓**调 `refresh-gov-block.py --check`。"""
+    script = AGENT_ROOT / "preset" / "allin" / "refresh-gov-block.py"
+    if not script.is_file():
+        return False, f"agent 仓大脑渲染器不存在：{script}（大脑应住 agent 总入口）"
+    code, _ = run([sys.executable, str(script), "--check"], cwd=str(AGENT_ROOT))
+    return code == 0, f"agent 侧渲染同步退出码 {code}"
 
 
 def case_docs_hub():

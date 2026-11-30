@@ -31,7 +31,7 @@
    - [`tools/docs_backlinks.py`](tools/docs_backlinks.py) —— 文档反向链接 / 影响面（改一篇文档前先看波及谁）。
    - [`allin-governance gitee`](allin-governance gitee) —— Gitee 建仓 / 转公开 / 发版 / 附件（令牌走 GITEE_TOKEN → GCM）。
    - `allin-governance github` —— GitHub 建仓 / 转公开 / SSH 增量推送 / 独立复核 + 三端增量巡检（**gitee 远端为权威**，单向 gitee → 本地 → GitHub）。随包分发为 `allin-governance github`；SOP 见 [`github-sync-audit`](.workbuddy/skills/github-sync-audit/SKILL.md)。
-   - [`preset/allin/`](preset/allin/安装说明.md) —— DeepSeek Harness 治理 preset 的声明式可重装副本。
+   - `preset/allin/`（**2026-11-30 起迁往 [`agent` 仓](https://gitee.com/siwpan/agent) 的 `preset/allin/`**）—— DeepSeek Harness 治理 preset 的声明式可重装副本；治理大脑已随「总入口」定调整体迁出本仓。
    - [`kernel/`](kernel/README.md) —— Python/Cordis 服务图，[`allin_cli.py`](allin_cli.py) 作统一命令行入口。
 3. **可安装包**：公共核已独立成仓 **[`allin-governance`](https://gitee.com/siwpan/allin-governance)**
    （PyPI 包同名，**当前版本 `2.5.24`**，版本演进见该仓 CHANGELOG）。本仓按版本号消费它，
@@ -161,7 +161,7 @@ allin docs portfolio --apply
 |---|---|
 | [`kernel/configs/cordis.allin.yml`](kernel/configs/cordis.allin.yml) | Cordis 服务图挂载配置：docs / platform / preset / tools 四大支柱经此装配 |
 | `kernel/registry.py` 的 `SERVICES` 白名单 | 把 entry name 钉死为代码边界，防止「配置即代码」评审绕过 |
-| [`preset/allin/allin.patch.yml`](preset/allin/allin.patch.yml) | DSH agent preset 治理段（`config.id: allin`）；改后须重跑 `make-bundle.ps1` 刷新 bundle，`refresh-gov-block.py --check` 门禁会拦截落后副本 |
+| `agent` 仓的治理 preset（原 `preset/allin/`，2026-11-30 迁出本仓） | DSH agent preset 治理段（`config.id: allin`）；改后须重跑 `make-bundle.ps1` 刷新 bundle，`refresh-gov-block.py --check` 门禁会拦截落后副本 |
 | `allin-governance` 包内 `_gatesuite/exceptions.yml` | 门禁例外台账（g18 解析，需解释器带 PyYAML）；随包分发，本仓不再内嵌 |
 | [`docs/事实源/机器分区索引.md`](docs/事实源/机器分区索引.md) | 多机检出时，各机仓根 / 发布区落点的**唯一事实源**；本 README 只写跨机共识，不写单一机器路径 |
 | `PLATFORM_REPOS_ROOT` 环境变量 | 覆盖 platform 注册表的发布区根；默认解析规则 `repos/<仓名>` → 仓的上一级 |

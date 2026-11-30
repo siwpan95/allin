@@ -90,6 +90,9 @@ $seg = [regex]::Match($raw, '(?s)<!-- GOVERNANCE:BEGIN -->.*?<!-- GOVERNANCE:END
 | `/allin/docs/新机配置汇总_2026-09-24.md` | `<仓根>/docs/事实源/机器分区索引.md` |
 
 - **上面的存档段按原样保留**（它是**出厂那份文件**的逐字节基线，段长与 SHA256 仍与之对应，用于升级时核对）。
-- **活载体是 [`../../preset/allin/allin.patch.yml`](../../preset/allin/allin.patch.yml) 与 `bundle/cordis.patch.yml`**（两者治理段逐字节一致）——
+- **活载体已迁 `agent` 仓（2026-11-30，大脑进总入口）**：现为 `agent/preset/allin/allin.patch.yml` 与
+  `agent/preset/allin/bundle/cordis.patch.yml`（两者治理段逐字节一致），不再是本仓 `preset/allin/`。
+  本段保留的是**历史存档**，核对升级时以 agent 仓活载体为准。
   2026-09-28 已按上表改成新路径，并**顺带修正了段内两处与实测相反的盘位表述**（原文写「F:/G: 已移除」，实测两块盘都在）。
-- 改动后用 `g14-preset` 复核（治理段成对有序、无盘符、persona 引用文件存在）；重建 bundle 用 `preset/allin/make-bundle.ps1`。
+- 改动后在 agent 仓用 `refresh-gov-block.py --check` 与 `agent_parity.py` 复核（治理段成对有序、无盘符、
+  persona 引用文件存在、四形态副本 fresh）；重建 bundle 用 `agent/preset/allin/make-bundle.ps1`。
