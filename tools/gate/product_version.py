@@ -255,7 +255,7 @@ def main(argv: list[str] | None = None) -> int:
                 print("[FAIL] 空 BOM 未判红（零 BOM 不能当通过）")
                 return EXIT_BLOCKING
             # 造一份假 BOM：commit 伪造 + 版本不符
-            (t / f"{BOM_PREFIX}9.9.9.yml").write_text(
+            fake_bom = (
                 'product_version: 9.9.9\ngenerated_at: "2026-11-30T00:00:00+08:00"\n'
                 'components:\n  allin:\n    commit: "' + "0" * 40 + '"\n'
                 '    version: "0.0.0"\n    tag: null\n'
@@ -264,7 +264,8 @@ def main(argv: list[str] | None = None) -> int:
                 '  govrule:\n    commit: "' + "0" * 40 + '"\n'
                 '    version: "0.0.0"\n    tag: null\n'
                 '  allin-governance:\n    commit: "' + "0" * 40 + '"\n'
-                '    version: "0.0.0"\n    tag: null\n', encoding="utf-8")
+                '    version: "0.0.0"\n    tag: null\n')
+            (t / f"{BOM_PREFIX}9.9.9.yml").write_text(fake_bom, encoding="utf-8")
             ok1, p1 = check(t)
             if ok1 or len(p1) < 4:
                 print(f"[FAIL] 伪造 BOM 未判红（只报 {len(p1)} 处）")
