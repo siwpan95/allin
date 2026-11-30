@@ -1,5 +1,27 @@
 # 机器事实 · `DESKTOP-KQABATS`
 
+> **时点** 2026-11-30 09:50（**@`DESKTOP-KQABATS` 周更月账自动化 + 发布区计数漂移订正 78 → 79** ——
+>   周一 09:30 自动化按指令落地：① allin `git pull --ff-only` 快进 `bee52a0 → c35a98f`
+>   （远端仅订正 @`DESKTOP-KQABATS` 月账 3 处交接卷链接层级）；`requirements-dev.txt` 公共核钉值 `2.5.24`
+>   与 `.venv` 已装版本一致，未升级；② `allin-governance ledger draft`（2.5.24）从
+>   `C:\Users\13122\WorkBuddy` 聚合 2026-11 会话日报 → `docs/记录/月账草稿/2026-11-30-月账草稿-DESKTOP-KQABATS.md`
+>   （21 天 / 107 节 / 补记 0 / 时钟可疑 20），登记 `REC-ML-03`（INDEX 记录份数自述 93 → 94、合计 148 → 149，`docs_index` blocking=0）；
+>   ③ 对照 @`DESKTOP-KQABATS` 月账：已入账 13 天、未入账 8 天（草稿有而月账无：11-03/04/05/16/17/18/19/20）；
+>   ④ 草稿与 INDEX 改动**均未提交**，提交推送待用户放行。
+>   **g20 红项消解**：门禁实测发布区 `E:\projects\repos` **79** 个目录而上一时点块记 78 ——
+>   漂移源为 **`_untracked_backup_20261129`**（2026-11-30 05:50 新出现的未跟踪备份目录，
+>   收纳批量拉取前的未跟踪目录副本，**非项目仓、非 @`DESKTOP-KQABATS` 本会话创建，来源待考**）；按铁律 6 以实测计数订正，
+>   该目录如何处置（移出发布区或删除）留待用户裁决，@`DESKTOP-KQABATS` 不动。
+>   **可机检断言**（判据见 `g20-facts`，现场复测 2026-11-30，10 项）：
+>   仓根 `E:\projects\repos\allin` **现存**；
+>   旧根 `E:\projects\allin` **已不存在**；
+>   发布区 `E:\projects\repos` **79** 个目录（11-29 时点 78，2026-11-30 新增 `_untracked_backup_20261129` 备份目录 +1）；
+>   主 Python `D:\Python314\python.exe` **现存**；`D:\musickit` **现存**；
+>   `D:\private-radio-stations` **现存**；`E:\projects\reference` **现存**；
+>   `E:\projects\_governance` **现存**；`E:\projects\foolproof-operation-master` **现存**；
+>   仓内门禁解释器 `E:\projects\repos\allin\.venv\Scripts\python.exe`（3.13.14）**现存**。）
+> **留痕** 实施流水 [@`DESKTOP-KQABATS` 月账 2026-11](月账/2026-11.md)（@`DESKTOP-KQABATS` 自留痕，无跨机传递项）
+
 > **时点** 2026-11-29 20:20（**@`DESKTOP-KQABATS` 双检出清退入备份区 + `ALLIN_ROOT` 订正 + 月账草稿落地** ——
 >   用户四项指令 + 两次补充一次落地：① pyinstaller / zhuangtaiji 两检出按 `py_test_runner` 惯例移入既定备份区
 >   `E:\projects\_repos_frozen_backup_2026-11-24\`（移动前预检 origin 在、HEAD 非空；zhuangtaiji 携带
