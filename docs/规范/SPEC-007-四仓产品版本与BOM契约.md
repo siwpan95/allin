@@ -58,12 +58,38 @@ components:
 1. **存在性**：至少一个 BOM 文件；空目录 = 未发布，判红（不是「没有版本」）。
 2. **版本格式**：`product_version` 符合 SemVer，且与文件名 `<产品版本>` 逐字一致。
 3. **commit 真实**：每个组件的 commit 在其仓 `git cat-file -t` 返回 `commit`；仓不存在或 commit 伪造 → 判红。
-4. **版本现场一致**：每个组件的 `version` 能从该仓现场文件读到且相等（allin/agent → package.json/pyproject.toml，govrule → `_version.py`，governance → `VERSION`）。
+4. **版本现场一致**（**仅最新 BOM**）：组件 `version` 要能从该仓现场文件读到且相等（allin/agent → package.json/pyproject.toml，govrule → `_version.py`，governance → `VERSION`）。**只对产品版本最大的那份 BOM 生效** —— 见 §4.1 冲突 A。
 5. **四仓齐备**：必须正好四个组件，缺仓/多仓判红（防止只登记三仓造成回滚漏一个）。
 6. **时点有效**：`generated_at` 可解析为带时区的 ISO 8601。
-7. **tag 绑定**（2026-11-30 补）：每个 BOM 必须有同名产品版本 tag `v<版本>`，且该 tag 指向的提交树里**包含这个 BOM 文件**（`git cat-file -e v<版本>:docs/事实源/<文件>`）。防「BOM 与 tag 脱钩」——tag 打在别的提交上、或 tag 建了但 BOM 没进去，都会让定位断链。
+7. **tag 绑定**（2026-11-30 补，2026-12-01 修订范围）：BOM 必须有同名产品版本 tag `v<版本>`，且该 tag 指向的提交树里**包含这个 BOM 文件**（`git cat-file -e v<版本>:docs/事实源/<文件>`）。防「BOM 与 tag 脱钩」。**该判据只对已被 git 跟踪的 BOM 生效** —— 见 §4.2 冲突 B。
 
 退出码：`0` 全绿 · `1` 有违规 · `2` 用法错。与所有门禁一致，**SKIP 不算通过**。
+
+### 4.1 冲突 A：「只增不改」×「版本现场一致」不能同时成立（2026-12-01 修订）
+
+旧判据要求**每一份** BOM 的组件版本都与现场一致。但 BOM 是 append-only 的历史快照，
+组件只要发过版，旧 BOM 就与今天现场不一致，而且**改环境消不掉**。
+
+**现象**：某组件发过新版本后，把消费仓的 venv 与依赖声明都降回旧版本，
+门禁仍报旧 BOM 与现场不一致 —— 因为「现场」读的是**对端仓的版本文件**
+（`pyproject.toml` / `_version.py` / `VERSION`），那是「已发布事实」，不是本机环境。
+照旧判据，旧 BOM 会永久红且无合法动作可消除。（本机观测经过进各机月账，不写进公共规范。）
+
+**修订**：版本现场一致只校验**最新 BOM**（按 `product_version` 取最大）。
+旧 BOM 仍校验存在性 / SemVer / commit 真实 / 四仓齐备 / 时点有效 —— 这些是历史快照该有的约束。
+
+### 4.2 冲突 B：tag 与提交互锁（2026-12-01 修订）
+
+tag 必须锚定「含该 BOM 的提交」，而该提交要先过本门禁；刚 `--bump` 出来的 BOM
+尚未提交，此时不可能存在锚定它的 tag → 死锁。
+
+**修订**：tag 判据只对**已进入 HEAD 提交树**的 BOM 生效
+（`git cat-file -e HEAD:<path>`）。尚未提交 = 正在准备发布，跳过；
+一旦提交（进 HEAD），就必须有锚定它的 tag。这样「bump → 提交 → 打 tag → 复跑」单向可完成。
+
+> 判据必须用 `cat-file -e HEAD:` 而**不是** `git ls-files --error-unmatch`：
+> 后者在 `git add` 之后就会成功（文件已进索引），但那时还没提交、不可能有 tag
+> —— 该变体当场把一个准备发布的 BOM 判红（2026-12-01 踩到，已改）。
 
 ## 5. 回滚与定位流程
 

@@ -163,6 +163,16 @@ def check(repos: Path) -> tuple[bool, list[str]]:
     check_tags = repos.resolve() == REPOS.resolve()
     if not boms:
         return False, ["没有任何 BOM 文件——整体打包无版本可定位（SPEC-007 §4）"]
+
+    # 只有**最新** BOM 与现场比对（2026-12-01 修，SPEC-007 冲突 A）。
+    # 「只增不改」+「版本必须与现场一致」两条判据不能同时成立：旧 BOM 永久保留
+    # 生成时的组件版本，组件只要发过版，旧 BOM 就与今天现场不一致，且**改环境消不掉**
+    # （实测：把 venv 与 requirements 都降回 2.5.24 仍然红 —— 因为 live 读的是对端仓的
+    #  pyproject.toml，那是「已发布事实」）。旧 BOM 是历史快照，只校验 commit 真实。
+    def _ver_key(v: str) -> tuple:
+        return tuple(int(x) for x in v.split("."))
+    latest_ver = max((p.name[len(BOM_PREFIX):-len(".yml")] for p in boms), key=_ver_key)
+
     for p in boms:
         version = p.name[len(BOM_PREFIX):-len(".yml")]
         label = p.name
@@ -197,13 +207,33 @@ def check(repos: Path) -> tuple[bool, list[str]]:
                                capture_output=True, text=True, timeout=20)
             if r.returncode != 0 or r.stdout.strip() != "commit":
                 problems.append(f"{label}/{name}: commit {commit[:8]} 在该仓不存在")
-            try:
-                live = _read_version_file(repo)
-                if live != ver:
-                    problems.append(f"{label}/{name}: BOM 版本 {ver} ≠ 现场 {live}")
-            except (OSError, ValueError, RuntimeError) as exc:
-                problems.append(f"{label}/{name}: 现场版本读不到：{exc}")
+            if version == latest_ver:
+                # 仅最新 BOM 要求与现场一致；旧 BOM 是历史快照（见上方 latest_ver 注释）
+                try:
+                    live = _read_version_file(repo)
+                    if live != ver:
+                        problems.append(f"{label}/{name}: BOM 版本 {ver} ≠ 现场 {live}")
+                except (OSError, ValueError, RuntimeError) as exc:
+                    problems.append(f"{label}/{name}: 现场版本读不到：{exc}")
         if check_tags:
+            # 只对**已进入 HEAD 提交树**的 BOM 要求 tag（2026-12-01 修，SPEC-007 冲突 B）。
+            # tag `release-v<版本>` 必须锚定「含该 BOM 的提交」，而该提交要先过本门禁
+            # → 死锁。刚 --bump 出来的 BOM 尚未提交，此时不可能有 tag，应跳过；
+            # 一旦提交（进 HEAD），就必须有锚定它的 tag —— 这样
+            # 「提交 → 打 tag → 复跑」是单向可完成的。
+            # 判据用 `cat-file -e HEAD:<path>` 而**不是** `ls-files`：后者在 `git add`
+            # 之后就会成功（文件已进索引），但那时还没提交、不可能有 tag（2026-12-01 踩到）。
+            tracked = True
+            try:
+                rel = p.resolve().relative_to((repos / "allin").resolve()).as_posix()
+                r2 = subprocess.run(
+                    ["git", "-C", str(repos / "allin"), "cat-file", "-e", f"HEAD:{rel}"],
+                    capture_output=True, text=True, timeout=20)
+                tracked = r2.returncode == 0
+            except (ValueError, OSError, subprocess.SubprocessError):
+                tracked = True  # 判不清就按「已进 HEAD」处理，宁可要求 tag 也不放过
+            if not tracked:
+                continue  # 尚未提交：正在准备发布，tag 尚不存在属正常
             ok_tag, why = _tag_holds_bom(f"release-v{version}", p, repos / "allin")
             if not ok_tag:
                 problems.append(f"{label}: {why}（产品版本 tag 必须锚定含该 BOM 的提交）")

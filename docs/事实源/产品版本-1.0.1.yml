@@ -1,0 +1,21 @@
+# 产品版本 1.0.1 · BOM（SPEC-007）—— 只增不改，回滚唯一依据
+# 字段由 tools/gate/product_version.py --bump 现场生成，禁止手写。
+product_version: 1.0.1
+generated_at: "2026-12-01T07:24:31+08:00"
+components:
+  allin:
+    commit: "09572eebc50adc1ee4701f13064c33e53a3a054e"
+    version: "0.1.0"
+    tag: null
+  agent:
+    commit: "632ebccbbf6035ecba4bb0c2841083d592176f9d"
+    version: "1.0.2"
+    tag: null
+  govrule:
+    commit: "9217deb44f90d9660100b98f3e11f944efc92e6c"
+    version: "1.31.15"
+    tag: v1.31.15
+  allin-governance:
+    commit: "238bf210144c5ac0b4a2c67081190b50811a5fa3"
+    version: "2.5.26"
+    tag: v2.5.26

@@ -4,7 +4,7 @@
 > **怎么用**：想找东西先在这里搜；**不要**靠翻目录。找"规矩"看 `规范/`，找"现在的值"看 `事实源/`，找"当时怎么发生的"看 `记录/`。
 > **谁保证它不过期**：`python tools/gate/docs_index.py`（判据 D1–D19）——文件没登记、登记没文件、规范缺头部、规范名带日期、分类错位、ASCII 别名缺失、交接卷断号、计划闭环、事实源留痕、**本行自述份数与实际不符**，任一条都报红。
 > **分类判据与命名规则**：见 [`规范/SPEC-005-文档枢纽契约.md`](规范/SPEC-005-文档枢纽契约.md)。
-> **时点** 2026-11-30 ｜ **覆盖** 根 4 + 规范 22 + 事实源 31 + 记录 94 = **151 份**（不含 `md/` 历史树 232 篇）
+> **时点** 2026-11-30 ｜ **覆盖** 根 4 + 规范 22 + 事实源 32 + 记录 94 = **152 份**（不含 `md/` 历史树 232 篇）
 > ⚠ **本行份数由门禁 D8 逐次核对**：改完文档忘了改这里的数字会直接报红（2026-09-28 曾出现「头部写 51 / 实际 49」）。
 
 | 类别 | 目录 | ASCII 别名 | 是什么 | 可变性 |
@@ -69,7 +69,7 @@
 
 > **预留**：`SPEC-008–099`（铁律总纲扩充）、`SPEC-106–199`（流程，其中 106/107 已用）、`SPEC-203–299`（项目契约）、`SPEC-301–399`（协作/外部接口）、`SPEC-902–999`（存档）。
 
-## 三、事实源（`事实源/`，31 份）
+## 三、事实源（`事实源/`，32 份）
 
 **头部契约**：时点 / 观测工具 / 失效条件（`g07-doc-freshness` 强制）。
 
@@ -105,6 +105,7 @@
 | FACT-20 | [runtime_defaults.json](事实源/runtime_defaults.json) | 2026-11-11 | **运行时超时默认值结构化权威源**（机器可读、零第三方依赖）：`unit=seconds` + key→正整数秒；由 `tools/runtime_defaults.py` 统一读取，消费方为首批 8 处 + venv_security 9 处 subprocess/urlopen 超时（值不变，仅换字面量为 `timeout(key)`） | `tools/runtime_defaults.py` · `tools/gate/runtime_defaults_check.py`（审计 M-10 / P2 #20） |
 | FACT-21 | [registry分类词表.md](事实源/registry分类词表.md) | 2026-11-13 | **registry `category` 受控枚举唯一事实源**（机器可读孪生 = `platform/registry/categories.yaml`）：13 类（`game`/`engine`/`ai`/`content`/`media`/`music`/`player`/`crawler`/`tool`/`automation`/`platform`/`prototype`/`unclassified`）+ 类型优先的归类判据 + 本轮 19 条重分类清单 + 与 `build_batch.mjs` 的已知耦合 + 借鉴记账（Wikipedia CC BY-SA 4.0 / GitHub Topics） | `platform/registry/projects/*.yaml` 的 `category` 字段 · 与 [工具分类索引](事实源/工具分类索引.md)（人向七类）、[组合分级决策索引](事实源/组合分级决策索引.md)（决策层）三者分层 |
 | FACT-30 | [产品版本-1.0.0.yml](事实源/产品版本-1.0.0.yml) | 2026-11-30 | **四仓整体打包的首版 BOM**（产品版本 1.0.0）：记录四仓现场 commit + 组件版本 + tag，作为安装包定位与回滚的唯一锚点；机器生成、只增不改。组件版本各异（allin 0.1.0 / agent 1.0.2 / govrule 1.31.15 / governance 2.5.24），不强行对齐 | [`SPEC-007`](规范/SPEC-007-四仓产品版本与BOM契约.md) · `tools/gate/product_version.py` |
+| FACT-31 | [产品版本-1.0.1.yml](事实源/产品版本-1.0.1.yml) | 2026-12-01 | **四仓整体打包第二个 BOM**（产品版本 1.0.1）：组件版本随 allin-governance 2.5.26 抬升（allin 0.1.0 / agent 1.0.2 / govrule 1.31.15 / governance 2.5.26）；机器生成、只增不改。1.0.0 保留为历史快照，不与今天现场比对 | [`SPEC-007`](规范/SPEC-007-四仓产品版本与BOM契约.md) · `tools/gate/product_version.py` |
 | FACT-31 | [产品版本清单](事实源/) | 2026-11-30 | BOM 族入口：`产品版本-<SemVer>.yml` 一份一版，新增整体发版时追加、旧版不删（回滚要能查老快照）；当前仅 1.0.0 | `tools/gate/product_version.py --bump <版本>` 生成 |
 
 ## 四、记录（`记录/`，94 份，**只增不改，不作为约束**）
