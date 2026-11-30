@@ -1,0 +1,27 @@
+id: four-repo-env
+name: four-repo-env · 四仓协同开发虚拟机环境配置（Hyper-V/Windows 主力 + Multipass/Ubuntu 辅助）
+category: automation
+version: 0.0.0
+path: repos/four-repo-env
+checkout: local
+status: active
+manual: true
+note: >-
+  2026-12-01 补登记（@DESKTOP-KQABATS 代登记，用户放行）：四仓（allin / agent / govrule /
+  allin-governance，版本契约见 SPEC-007）协同开发用的 VM 环境仓 —— 黄金父盘构建、差异盘重置、
+  guest 内按 `manifests/repos.json` 拉四仓建 venv、无人值守安装模板与首启配置，属环境供给/引导自动化 ⇒
+  category: automation。骨架期无版本管理（version 0.0.0，同 piano 先例），无 tag。
+  launch 为打开目录（配置仓同 write 先例）；verify 用 `python -m json.tool` 校验仓内
+  单一事实源 `manifests/repos.json`（无副作用、无三方依赖）。仓自带 `gates/smoke.ps1`
+  宿主实测 exit 0，但须 `-ExecutionPolicy Bypass` 才能跑且 platform 审计禁解释器内联
+  flag，故不进 registry verify（判据见 platform/packages/core/src/registry.js S-1）。
+  ⚠ 仓内 README 两处口径过期（2026-11-29 自述）：「未 git init，未推送」——实测已有提交并挂
+  `origin https://gitee.com/siwpan/four-repo-env.git`；「没有运行时 Python 依赖」——
+  `hyper-v/make_unattend_iso.py` 实际 import 三方 `pycdlib`。待该仓自修。
+launch:
+  command: explorer .
+publish:
+  repo: siwpan/four-repo-env
+  branch: master
+verify:
+  command: python -m json.tool manifests/repos.json
