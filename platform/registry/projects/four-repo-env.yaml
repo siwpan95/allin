@@ -7,7 +7,7 @@ checkout: local
 status: active
 manual: true
 note: >-
-  2026-12-01 补登记（@DESKTOP-KQABATS 代登记，用户放行）：四仓（allin / agent / govrule /
+  2026-12-01 补登记（跨机代登记，用户放行；登记者归属见该机分区文件，不写进公共核）：四仓（allin / agent / govrule /
   allin-governance，版本契约见 SPEC-007）协同开发用的 VM 环境仓 —— 黄金父盘构建、差异盘重置、
   guest 内按 `manifests/repos.json` 拉四仓建 venv、无人值守安装模板与首启配置，属环境供给/引导自动化 ⇒
   category: automation。骨架期无版本管理（version 0.0.0，同 piano 先例），无 tag。

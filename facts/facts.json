@@ -580,6 +580,15 @@
       "source_file": "platform/registry/projects/dwarf-scrolls.yaml"
     },
     {
+      "project_id": "four-repo-env",
+      "name": "four-repo-env · 四仓协同开发虚拟机环境配置（Hyper-V/Windows 主力 + Multipass/Ubuntu 辅助）",
+      "category": "automation",
+      "version": "0.0.0",
+      "path": "repos/four-repo-env",
+      "publish_repo": "siwpan/four-repo-env",
+      "source_file": "platform/registry/projects/four-repo-env.yaml"
+    },
+    {
       "project_id": "game-prototypes",
       "name": "游戏原型归档仓 · ③收敛合并落点",
       "category": "game",

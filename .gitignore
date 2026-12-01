@@ -162,3 +162,6 @@ deploy/graphrag/input/
 
 # AI Agent 变更日志构建产物（输出目录可由 AI_AGENT_CHANGELOG_OUT 覆盖）
 scripts/ai-agent-changelog/out/
+
+# ML 运行时产物（2026-12-01）：模型权重、词表缓存，均由 train 生成，不入库
+.ml/
