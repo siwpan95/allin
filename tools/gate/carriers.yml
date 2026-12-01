@@ -46,3 +46,11 @@ carriers:
     role: shipped
     used_by: [g14_preset]
     note: 随能力层出厂的参照份，g14 用它判「插件序列有没有漂移」
+
+  - id: gate-suite
+    owner: allin-governance
+    path: allin-governance/src/allin_governance/_gatesuite
+    role: suite
+    used_by: [check_gate_effects]
+    note: 判据套件源码（20 条 gates）。副作用扫描读这里而不是装好的包——
+      装好的包是**上一个发版**，改完源码还没发时扫描会看不到改动（假绿）

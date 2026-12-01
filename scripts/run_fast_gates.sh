@@ -78,6 +78,9 @@ echo "----------------------------------------"
 run_fast "check_arch_assets"        "$PY" tools/gate/check_arch_assets.py
 run_fast "check_gate_drift"         "$PY" tools/gate/check_gate_drift.py
 run_fast "check_hook_layers"        "$PY" tools/gate/check_hook_layers.py
+# 判据副作用面（② 能力级 effect 标签）：扫描 ⊆ 声明 + 联网判据不得进 pre-commit。
+# 它只读源码、AST 级、毫秒量级，所以放得进 pre-commit 层（ADR-0017）。
+run_fast "check_gate_effects"       "$PY" tools/gate/check_gate_effects.py
 run_fast "runtime_defaults"         "$PY" tools/gate/runtime_defaults_check.py
 run_fast "check_readme_refs"        "$PY" tools/gate/check_readme_refs.py
 run_fast "product_version"          "$PY" tools/gate/product_version.py
