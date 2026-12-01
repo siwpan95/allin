@@ -893,86 +893,86 @@ tiering:
 - repo: music-prompt-generator
   seq: 124
   domain: AI/大模型
-  tier: ④止损
-  action: 纯 Suno/Udio 提示词生成，无模型、无护城河，停止投入
-  archive_target: 删除(确认后)
+  tier: ③收敛合并
+  action: 收敛合并：迁入 music-prototypes（保留 git 历史），原仓删除。2026-12-01 调研复核存在更好实现：SongAI Farm 等在线提示词生成器 + awesome-ai-music-prompts 开源语料库
+  archive_target: music-prototypes
   note: 薄音乐件
 - repo: novel-down
   seq: 125
   domain: 小说/网文
-  tier: ④止损
-  action: 网络小说离线阅读（免费章节），爬版权内容，法律灰，停止投入
-  archive_target: 删除(确认后)
+  tier: ③收敛合并
+  action: 收敛合并：迁入 dev-toolkit（保留 git 历史），原仓删除。2026-12-01 调研复核存在更好实现：So-Novel / Tomato Novel Downloader / novel-downloader（多书源、EPUB/TXT、2026 仍活跃）
+  archive_target: dev-toolkit
   note: 爬虫灰+版权
 - repo: bilibili-helper-py
   seq: 126
   domain: 爬虫/采集
-  tier: ④止损
-  action: B站视频下载（Playwright），源站强反爬+ToS 灰，停止投入
-  archive_target: 删除(确认后)
-  note: 爬虫灰+脆
+  tier: ②保留
+  action: B站视频下载桌面版（Playwright）：2026-12-01 用户指认已转为活跃仓，由 ④止损 改档 ②保留，继续维持
+  archive_target: ''
+  note: 爬虫灰+脆；2026-12-01 改档（用户定）
 - repo: crawl-hub
   seq: 127
   domain: 爬虫/采集
-  tier: ④止损
-  action: 爬虫统一启动器，依赖脆弱源，停止投入
-  archive_target: 删除(确认后)
+  tier: ③收敛合并
+  action: 收敛合并：迁入 dev-toolkit（保留 git 历史），原仓删除。2026-12-01 调研复核存在更好实现：Scrapy / Crawlee / Firecrawl / Crawl4AI 等活跃开源框架全面覆盖
+  archive_target: dev-toolkit
   note: 爬虫灰+脆
 - repo: image-scraper
   seq: 128
   domain: 爬虫/采集
-  tier: ④止损
-  action: 多源图片爬虫，源站反爬+ToS 灰，停止投入
-  archive_target: 删除(确认后)
+  tier: ③收敛合并
+  action: 收敛合并：迁入 dev-toolkit（保留 git 历史），原仓删除。2026-12-01 调研复核存在更好实现：gallery-dl（20.6k★、数百站点、持续发版）
+  archive_target: dev-toolkit
   note: 爬虫灰+脆
 - repo: midjourney_video
   seq: 129
   domain: 爬虫/采集
-  tier: ④止损
-  action: Midjourney 视频下载，源站强反爬+ToS 灰，停止投入
-  archive_target: 删除(确认后)
+  tier: ③收敛合并
+  action: 收敛合并：迁入 media-prototypes（保留 git 历史），原仓删除。2026-12-01 调研复核存在更好实现：mjScraper（Playwright 浏览器上下文下载）/ OpenCLI MJ 适配器 / ComfyUI MJ-Scraper
+  archive_target: media-prototypes
   note: 爬虫灰+脆
 - repo: photo
   seq: 130
   domain: 爬虫/采集
-  tier: ④止损
-  action: 网页图片解析下载，脆弱+同质，停止投入
-  archive_target: 删除(确认后)
+  tier: ③收敛合并
+  action: 收敛合并：迁入 dev-toolkit（保留 git 历史），原仓删除。2026-12-01 调研复核存在更好实现：gallery-dl（同 image-scraper 判据）
+  archive_target: dev-toolkit
   note: 爬虫灰+脆
 - repo: sfx-download
   seq: 131
   domain: 爬虫/采集
-  tier: ④止损
-  action: 免费公版音频爬取，同质+维护重，停止投入
-  archive_target: 删除(确认后)
+  tier: ③收敛合并
+  action: 收敛合并：迁入 music-prototypes（保留 git 历史），原仓删除。2026-12-01 调研复核存在更好实现：Freesound 官方 freesound-python + fsnd CLI（搜索/元数据/原始文件下载）
+  archive_target: music-prototypes
   note: 爬虫灰+脆
 - repo: csmusic
   seq: 132
   domain: 音乐/音频
-  tier: ④止损
-  action: CS 音乐盒 MP3 成品库+下载脚本，薄，停止投入
-  archive_target: 删除(确认后)
-  note: 薄音乐件
+  tier: ②保留
+  action: CS 音乐盒 MP3 成品库（94 盒 / 1138 首）+下载脚本：2026-12-01 调研复核无更好实现接任（成品数据库本体即资产），由 ④止损 改档 ②保留
+  archive_target: ''
+  note: 薄音乐件；2026-12-01 改档（用户规则：无更好实现→改活跃档）
 - repo: mp
   seq: 133
   domain: 音乐/音频
-  tier: ④止损
-  action: 随机音乐生成+可视化，薄，停止投入
-  archive_target: 删除(确认后)
+  tier: ③收敛合并
+  action: 收敛合并：迁入 music-prototypes（保留 git 历史），原仓删除。2026-12-01 调研复核存在更好实现：仓内 bloodmusic①（AutoWav 算法作曲）+ 开源 MusicGen / Stable Audio Open
+  archive_target: music-prototypes
   note: 薄音乐件
 - repo: radio_special_instruments
   seq: 134
   domain: 音乐/音频
-  tier: ④止损
-  action: 特殊乐器采样包库+下载脚本，薄，停止投入
-  archive_target: 删除(确认后)
-  note: 薄音乐件
+  tier: ②保留
+  action: 特殊乐器采样包库（CC0 等）+下载脚本：2026-12-01 调研复核无更好实现接任（Freesound/VCSL 规模大但无本仓「特殊乐器」定向收藏），由 ④止损 改档 ②保留
+  archive_target: ''
+  note: 薄音乐件；2026-12-01 改档（用户规则：无更好实现→改活跃档）
 - repo: wav_music_gen
   seq: 135
   domain: 音乐/音频
-  tier: ④止损
-  action: 零依赖随机 WAV 生成器，薄、无差异，停止投入
-  archive_target: 删除(确认后)
+  tier: ③收敛合并
+  action: 收敛合并：迁入 music-prototypes（保留 git 历史），原仓删除。2026-12-01 调研复核存在更好实现：仓内实证 bloodmusic autowav（其 README 明记「自 wav_music_gen 并入」）
+  archive_target: music-prototypes
   note: 薄音乐件
 - repo: dev-toolkit
   seq: 136
