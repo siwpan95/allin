@@ -10,9 +10,20 @@
 
 layers:
   pre-commit:
-    # 秒级、离线。pre-commit 脚本里实际调用的是 npm run check:precommit
+    # 秒级、离线。pre-commit 钩子只是薄壳：它 `npm run check:precommit` →
+    # `scripts/run_fast_gates.sh`，真正的检查器都列在那份脚本里（2026-12-01 起
+    # check_hook_layers 的 C3/C4 会同时扫 hook 与该脚本——只扫 hook 等于只查门牌不查屋里）。
     - "check:precommit"
     - "tools/gate/check_ps1_bom.py"   # 暂存面含 .ps1 时跑（编码门禁，秒级）
+    - "tools/gate/check_arch_assets.py"
+    - "tools/gate/check_conflict_markers.py"
+    - "tools/gate/check_gate_drift.py"
+    - "tools/gate/check_gate_effects.py"
+    - "tools/gate/check_hook_layers.py"
+    - "tools/gate/check_readme_refs.py"
+    - "tools/gate/docs_index.py"
+    - "tools/gate/product_version.py"
+    - "tools/gate/runtime_defaults_check.py"
 
   pre-push:
     # 需要网络/远端，推送前跑一次

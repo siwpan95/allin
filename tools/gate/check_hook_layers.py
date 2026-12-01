@@ -41,6 +41,15 @@ LAYER_SCRIPT = {
     "pre-push": "pre-push",
 }
 
+#: 除 hook 之外，**该层真正干活的脚本**（2026-12-01 补）。
+#:
+#: 为什么：pre-commit 钩子只是薄壳，它 `npm run check:precommit` → `scripts/run_fast_gates.sh`，
+#: 十个检查器都写在那份脚本里。只扫 hook 等于只查了「门牌」，没查「屋里谁在干活」——
+#: 往 run_fast_gates.sh 里加一条检查器，C4 完全看不见（这是本仓 W 类漂移的最后一个洞）。
+LAYER_SOURCES = {
+    "pre-commit": ("scripts/run_fast_gates.sh",),
+}
+
 #: C4 白名单：这些词在 hook 脚本里出现属正常（解释器、通用工具），不是"判据标识"
 IGNORE_TOKENS = {
     "python", "python.exe", "sh", "bash", "npm", "node", "git", "ls", "cd", "echo",
@@ -99,16 +108,24 @@ def _check() -> tuple[list[str], list[str]]:
     if out.replace("\\", "/").rstrip("/") != "tools/gate/hooks":
         blocks.append(f"C2 core.hooksPath = {out or '(未设置)'}，应为 tools/gate/hooks")
 
-    # C3/C4 双向
+    # C3/C4 双向（扫 hook + 该层真正干活的脚本）
     for layer, name in LAYER_SCRIPT.items():
         p = HOOKS / name
         if not p.is_file():
             continue
-        text = p.read_text(encoding="utf-8", errors="replace")
+        texts = [p.read_text(encoding="utf-8", errors="replace")]
+        for rel in LAYER_SOURCES.get(layer, ()):
+            extra = ROOT / rel
+            if extra.is_file():
+                texts.append(extra.read_text(encoding="utf-8", errors="replace"))
+            else:
+                # 声明存在但文件没了：那是新的漂移，别静默
+                blocks.append(f"C3 {layer}: 层脚本 {rel} 不存在（LAYER_SOURCES 声明了它）")
+        joined = "\n".join(texts)
         declared = decl.get(layer, [])
 
         for token in declared:
-            if token not in text:
+            if token not in joined:
                 blocks.append(f"C3 {layer}: 声明了 {token!r} 但脚本里没有（声明与实现漂移）")
 
         # C4：脚本里出现的「像判据」的字面量，必须登记。
@@ -117,7 +134,7 @@ def _check() -> tuple[list[str], list[str]]:
         # 排除注释行与 echo 行：两者都是「给人看的提示」，不是判据调用。
         # 2026-12-01 实测：pre-commit 的 echo 里写着「全量核查：npm run check」，
         # 不过滤会把 run_all_gates.sh 误判成 pre-commit 层的判据。
-        code_lines = [ln for ln in text.splitlines()
+        code_lines = [ln for ln in joined.splitlines()
                       if not ln.lstrip().startswith("#") and not ln.lstrip().startswith("echo")]
         code = "\n".join(code_lines)
         for token in sorted(set(re.findall(r"[A-Za-z0-9_:./-]+\.(?:py|sh|ps1|mjs)|[a-z]+:[a-z-]+", code))):
