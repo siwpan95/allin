@@ -1,0 +1,39 @@
+# 门禁「不适用条件」声明（PDE：判据回到 PDP 侧）
+#
+# 2026-12-01 O1：此前这些判定以 `BENIGN_SKIP_PATTERNS` 硬编码在 `scripts/run_all_gates.sh` 里。
+# 新增一道门禁时，「它什么情况算不适用」这条判据要**人工同步到白名单**——
+# 漏登已踩 2 次（`scan_hardcoded`、`publish_area_gate`，后者 2026-11-21 首接时漏登，
+# 表现为「本地全绿、CI 红」）。误登则相反：真失败被当环境不适用，等于把 SKIP 当 pass 偷渡。
+#
+# 根因是结构：判据的**持有者**（门禁自己）与**存放地**（编排脚本）分离。
+# 本文件把存放地挪到与门禁同一侧：**新增门禁在这里声明一行，脚本只读**。
+#
+# 权威：`scripts/run_all_gates.sh` 的 `is_environmental_skip()` 读 `gates:` 的键做前缀匹配。
+# 缺失或解析失败时脚本回退到内置白名单并**打印 warn**（不静默降级）。
+
+# 条件 → 人读含义（只作文档用途，脚本不读这一节）
+conditions:
+  no_publish_area: 发布区根不存在或为空（无同级 repos/，且本仓不在发布区内）
+  missing_node_deps: platform/node_modules 或 website/node_modules 缺失
+  no_shell_host: 找不到可用的 shell 宿主（Windows 侧 .ps1 门禁需要它）
+  no_platform_dir: 仓内无 platform/ 目录
+  govrule_unavailable: govrule 未安装，或规则目录缺失
+
+# 门禁 tag 前缀 → 条件。
+# 键必须与脚本里 `note_skip "xxx:skip(...)"` 的字面标签**逐字对应**——
+# 这些标签是历史留痕口径（`gate-runs.jsonl` 里已有存量），改标签会让历史不可比。
+gates:
+  "repo_hygiene:skip(": no_publish_area
+  "publish_area_gate:skip(": no_publish_area
+  "smoke:e2e:skip(missing-node-deps": missing_node_deps
+  "restore-drill:skip(no-powershell": no_shell_host
+  "scan_hardcoded:skip(no-powershell": no_shell_host
+  "platform:skip(no-platform-dir": no_platform_dir
+  "govrule:skip(": govrule_unavailable
+
+# 明确**不**声明为「不适用」的（注释自证，防后人顺手加进来）：
+#   - `check_tags` 的离线模式：远程比对是**可选加强**，不是环境缺失。
+#     记成不适用会把每次本地跑批的 status 从 clean 降成 incomplete
+#     （脚本 §9 处有完整说明）。它走的是 if/else 分支，不调 note_skip。
+#   - 任何 `SKIPPED (not a pass)` 形态的判据自跳：那是**判据自己的结论**，
+#     不是编排层的不适用判定，不该进这张表。

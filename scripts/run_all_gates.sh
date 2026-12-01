@@ -95,17 +95,38 @@ skips=()
 # 未命中 → skips[]（真实性 SKIP，status=incomplete）。新增环境性 SKIP 必须同步登记，
 # 否则会被误算成「本应跑却没跑」让 status 失真（scan_hardcoded 此前即漏登）；反过来
 # 也**不得**把真实失败/真实缺失塞进白名单 —— 那是把 SKIP 当 pass 的反向偷渡。
-BENIGN_SKIP_PATTERNS=(
-  'repo_hygiene:skip('
-  # 发布区治理门禁：CI 上无同级 repos/ 是**环境不适用**，与 repo_hygiene 同款。
-  # 2026-11-21 首接时漏登此标签 ⇒ CI 把它当「真实性 SKIP」判 exit 2，
-  # 全量门禁本地绿但 CI 红 —— 与首次接 scan_hardcoded 时踩的是同一坑。
-  'publish_area_gate:skip('
-  'smoke:e2e:skip(missing-node-deps'
-  'restore-drill:skip(no-powershell'
-  'scan_hardcoded:skip(no-powershell'
-  'platform:skip(no-platform-dir'
-)
+# 声明式读取（2026-12-01 O1，PDE：判据回到 PDP 侧）。
+# 唯一真相源改为 `tools/gate/not-applicable.yml`：新增一道环境性门禁时，
+# 在**门禁侧**声明一行即可，不必再记得回来改这张白名单
+# （漏登已踩 2 次：scan_hardcoded、publish_area_gate；后者 2026-11-21 首接时漏登，
+#  表现为「本地全绿、CI 红」）。
+# 保留内置清单作 fallback 而不是删掉：yml 解析依赖 PyYAML，而 `can_yaml` 可能为假
+# （如精简解释器）；此时**打印 warn 后回退**，不静默降级。
+NA_YML="$ROOT/tools/gate/not-applicable.yml"
+BENIGN_SKIP_PATTERNS=()
+if [ -f "$NA_YML" ] && can_yaml "$PY"; then
+  while IFS= read -r _na_p; do
+    [ -n "$_na_p" ] && BENIGN_SKIP_PATTERNS+=("$_na_p")
+  done < <("$PY" -c "
+import sys, yaml
+d = yaml.safe_load(open(sys.argv[1], encoding='utf-8')) or {}
+print(chr(10).join((d.get('gates') or {}).keys()))
+" "$NA_YML" 2>/dev/null)
+fi
+
+if [ ${#BENIGN_SKIP_PATTERNS[@]} -eq 0 ]; then
+  echo "[warn] 未读到 $NA_YML（或 PyYAML 不可用），回退内置环境性 SKIP 白名单" >&2
+  BENIGN_SKIP_PATTERNS=(
+    'repo_hygiene:skip('
+    'publish_area_gate:skip('
+    'smoke:e2e:skip(missing-node-deps'
+    'restore-drill:skip(no-powershell'
+    'scan_hardcoded:skip(no-powershell'
+    'platform:skip(no-platform-dir'
+  )
+else
+  echo "  环境性 SKIP 声明：tools/gate/not-applicable.yml（${#BENIGN_SKIP_PATTERNS[@]} 条）"
+fi
 not_applicable=()
 
 is_environmental_skip() {
@@ -156,6 +177,16 @@ note_skip() {
 # 每次执行落一行 JSONL（tools/gate/audit/ 已被 .gitignore 忽略，属运行时产物）。
 GATE_RUNS="$ROOT/tools/gate/audit/gate-runs.jsonl"
 HEAD_SHA="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
+# CI 判定单点（2026-12-01 O4）：此前 4 处各自写 `[ "${GITHUB_ACTIONS:-}" = "true" ]`，
+# 改判定条件要改四处、必漏。这里收敛成一个变量，逻辑不变。
+IS_CI=false
+[ "${GITHUB_ACTIONS:-}" = "true" ] && IS_CI=true
+# 判据版本（2026-12-01 R4/R5）：gate-runs.jsonl 此前只有 tag/exit/count，
+# **没有「当时判据的版本」** —— 于是答不出「这次红是旧规则判的还是新规则判的」。
+# 记下门禁套件的版本号，让判定可复现（与 textcnn 的 meta.json 同一原则：
+# 记录依据的版本，而不只是结果）。
+# shellcheck disable=SC2155
+RULES_VER="$("$PY" -c "import allin_governance as m; print(m.__version__)" 2>/dev/null || echo unknown)"
 # 一次跑批 = 一个 RUN_ID。秒级 ts 会把同一批拆成几十个「秒组」；gate_metrics.py
 # 旧口径按 ts[:19] 分组，只要某一秒恰好没失败就把它当「最近一次全绿」，
 # 于是一次**有失败的跑批**也可能被洗成 fresh（假绿）。落 batch 字段后，
@@ -213,7 +244,7 @@ log_run() {
   # 成本只在失败时付（成功路径仍走上面的 printf），一次 Python 启动可忽略。
   if [ -n "$tail_src" ] && [ -f "$tail_src" ] && [ "$2" != "0" ]; then
     LOG_LABEL="$label" LOG_TS="$ts" LOG_EXIT="$2" LOG_MS="$3" LOG_SKIP="$skipped" \
-    LOG_TAIL_SRC="$tail_src" LOG_RUN_ID="$RUN_ID" LOG_COMMIT="$HEAD_SHA" \
+    LOG_TAIL_SRC="$tail_src" LOG_RUN_ID="$RUN_ID" LOG_COMMIT="$HEAD_SHA" LOG_RULES="$RULES_VER" \
     "$PY" - >> "$GATE_RUNS" 2>/dev/null <<'PYEOF' || true
 import json, os, re, sys
 
@@ -254,6 +285,7 @@ try:
         'ts': os.environ.get('LOG_TS', ''),
         'batch': os.environ.get('LOG_RUN_ID', ''),
         'commit': os.environ.get('LOG_COMMIT', 'unknown'),
+        'rules': os.environ.get('LOG_RULES', 'unknown'),
         'label': os.environ.get('LOG_LABEL', ''),
         'exit': int(os.environ.get('LOG_EXIT', '1')),
         'ms': int(os.environ.get('LOG_MS', '0')),
@@ -267,8 +299,8 @@ except Exception:
     pass
 PYEOF
   else
-    printf '{"ts":"%s","batch":"%s","commit":"%s","label":"%s","exit":%s,"ms":%s,"skipped":%s}\n' \
-      "$ts" "$RUN_ID" "$HEAD_SHA" "$label" "$2" "$3" "$skipped" >> "$GATE_RUNS" 2>/dev/null || true
+    printf '{"ts":"%s","batch":"%s","commit":"%s","rules":"%s","label":"%s","exit":%s,"ms":%s,"skipped":%s}\n' \
+      "$ts" "$RUN_ID" "$HEAD_SHA" "$RULES_VER" "$label" "$2" "$3" "$skipped" >> "$GATE_RUNS" 2>/dev/null || true
   fi
 }
 
@@ -299,7 +331,7 @@ run() {
     echo "    [ok]"
   else
     echo "    [FAIL] exit=$rc"
-    if [ "${GITHUB_ACTIONS:-}" = "true" ]; then
+    if $IS_CI; then
       printf '::error::门禁步骤失败（exit=%s）：%s\n' "$rc" "$(gh_escape "$*")"
       # 只报「哪条命令挂了」还不足以定位，把该命令的尾部输出一并推成 annotation：
       # job logs 端点匿名 403，annotations 是唯一公开可读的通道；多行用 %0A 连接。
@@ -795,7 +827,7 @@ echo "----------------------------------------"
 if [ "${#skips[@]}" -gt 0 ]; then
   echo "SKIP ${#skips[@]} 项（not a pass，不计入失败）："
   printf '  - %s\n' "${skips[@]}"
-  if [ "${GITHUB_ACTIONS:-}" = "true" ]; then
+  if $IS_CI; then
     printf '::warning::门禁批含 %s 项 SKIP（skip ≠ pass）：%s\n' \
       "${#skips[@]}" "$(gh_escape "$(printf '%s; ' "${skips[@]}")")"
   fi
@@ -820,7 +852,7 @@ if [ "$NA_N" -gt 0 ]; then
   for s in "${not_applicable[@]}"; do echo "  - $s"; done
   # P0-10/11（2026-11-10）：not_applicable 不等于「已验证通过」，避免 status=clean
   # 被误读为全绿。在 CI 下打 ::warning:: 让 PR 检查显式看到「还有 N 项环境未检」。
-  if [ "${GITHUB_ACTIONS:-}" = "true" ]; then
+  if $IS_CI; then
     printf '::warning::门禁批含 %s 项环境不适用（not_applicable，非已验证通过）：%s\n' \
       "${NA_N}" "$(gh_escape "$(printf '%s; ' "${not_applicable[@]}")")"
   fi
@@ -829,7 +861,7 @@ fi
 if [ "$fail" -ne 0 ]; then
   echo "门禁未全绿，失败项："
   for f in "${failures[@]}"; do echo "  - $f"; done
-  if [ "${GITHUB_ACTIONS:-}" = "true" ]; then
+  if $IS_CI; then
     printf '::error::全部门禁未通过，共 %s 项失败：%s\n' \
       "${#failures[@]}" "$(gh_escape "$(printf '%s; ' "${failures[@]}")")"
     printf '::error::%s\n' "$(gh_escape "ALLIN_GATE_SUMMARY status=failed fail=${FAIL_N} skips=${SKIP_N}")"
@@ -838,7 +870,7 @@ if [ "$fail" -ne 0 ]; then
 fi
 if [ "$SKIP_N" -gt 0 ]; then
   echo "门禁批未全检（含 ${SKIP_N} 项真实性 SKIP）：未检查项不算通过，禁止以「全部门禁通过。」作准出。"
-  if [ "${GITHUB_ACTIONS:-}" = "true" ]; then
+  if $IS_CI; then
     printf '::warning::%s\n' "$(gh_escape "ALLIN_GATE_SUMMARY status=incomplete fail=0 skips=${SKIP_N}")"
   fi
   echo "存在真实性 SKIP（非环境性），判定 exit 2（SKIP ≠ pass）。"
