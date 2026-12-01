@@ -1,0 +1,29 @@
+# format: 2
+# written: 2026-12-01T03:52:31Z
+# commit: 6b781adf43e5b55d34e90a982cfc4a7fb7518f61
+# reason: 未提供 --reason（本次写基线未声明理由）
+# count:<n> <key> —— 抑制额度：同一键最多抑制 n 条，超量则整组全报（ESLint 口径）。
+# 刷新前逐条复核：python governance/gates/<gate>.py --no-baseline --list-all
+count:1 architecture/adr/ADR-0001-治理内核留在Python不迁NodeCordis.md|d1e24b8e2b1f750a|path-ref
+count:1 architecture/adr/ADR-0010-三面贯通与编排纪律工程化.md|3a8b76fbc7b6d824|path-ref
+count:1 architecture/adr/ADR-0010-三面贯通与编排纪律工程化.md|711593f70c7ae246|path-ref
+count:1 architecture/adr/ADR-0011-计数与基线从手写改为可判.md|3a8b76fbc7b6d824|path-ref
+count:1 architecture/adr/ADR-0011-计数与基线从手写改为可判.md|711593f70c7ae246|path-ref
+count:1 architecture/adr/ADR-0011-计数与基线从手写改为可判.md|d1e24b8e2b1f750a|path-ref
+count:1 architecture/adr/ADR-0013-判据读数契约.md|711593f70c7ae246|path-ref
+count:1 architecture/adr/README.md|3a8b76fbc7b6d824|path-ref
+count:1 docs/INDEX.md|d1e24b8e2b1f750a|path-ref
+count:1 docs/事实源/机器/SIWPAN/月账/2026-11.md|43253bef81c7f00d|path-ref
+count:1 docs/规范/SPEC-001-铁律.md|d1e24b8e2b1f750a|path-ref
+count:2 docs/规范/SPEC-002-协作工作流程.md|d1e24b8e2b1f750a|path-ref
+count:1 docs/规范/SPEC-006-机器与路径约定.md|d1e24b8e2b1f750a|path-ref
+count:3 docs/规范/SPEC-105-治理模式建设指南.md|d1e24b8e2b1f750a|path-ref
+count:1 docs/规范/SPEC-106-事故分级与响应约定.md|0813b482a69f5ce5|path-ref
+count:1 docs/规范/SPEC-106-事故分级与响应约定.md|0b6ee064c0a36e39|path-ref
+count:3 docs/规范/SPEC-204-系统架构.md|3a8b76fbc7b6d824|path-ref
+count:2 docs/规范/SPEC-204-系统架构.md|711593f70c7ae246|path-ref
+count:3 docs/规范/SPEC-204-系统架构.md|d1e24b8e2b1f750a|path-ref
+count:1 docs/规范/SPEC-204-系统架构.md|d26e4140320af37e|path-ref
+count:1 kernel/README.md|d1e24b8e2b1f750a|path-ref
+count:1 platform/apps/mcp/README.md|65e17acab83d7415|path-ref
+count:1 platform/apps/mcp/README.md|d971449098ec8c01|path-ref
