@@ -1,0 +1,48 @@
+# 跨仓载体声明（唯一真相）——判据要读的「被治理对象」在哪，写在这里，不写在代码里。
+#
+# ## 为什么要有这个文件（2026-12-01）
+#
+# 2026-12-01 大脑迁移（`09572eeb` 把 preset / skill 载体整体迁往 `agent` 仓）之后，
+# `g14_preset` 按约定猜的位置 `preset/allin/allin.patch.yml` 在 allin 仓里不复存在，
+# 于是这条判据**从此全 skip**。skip 不算 pass（本仓铁律），但没人会去看它为什么 skip ——
+# 一条死掉的判据和一条通过的判据在报表上一样安静。
+#
+# 猜路径的根本问题：**位置一改，判据静默退化**。所以位置改成声明：
+# 判据读声明 → 找不到才是「真缺数据」，理由是「声明的位置不存在」，
+# 而不是「我猜的位置不存在」——后者无法判断是布局变了还是对象真没了。
+#
+# 同源依据（DSH 插件教程的两条硬规矩）：
+# 1. 「漏了装载说明（`package.json` 的 `dsh.bundle.patch`）＝装了也不算插件」；
+# 2. 「装完必须 `--dump-config` 查最终装配结果，不能只看声明」。
+#    → 本仓的等价物就是本文件 + `g14` 的漂移判据：**声明的载体 ↔ 实际内容**要能对上。
+#
+# ## 口径
+#
+# - `path` 一律**相对 `scope`**，不写盘符、不写绝对路径（`g01_paths` 会判红）。
+# - `scope: publish`（默认）＝相对发布区根（各仓并排那一层），跨仓载体用这个；
+#   `scope: repo`＝相对被判仓自己的根，载体就在本仓时用这个。
+#   显式声明而不是「两个都试」——都试会在两处都存在时**静默选错**那个。
+# - `owner` 必须是四仓之一（声明归属，便于「谁的载体谁负责」）。
+# - `role: active` = 实际挂载的那份；`role: shipped` = 随能力层一起出厂、用于比对漂移的那份。
+# - 新增载体：在这里加一条；判据不许再硬编码路径（C4 同源纪律）。
+#
+# 自检夹具（`g14 --selfcheck`）用 `scope: repo` 在临时仓内造载体——
+# 这也是这个字段存在的第二个理由：**判据必须能被注入坏样本**，
+# 而夹具里的载体天然在本仓内。
+
+version: 1
+
+carriers:
+  - id: preset-allin
+    owner: agent
+    path: agent/preset/allin/allin.patch.yml
+    role: active
+    used_by: [g14_preset]
+    note: 大脑迁移后 active preset 在 agent 仓；判据只认这里声明的位置
+
+  - id: preset-allin-shipped
+    owner: allin-governance
+    path: allin-governance/src/allin_governance/_gatesuite/preset/allin.patch.yml
+    role: shipped
+    used_by: [g14_preset]
+    note: 随能力层出厂的参照份，g14 用它判「插件序列有没有漂移」
