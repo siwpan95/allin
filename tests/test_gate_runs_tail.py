@@ -69,6 +69,11 @@ SRC="$1"; OUT="$2"; PYEXE="$3"
 GATE_RUNS="$OUT"; RUN_ID="verify-1"; HEAD_SHA="deadbee"; PY="$PYEXE"
 eval "$(sed -n '/^rotate_if_large()/,/^}/p' "$SRC")"
 eval "$(sed -n '/^log_run()/,/^}/p' "$SRC")"
+# 2026-12-01：log_run() 写决策日志时带判据版本，用的是函数外的全局 $RULES_VER。
+# 本 harness 只从源脚本抽函数体，那一行全局赋值不在其中 ⇒ 该变量未定义，
+# 而 harness 开了 `set -u` ⇒ 直接以 127 退出（本测试由绿转红）。
+# 同样按 sed 从源脚本取，保持「单一真相源」，不另写一个字面值版本号。
+eval "$(sed -n '/^RULES_VER=/p' "$SRC")"
 
 # 1 成功：带输出文件也不该记 tail
 printf 'all good\n' > "$OUT.c1"
