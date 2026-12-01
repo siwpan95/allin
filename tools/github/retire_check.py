@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -30,7 +31,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 TIERING = ROOT / "docs" / "事实源" / "tiering.yaml"
 OWNER = "siwpan95"
-BACKUP = Path("D:/projects/_repos_frozen_backup_2026-12-01")
+# 备份区根：默认从仓根相对推导（allin 在 <发布区>/allin，备份区与发布区同级：
+# <发布区>/../_repos_frozen_backup_2026-12-01）；布局不同的机器用
+# ALLIN_REPOS_FROZEN_BACKUP 覆盖。不在源码里写死盘符（g01 铁律）。
+# ⚠ 不能写 `Path(env或"") or 默认`——Path("") 恒为真值，兜底永不触发。
+_env_backup = os.environ.get("ALLIN_REPOS_FROZEN_BACKUP")
+BACKUP = Path(_env_backup) if _env_backup else ROOT.parents[1] / "_repos_frozen_backup_2026-12-01"
 GITEE_OWNER = "siwpan"
 
 
