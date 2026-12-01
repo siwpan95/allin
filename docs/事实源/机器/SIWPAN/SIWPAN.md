@@ -163,8 +163,12 @@ epos` **75** 目录 / 含 `.git` **74** / 含 `origin` **74**；远端 **85** �
   其中两仓本地存在**归档分支之外**的提交，已先补齐到合集远端再移动：
   `photo` 的 `21f4584` → `dev-toolkit` 的 `archive/photo-extra`；
   `music-prompt-generator` 的 `8873ba0` → `music-prototypes` 的 `archive/music-prompt-generator-extra`。
-- **GitHub 侧未同步（据实登记）**：那 9 个仓在 `siwpan95` 下**仍然存在**；删仓需 GitHub API，
-  而本机 `api.github.com` 不可达（curl 回 000），`GITHUB_TOKEN` 也无删除仓库的权限 —— 待有网/有权限时处理。
+- **GitHub 侧：已推归档墓碑，未删仓（2026-12-01，全哥指令「先 B 再 A」）**：
+  9 个仓各推一个 `ARCHIVED.md`（写明并入哪个合集 / archive 分支 / SHA），本地与远端 SHA 逐字符一致：
+  `music-prompt-generator` ea7acab · `novel-down` 1076277 · `crawl-hub` 73b2d06 · `image-scraper` c319e40 ·
+  `midjourney_video` efc6580 · `photo` f2c3926 · `sfx-download` 61effec · `mp` 6e275d2 · `wav_music_gen` 42132fc。
+  **删仓（A）仍未做**：需 GitHub API，本机 `api.github.com` 不可达（curl 回 000），`GITHUB_TOKEN` 亦无
+  `delete_repo` 权限 —— 待有网/有权限时按同一名单执行。
 
 ## 5. 运行时与工具链（2026-10-30 实测；PATH 实际解析，非文档声称）
 
