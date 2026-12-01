@@ -52,10 +52,24 @@ def resolve_owner(argv):
 
 
 def fetch_all(owner):
+    """取全量仓清单。
+
+    **限流是会真发生的**（2026-12-01 实测：连跑几次后匿名 API 回 403 Forbidden，
+    而脚本原设计是「匿名即可，不需要令牌」——于是人只能干等窗口过去）。
+    所以补一条**可选**的令牌通道：`GITEE_TOKEN` 环境变量存在就带上。
+
+    为什么不写进仓里、也不进 URL：
+      · 凭据不落库是本仓铁律（g03 会抓）；
+      · Gitee 的 `Authorization: token ...` 头足够，令牌进 query 会随日志/代理外泄（P5 教训）。
+    """
     out, page = [], 1
+    token = (os.environ.get("GITEE_TOKEN") or "").strip()
+    headers = {"User-Agent": "allin-portfolio-builder"}
+    if token:
+        headers["Authorization"] = "token %s" % token
     while page <= 5:
         url = "%s/users/%s/repos?type=all&sort=full_name&per_page=100&page=%d" % (API, owner, page)
-        req = urllib.request.Request(url, headers={"User-Agent": "allin-portfolio-builder"})
+        req = urllib.request.Request(url, headers=headers)
         with urllib.request.urlopen(req, timeout=_rd.timeout("url_open"), context=CTX) as r:
             batch = json.loads(r.read().decode("utf-8"))
         if not batch:
