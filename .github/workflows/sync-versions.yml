@@ -1,0 +1,45 @@
+name: sync-declared-versions
+# 「发了版没升消费方声明面」的机械收口。
+#
+# 背景：公共核（allin-governance）/ govrule 每次发版后，本仓三处版本声明就落后 ——
+#   requirements-dev.txt 的 pin、README.md 的「当前版本」、
+#   architecture/system-architecture.svg 的「allin-governance（PyPI，X）」。
+# 装上真实新版本后，这三处对不上会被 check_deps_pin（声明 ↔ 实装）、
+# check_readme_refs（门面真值）、check_arch_assets（图 ↔ 实装）三条同时判红，
+# 而那三条红的成因**不在本仓代码**，是「发了版没升声明面」的欠账。
+# 2026-12-01 实测：公共核发 2.5.29 后，这三条立刻全红。
+#
+# 这里定时（或手动）检查；落后就**开 PR**，不直推 main ——
+# 声明面是本仓的对外口径，该由人审阅后入库。
+on:
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: 查声明面是否落后
+        id: check
+        run: |
+          if python tools/gate/sync_declared_versions.py --check; then
+            echo "NEEDS_SYNC=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "NEEDS_SYNC=1" >> "$GITHUB_OUTPUT"
+          fi
+      - name: 对齐并开 PR
+        if: steps.check.outputs.NEEDS_SYNC == '1'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: chore/sync-declared-versions
+          title: "chore(deps): 对齐声明面到已发布版本"
+          commit-message: "chore(deps): 对齐声明面到已发布版本"
+          script: python tools/gate/sync_declared_versions.py

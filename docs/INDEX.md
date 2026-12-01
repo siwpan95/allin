@@ -114,7 +114,7 @@
 | FACT-35 | [产品版本-1.0.5.yml](事实源/产品版本-1.0.5.yml) | 2026-12-01 | **四仓整体打包第六个 BOM**（产品版本 1.0.5）：现场生成于 18:14，组件版本 allin 0.1.0 / agent 1.0.2 / govrule 1.31.15 / allin-governance 2.5.28；**首次带上 allin 组件 tag `release-v1.0.4`**（tag 与 BOM 绑定判据的首次实跑留痕）；机器生成、只增不改 | [`SPEC-007`](规范/SPEC-007-四仓产品版本与BOM契约.md) · `tools/gate/product_version.py` |
 | FACT-36 | [产品版本-1.0.6.yml](事实源/产品版本-1.0.6.yml) | 2026-12-01 | **四仓整体打包第七个 BOM**（产品版本 1.0.6）：现场生成于 18:23，组件版本 allin 0.1.0 / **agent 1.0.3**（**首次带上 agent 组件 tag `v1.0.3`**）/ govrule 1.31.15 / allin-governance 2.5.28，**三 pip 组件的 wheel 与 wheel_sha256 齐备**（`siwpan_agent-1.0.3` / `govrule-1.31.15` / `allin_governance-2.5.28`），allin 组件 wheel 为 null；机器生成、只增不改 | [`SPEC-007`](规范/SPEC-007-四仓产品版本与BOM契约.md) · `tools/gate/product_version.py` |
 | FACT-37 | [产品版本-1.0.7.yml](事实源/产品版本-1.0.7.yml) | 2026-12-01 | **四仓整体打包第八个 BOM**（产品版本 1.0.7）：现场生成于 19:12，组件版本 allin 0.1.0 / **agent 1.0.4**（tag `v1.0.4`）/ govrule 1.31.15 / allin-governance 2.5.28；机器生成、只增不改 | [`SPEC-007`](规范/SPEC-007-四仓产品版本与BOM契约.md) · `tools/gate/product_version.py` |
-| FACT-38 | [产品版本-1.0.8.yml](事实源/产品版本-1.0.8.yml) | 2026-12-01 | **四仓整体打包第九个 BOM**（产品版本 1.0.8）：现场生成于 19:49，组件版本 allin 0.1.0 / agent 1.0.4 / **govrule 1.31.16**（tag `v1.31.16`）/ **allin-governance 2.5.29**（tag `v2.5.29`）——**三组件首次同时带 tag**；机器生成、只增不改 | [`SPEC-007`](规范/SPEC-007-四仓产品版本与BOM契约.md) · `tools/gate/product_version.py` |
+| FACT-38 | [产品版本-1.0.8.yml](事实源/产品版本-1.0.8.yml) | 2026-12-01 | **四仓整体打包第九个 BOM**（产品版本 1.0.8）：组件版本 allin 0.1.0 / agent 1.0.5 / govrule 1.31.16 / allin-governance 2.5.29；机器生成、只增不改 | [`SPEC-007`](规范/SPEC-007-四仓产品版本与BOM契约.md) · `tools/gate/product_version.py` |
 
 ## 四、记录（`记录/`，97 份，**只增不改，不作为约束**）
 

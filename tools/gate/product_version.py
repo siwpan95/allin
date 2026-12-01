@@ -467,6 +467,23 @@ def main(argv: list[str] | None = None) -> int:
         if out.exists():
             print(f"BOM 已存在且只增不改：{out}", file=sys.stderr)
             return EXIT_USAGE
+        # 版本号占用检查：产品版本 tag 已存在 ⇒ 该版本号已被别人用过。
+        # 2026-12-01 实测踩过：两台机器**同时** bump 到 1.0.8，本机那一份推上去覆盖了
+        # 远端那一份，而 tag release-v1.0.8 锚定的是远端的提交 ⇒
+        # 「tag 指向的提交树里没有该 BOM」判红，且两边各写一份同名 BOM，谁也不认谁的。
+        # ⇒ 已被占用就换号，别硬写。
+        tag_name = f"release-v{args.bump}"
+        try:
+            existing = subprocess.run(
+                ["git", "-C", str(args.repos / "allin"), "tag", "-l", tag_name],
+                capture_output=True, text=True, timeout=20).stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            existing = ""
+        if existing:
+            print(f"版本号已被占用：tag {tag_name} 已存在（多半是另一台机器刚 bump 过）。"
+                  f"请换一个产品版本号再 bump —— 同名两份 BOM 会让 tag 与 BOM 脱钩。",
+                  file=sys.stderr)
+            return EXIT_USAGE
         try:
             comps = collect(args.repos)
         except (RuntimeError, OSError, ValueError) as exc:
@@ -476,6 +493,28 @@ def main(argv: list[str] | None = None) -> int:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(render(args.bump, comps, now), encoding="utf-8")
         print(f"[OK] 已生成 {out}（四仓现场 commit + 版本）")
+
+        # 生成后**立刻**登记进 INDEX.md 并同步自述份数。
+        # 2026-12-01 实测：只生成不登记 ⇒ g15 的 D1（未登记）+ D8（自述份数不符）必红，
+        # 手工补过四轮（1.0.4/1.0.5/1.0.6 → 1.0.7/1.0.8），每轮都是「插一行 + 改两个数字」。
+        try:
+            import version_surface
+        except ImportError:                       # 脚本被单独拷走时不该让整个 bump 失败
+            version_surface = None
+        if version_surface is not None:
+            def _ver_key(v: str) -> tuple:
+                return tuple(int(x) for x in v.split("."))
+            older = sorted((p for p in list_boms() if p != out),
+                           key=lambda p: _ver_key(p.name[len(BOM_PREFIX):-len(".yml")]))
+            prev = (parse(older[-1].read_text(encoding="utf-8")).get("components", {})
+                    if older else None)
+            try:
+                for line in version_surface.register_bom_in_index(
+                        args.bump, comps, docs=FACTS.parent, date=now[:10], prev=prev):
+                    print(f"[OK] INDEX 已同步：{line}")
+            except (OSError, RuntimeError, ValueError) as exc:
+                print(f"[WARN] BOM 已生成，但 INDEX 登记失败（须手工补，否则 g15 判红）：{exc}",
+                      file=sys.stderr)
         return EXIT_OK
 
     ok, problems = check(args.repos)
