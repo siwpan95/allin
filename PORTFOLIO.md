@@ -5,7 +5,7 @@
 > 不预先克隆全量仓库。本索引随远端变化而过期，需刷新时重跑：`python tools/build_portfolio.py --apply`。
 > 简介列里的多段盘符路径已按铁律 5 机械去符盘（远端原文可能仍含盘符）。
 
-**共 74 个仓库**（公开 74 · 私有 0）。
+**共 70 个仓库**（公开 70 · 私有 0）。
 
 ## 全量清单（按仓库名排序）
 
@@ -49,8 +49,6 @@
 | [siwpan/media-prototypes](https://gitee.com/siwpan/media-prototypes.git) | — | 0 | 公开 | Tier③ 收敛归档仓：收纳薄原型/薄工具/薄游戏，保留 git 历史（archive/<repo> 分支） |
 | [siwpan/mirsolo](https://gitee.com/siwpan/mirsolo.git) | — | 1 | 公开 | 热血传奇单机复刻（致敬，非官方）—— 基于 3dworld + allin-engine 的确定性 ARPG 逻辑核 |
 | [siwpan/moba_battle_platform](https://gitee.com/siwpan/moba_battle_platform.git) | Python | 0 | 公开 | moba_battle_platform |
-| [siwpan/mp](https://gitee.com/siwpan/mp.git) | — | 0 | 公开 | mp（自 media-collection 拆分） |
-| [siwpan/music-prompt-generator](https://gitee.com/siwpan/music-prompt-generator.git) | — | 0 | 公开 | 音乐提示词生成器（自 music#master 拆分） |
 | [siwpan/music-prototypes](https://gitee.com/siwpan/music-prototypes.git) | — | 0 | 公开 | Tier③ 收敛归档仓：收纳薄原型/薄工具/薄游戏，保留 git 历史（archive/<repo> 分支） |
 | [siwpan/musickit](https://gitee.com/siwpan/musickit.git) | — | 0 | 公开 | phonk 混音工程：真实采样 + 本地混音引擎（24 位混音师签名链）+ 授权分层治理 |
 | [siwpan/niulai](https://gitee.com/siwpan/niulai.git) | — | 0 | 公开 | 《牛来》双引擎复刻：world3d(3dworld) 渲染演出 + allin_engine 逻辑智能，86 分钟同人学习性复刻（不商用） |
@@ -71,13 +69,11 @@
 | [siwpan/remix](https://gitee.com/siwpan/remix.git) | — | 0 | 公开 | 一个用 Python + pydub 实现的桌面音频混音器与视频音频合成工具。 |
 | [siwpan/roleplayer](https://gitee.com/siwpan/roleplayer.git) | — | 0 | 公开 | 跑团模拟器 v3.0：D&D 三宝书 + GURPS + CoC 融合（角色构建 + GM 模拟 + 三规则集判定 + 战役引擎 + Web 面板） |
 | [siwpan/running-group-simulator](https://gitee.com/siwpan/running-group-simulator.git) | Python | 0 | 公开 | TRPG 多系统裁决中间件（镜中之失）：GURPS / CoC 7e / D&D 5e / WoD 可插拔规则画像，让 GM 专注叙事 |
-| [siwpan/sfx-download](https://gitee.com/siwpan/sfx-download.git) | Python | 0 | 公开 | 亲测可用（bushi |
 | [siwpan/sin-virtue-cordis-host](https://gitee.com/siwpan/sin-virtue-cordis-host.git) | — | 0 | 公开 | 七宗罪 VS 七美德 · Cordis「一切皆插件」宿主验证原型｜/repos/sin-virtue-cordis-host |
 | [siwpan/skyrim-lifeline](https://gitee.com/siwpan/skyrim-lifeline.git) | — | 0 | 公开 | 霜语 Frostwords：基于 dse-core 的上古卷轴同人纯文字生存叙事（Lifeline 式远端建议） |
 | [siwpan/superengine](https://gitee.com/siwpan/superengine.git) | — | 0 | 公开 | 基于 cordis 的三仓组合仓（worldbuilder/an-engine/3dworld）：契约 + 桥接 + 装配 + 门禁 |
 | [siwpan/tavern-rogue](https://gitee.com/siwpan/tavern-rogue.git) | — | 0 | 公开 | 基于 D&D SRD 的 Roguelike 自走棋游戏 |
 | [siwpan/video-generator](https://gitee.com/siwpan/video-generator.git) | — | 0 | 公开 | 程序化 / 生成式视频生成器：9685 效果预设 + 音频驱动视觉 + LLM 语义组合 + 扩散层，CLI 与 Gradio 双入口 |
-| [siwpan/wav_music_gen](https://gitee.com/siwpan/wav_music_gen.git) | — | 0 | 公开 | 零依赖 WAV 音乐生成器：12 调式 / 13 和弦进行 / 加权马尔可夫旋律，纯标准库实现 |
 | [siwpan/webcopier](https://gitee.com/siwpan/webcopier.git) | — | 0 | 公开 | 网页正文抓取程序：单页 / 批量 / 整站三模式，六种提取方式 + 反爬适配 |
 | [siwpan/weiqi_lab](https://gitee.com/siwpan/weiqi_lab.git) | — | 0 | 公开 | ������������������������������ JS ���� + Markov/CNN ������������MIT�� |
 | [siwpan/weor](https://gitee.com/siwpan/weor.git) | — | 0 | 公开 | weor（自 ai-collection 拆分） |

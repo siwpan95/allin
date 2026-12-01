@@ -143,20 +143,28 @@ epos` **75** 目录 / 含 `.git` **74** / 含 `origin` **74**；远端 **85** �
   git 走 WorkBuddy vendor 的 PortableGit（见 §5）。
 - WorkBuddy 会话工作区按日期目录管理（`C:\Users\13122\WorkBuddy\<日期时间>\`）。
 
-## 4. 仓数口径（2026-10-30 实测；2026-11-03 复测）
+## 4. 仓数口径（2026-12-01 复测；**9 个收敛仓已移出发布区**）
 
 | 项 | 值 | 依据 |
 | --- | --- | --- |
-| **远端仓总数**（Gitee `siwpan`） | **85** | `tools/build_portfolio.py` API 实测（2026-11-24：公开 85 / 私有 0；比 11-23 的 143 少 58 —— 冻结子项的独立仓已删除，内容与完整历史已归档进 4 个合集仓）；跨机共识值唯一登记处见 [`../机器分区索引.md`](../../机器分区索引.md) §5 |
-| **本机发布区目录数** | **75** | `D:\projects\repos` **75** 个目录（含本仓 `allin`，2026-11-24 删 66 冻结仓 + foolproof + py_test_runner 后实测） |
-| 含 `.git` | **74 / 75** | 逐目录实测（唯一非 git 目录是 `out`） |
-| 含 `origin` | **74 / 74** | 逐仓 `git remote get-url origin`（2026-11-24 实测） |
-| 本机 `.git` 总数 | **74** | 全部位于发布区内（本仓已计入） |
+| **远端仓总数**（Gitee `siwpan`） | **70** | `tools/build_portfolio.py` API 实测（2026-12-01：公开 70 / 私有 0）。两次下降：11-24 冻结子项并合集（143→85）、12-01 再并入 4 个合集（79→70）；跨机共识值唯一登记处见 [`../机器分区索引.md`](../../机器分区索引.md) §5 |
+| **本机发布区目录数** | **70** | `D:\projects\repos` **70** 个目录（含本仓 `allin`；2026-12-01 把 9 个收敛仓移出到 `D:\projects\_repos_frozen_backup_2026-12-01\` 后实测） |
+| 含 `.git` | **69 / 70** | 逐目录实测（唯一非 git 目录是 `out`） |
+| 含 `origin` | **69 / 69** | 逐仓 `git remote get-url origin`（2026-12-01 实测） |
+| 本机 `.git` 总数 | **69** | 全部位于发布区内（本仓已计入）；备份区那 9 个另带 `.git`，不计入发布区 |
 
-- 口径：本机是**全量检出**（2026-11-23 实测 143 = 远端 143）；提「远端仓数」一律查索引 §5；
+- 口径：本机是**全量检出**（2026-12-01 实测 70 = 远端 70）；提「远端仓数」一律查索引 §5；
   提「本机发布区仓数」一律**现场实测**。
-- ⚠ **与 `DESKTOP-KQABATS` 的差异**：那机是**部分检出**（23 仓，2026-11-03 复测），本机是全量检出 143 仓 ——
+- ⚠ **与 `DESKTOP-KQABATS` 的差异**：那机是**部分检出**，本机是全量检出 ——
   「哪仓在哪台」以各机分区文件为准，勿跨机假设。
+- **9 个收敛仓的本机去向（2026-12-01）**：`music-prompt-generator` / `novel-down` / `crawl-hub` /
+  `image-scraper` / `midjourney_video` / `photo` / `sfx-download` / `mp` / `wav_music_gen`
+  → 目录整体移入 `D:\projects\_repos_frozen_backup_2026-12-01\`（移动不是删除，可回滚）。
+  其中两仓本地存在**归档分支之外**的提交，已先补齐到合集远端再移动：
+  `photo` 的 `21f4584` → `dev-toolkit` 的 `archive/photo-extra`；
+  `music-prompt-generator` 的 `8873ba0` → `music-prototypes` 的 `archive/music-prompt-generator-extra`。
+- **GitHub 侧未同步（据实登记）**：那 9 个仓在 `siwpan95` 下**仍然存在**；删仓需 GitHub API，
+  而本机 `api.github.com` 不可达（curl 回 000），`GITHUB_TOKEN` 也无删除仓库的权限 —— 待有网/有权限时处理。
 
 ## 5. 运行时与工具链（2026-10-30 实测；PATH 实际解析，非文档声称）
 
