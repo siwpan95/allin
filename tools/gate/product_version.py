@@ -101,12 +101,18 @@ def _sha256(path: Path) -> str:
 
 
 def _wheel_fact(repo: Path, version: str) -> tuple[str, str] | None:
-    """组件的发行 wheel 事实（文件名, sha256）。
+    """组件的发行 wheel 事实（文件名, sha256），三线优先级：
 
-    优先 dist/ 里版本匹配的既有产物（发版线刚构建/上传的那份）；
-    没有才现场 pip wheel --no-deps 构建到 dist_wheel/（离线，构建后端依赖已在 venv）。
-    wheel 文件名规范化后第二段即版本（发行名内连字符已转下划线）。
+    1. **PyPI 实传哈希**（JSON API）——发行事实的第一权威。Trusted Publishing
+       CI 通道（2026-12-01 落地）里构建发生在 runner 上，wheel 又不可复现
+       （同源两次哈希不同），本地 dist/ 不再必然等于在线事实；账目必须跟在线走。
+    2. 本地 dist/ 版本匹配产物（本地上传通道刚构建的那份）。
+    3. 现场 pip wheel --no-deps 构建（兜底，产物到 dist_wheel/）。
     """
+    dist_name = PYPI_DIST_NAMES.get(repo.name, repo.name)
+    pypi = _pypi_wheel_fact(dist_name, version)
+    if pypi:
+        return pypi
     dist = repo / "dist"
     if dist.is_dir():
         for f in sorted(dist.glob("*.whl")):
@@ -124,6 +130,30 @@ def _wheel_fact(repo: Path, version: str) -> tuple[str, str] | None:
         parts = f.name.split("-")
         if len(parts) >= 3 and parts[1] == version:
             return f.name, _sha256(f)
+    return None
+
+
+#: import 仓目录名 → PyPI 发行名（发行名≠包名/目录名，agent 仓于 2026-12-01 改名）
+PYPI_DIST_NAMES = {"agent": "siwpan-agent", "govrule": "govrule",
+                   "allin-governance": "allin-governance"}
+
+
+def _pypi_wheel_fact(dist_name: str, version: str) -> tuple[str, str] | None:
+    """PyPI JSON API 实传哈希（零第三方依赖，urllib）。网络不可达/版本未上线 → None。"""
+    import json as _json
+    import urllib.request
+    url = f"https://pypi.org/pypi/{dist_name}/{version}/json"
+    try:
+        with urllib.request.urlopen(url, timeout=15) as r:
+            data = _json.load(r)
+    except (OSError, ValueError):
+        return None
+    for f in data.get("urls", []):
+        fname = f.get("filename", "")
+        if fname.endswith(".whl") and len(fname.split("-")) >= 2 and fname.split("-")[1] == version:
+            sha = (f.get("digests") or {}).get("sha256")
+            if sha:
+                return fname, sha
     return None
 
 
