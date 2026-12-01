@@ -1150,7 +1150,7 @@
     },
     {
       "repo": "dse-core",
-      "tier": "①核心推进",
+      "tier": "③收敛合并",
       "domain": "游戏引擎/框架",
       "source_file": "docs/事实源/tiering.yaml"
     },

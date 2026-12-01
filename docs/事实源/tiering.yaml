@@ -52,9 +52,9 @@ tiering:
   seq: 8
   domain: 游戏引擎/框架
   tier: ①核心推进
-  action: dse-core 的 Python 版场景引擎内核，随 dse-core 维护
+  action: dse-core 的 Python 版场景引擎内核（发行名 dse-core，唯一现行 Python 实现）；原 Node 版 dse-core 已退役，互动运行时由本仓与 dict-scene-engine 接任
   archive_target: ''
-  note: 引擎平台层
+  note: 引擎平台层（原 Node 实现已并入 novel-generator，见组合分级决策索引 2026-12-01 块）
 - repo: cordis-snake
   seq: 9
   domain: 游戏引擎/框架
@@ -86,10 +86,12 @@ tiering:
 - repo: dse-core
   seq: 13
   domain: 游戏引擎/框架
-  tier: ①核心推进
-  action: 持续投入：场景引擎内核（Node），TRPG/叙事枢纽
-  archive_target: ''
-  note: 引擎平台层（枢纽）
+  tier: ③收敛合并
+  action: 已退役（2026-12-01）：Node 版以 git subtree 并入 novel-generator（dse-js-legacy/ 只读归档，双根 4 提交保留），远端与本地已删除；叙事图/账本能力移植为 novel-generator 纯标准库模块
+  archive_target: novel-generator
+  retired_at: 2026-12-01
+  retired_note: 与 cordis-py 重复实现；接任者：互动运行时 → cordis-py（PyPI dse-core）/ dict-scene-engine，叙事图能力 → novel-generator。留痕见 docs/事实源/组合分级决策索引.md 2026-12-01 块
+  note: 已退役；PyPI 发行名 dse-core 现指 cordis-py，勿与已删的 Node 仓混同
 - repo: superengine
   seq: 14
   domain: 游戏引擎/框架

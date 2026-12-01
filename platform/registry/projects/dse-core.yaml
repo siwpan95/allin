@@ -1,10 +1,12 @@
 id: dse-core
+status: retired
+retired_at: 2026-12-01
 name: dse-core · 字典场景引擎内核（Node/Cordis 版）
 category: engine
 version: 0.1.0
 path: repos/dse-core
 manual: true
-note: 基于 Cordis 4.0 插件架构的文字冒险 / 互动叙事引擎内核；「场景即字典，能力即插件」；内容仓见 siwpan/dict-scene-engine
+note: 已退役（2026-12-01）：Node 版并入 novel-generator（dse-js-legacy/ 只读归档），远端与本地已删除；互动运行时接任者 cordis-py（PyPI 发行名 dse-core）/ dict-scene-engine，叙事图能力接任者 novel-generator；留痕见 docs/事实源/组合分级决策索引.md 2026-12-01 块
 launch:
   command: npm start
 publish:
