@@ -472,10 +472,19 @@ def main(argv: list[str] | None = None) -> int:
         # 远端那一份，而 tag release-v1.0.8 锚定的是远端的提交 ⇒
         # 「tag 指向的提交树里没有该 BOM」判红，且两边各写一份同名 BOM，谁也不认谁的。
         # ⇒ 已被占用就换号，别硬写。
+        #
+        # ① **先同步远端 tag**：本地 tag 可能落后 —— 只查本地会漏掉「别的机器刚打过 tag」
+        #    （2026-12-01 撞车时本机就没那个 tag，是 fetch --tags 之后才看到的）。
+        allin = args.repos / "allin"
+        try:
+            subprocess.run(["git", "-C", str(allin), "fetch", "--tags", "--quiet"],
+                           capture_output=True, text=True, timeout=60)
+        except (OSError, subprocess.SubprocessError):
+            pass                                  # 离线时降级为「只查本地」，不阻断 bump
         tag_name = f"release-v{args.bump}"
         try:
             existing = subprocess.run(
-                ["git", "-C", str(args.repos / "allin"), "tag", "-l", tag_name],
+                ["git", "-C", str(allin), "tag", "-l", tag_name],
                 capture_output=True, text=True, timeout=20).stdout.strip()
         except (OSError, subprocess.SubprocessError):
             existing = ""
@@ -484,6 +493,22 @@ def main(argv: list[str] | None = None) -> int:
                   f"请换一个产品版本号再 bump —— 同名两份 BOM 会让 tag 与 BOM 脱钩。",
                   file=sys.stderr)
             return EXIT_USAGE
+
+        # ② **远端同名 BOM**：比 tag 更早出现 —— 别的机器可能已经推了 BOM、还没打 tag。
+        #    2026-12-01 的真实撞车正是这种：远端 5c037ed 先推了 1.0.8.yml，tag 随后才打。
+        bom_rel = f"docs/事实源/产品版本-{args.bump}.yml"
+        for ref in ("@{upstream}", "origin/master"):
+            try:
+                r = subprocess.run(["git", "-C", str(allin), "ls-tree", "--name-only",
+                                    ref, bom_rel],
+                                   capture_output=True, text=True, timeout=20)
+                if r.returncode == 0 and bom_rel in r.stdout:
+                    print(f"版本号已被占用：远端 {ref} 已有 {bom_rel}（tag 可能还没打）。"
+                          f"请换一个产品版本号再 bump —— 同名两份 BOM 会互相覆盖。",
+                          file=sys.stderr)
+                    return EXIT_USAGE
+            except (OSError, subprocess.SubprocessError):
+                pass
         try:
             comps = collect(args.repos)
         except (RuntimeError, OSError, ValueError) as exc:
@@ -510,7 +535,8 @@ def main(argv: list[str] | None = None) -> int:
                     if older else None)
             try:
                 for line in version_surface.register_bom_in_index(
-                        args.bump, comps, docs=FACTS.parent, date=now[:10], prev=prev):
+                        args.bump, comps, docs=FACTS.parent, date=now[:10], prev=prev,
+                        generated_at=now):
                     print(f"[OK] INDEX 已同步：{line}")
             except (OSError, RuntimeError, ValueError) as exc:
                 print(f"[WARN] BOM 已生成，但 INDEX 登记失败（须手工补，否则 g15 判红）：{exc}",

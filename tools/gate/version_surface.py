@@ -90,29 +90,52 @@ def _bom_ordinal(n: int) -> str:
     return f"第{n}个"
 
 
-def _describe(version: str, components: dict, prev: dict | None, ordinal: int) -> str:
-    """生成登记行中间的说明段（组件版本 + tag 状态 + 「首次带上 tag」的留痕）。"""
-    parts, first_tags = [], []
+def _describe(version: str, components: dict, prev: dict | None, ordinal: int,
+              generated_at: str = "") -> str:
+    """生成登记行中间的说明段。
+
+    保留手写行里那几类**可机械判定**的留痕，不让自动登记把信息量削薄：
+    - 组件版本（含各组件 tag）；
+    - 「首次带上 tag 的组件」—— 与上一份 BOM 逐组件比对；多组件同时首次带 tag
+      就写成「**N 组件首次同时带 tag**」（手写行里那句「三组件首次同时带 tag」）；
+    - 三 pip 组件的 wheel / wheel_sha256 齐备（手写行里的那句）；
+    - 现场生成时点 HH:MM（手写行里的「现场生成于 19:49」）。
+
+    仍不够的**主观留痕**（如「与 §7.9 对齐」）不该机器猜 —— 见交接卷 §258.7。
+    """
+    parts, first_tags, wheels = [], [], []
     for name in ("allin", "agent", "govrule", "allin-governance"):
         c = components.get(name) or {}
         ver = c.get("version", "?")
         tag = c.get("tag")
         parts.append(f"{name} {ver}")
-        if tag:
+        if tag and tag != "null":
             if prev is not None and (prev.get(name) or {}).get("tag") in (None, "", "null"):
                 first_tags.append(f"{name}（`{tag}`）")
+        wheel, wsha = c.get("wheel"), c.get("wheel_sha256")
+        if wheel not in (None, "", "null") and wsha not in (None, "", "null"):
+            wheels.append(name)
+
     text = " / ".join(parts)
-    if first_tags:
+    if len(first_tags) >= 2:
+        text += f"；**{len(first_tags)} 组件首次同时带 tag**"
+    elif first_tags:
         text += "；**首次带上 tag 的组件**：" + "、".join(first_tags)
+    if len(wheels) == 3:
+        text += "；三 pip 组件 wheel 与 wheel_sha256 齐备"
+    if generated_at:
+        hhmm = generated_at[11:16] if len(generated_at) >= 16 else generated_at
+        text += f"；现场生成于 {hhmm}"
     return (f"**四仓整体打包{_bom_ordinal(ordinal)} BOM**（产品版本 {version}）："
             f"组件版本 {text}；机器生成、只增不改")
 
 
 def register_bom_in_index(version: str, components: dict, *, docs: Path, date: str,
-                          prev: dict | None = None) -> list[str]:
+                          prev: dict | None = None, generated_at: str = "") -> list[str]:
     """把新 BOM 登记进 INDEX.md，并同步两处自述份数（头部行 + 事实源段标题）。
 
     `prev` = 上一份 BOM 的 components（用于判「首次带上 tag」）；可为 None。
+    `generated_at` = BOM 的现场生成时点（ISO 串，用于留痕「现场生成于 HH:MM」）。
     返回改动摘要（供调用方打印）。**幂等**：已登记过则不重复插行。
     """
     index = docs / "INDEX.md"
@@ -130,7 +153,7 @@ def register_bom_in_index(version: str, components: dict, *, docs: Path, date: s
     # BOM 序号 = 事实源目录里 BOM 的**份数**（含本份），不是版本号末段
     ordinal = len(list((docs / "事实源").glob("产品版本-*.yml")))
     row = (f"| FACT-{next_no} | {link} | {date} | "
-           f"{_describe(version, components, prev, ordinal)} | {SPEC_LINK} · {PROVENANCE} |")
+           f"{_describe(version, components, prev, ordinal, generated_at)} | {SPEC_LINK} · {PROVENANCE} |")
     last = rows[-1]
     insert_at = last.end()
     # 找到该行所在行的末尾（注册行后面紧跟换行）
@@ -222,14 +245,18 @@ def main(argv: list[str] | None = None) -> int:
         if not target.is_file():
             print(f"BOM 不存在：{target}", file=sys.stderr)
             return 2
-        comps = product_version.parse(target.read_text(encoding="utf-8")).get("components", {})
+        bom_text = target.read_text(encoding="utf-8")
+        comps = product_version.parse(bom_text).get("components", {})
+        m = re.search(r'(?m)^generated_at:\s*"([^"]+)"', bom_text)
+        generated_at = m.group(1) if m else ""
         prev = None
         older = [p for p in boms if p != target]
         if older:
             prev = product_version.parse(older[-1].read_text(encoding="utf-8")).get("components", {})
         import datetime as _dt
         date = _dt.date.today().isoformat()
-        for line in register_bom_in_index(args.register, comps, docs=args.docs, date=date):
+        for line in register_bom_in_index(args.register, comps, docs=args.docs,
+                                          date=date, prev=prev, generated_at=generated_at):
             print("[OK]", line)
         return 0
 
