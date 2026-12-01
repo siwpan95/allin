@@ -1,0 +1,32 @@
+# 门禁层归属声明（SPEC-207 §3.1 的唯一真相）
+#
+# 判据要进哪一层，**改这里，不改代码**。
+# 校验判据：tools/gate/check_hook_layers.py（接进 run_all_gates.sh，离线可跑）。
+#
+# 标识口径：能被 hook 脚本"调用"的东西 —— 脚本路径片段、或 npm 脚本名。
+# 校验方式：C3 检查「声明里某层的标识，在该层脚本中出现」；
+#           C4 检查「该层脚本里出现的标识，在声明里登记过」。
+# 所以这里列的是**能在脚本里被 grep 到的字面量**，不是散文说明。
+
+layers:
+  pre-commit:
+    # 秒级、离线。pre-commit 脚本里实际调用的是 npm run check:precommit
+    - "check:precommit"
+    - "tools/gate/check_ps1_bom.py"   # 暂存面含 .ps1 时跑（编码门禁，秒级）
+
+  pre-push:
+    # 需要网络/远端，推送前跑一次
+    - "tools/gate/check_portfolio_fresh.py"
+    - "g04_push_evidence.py"
+    - "tools/build_portfolio.py"   # 失败提示里的重跑命令（在 echo 里，非注释行）
+
+  ci:
+    # 全量、不可绕过
+    - "run_all_gates.sh"
+    - "tools/gate/check_hook_layers.py"   # 经全量入口间接跑（pre-commit 不直接引用它）
+
+# 明确说明（不参与校验，供人读）：
+#   - `npm run check`（= scripts/run_all_gates.sh）是**全量**，含 g00–g20 全部 20 道，
+#     所以 g04 本来「有家」（手动/CI），pre-push 只是让它提前到推送前跑。
+#   - 不要为了"省时间"把 pre-push 的判据塞回 pre-commit：
+#     那会让每次提交都等网络，结果是大家开始 --no-verify（SPEC-207 §1 的教训）。

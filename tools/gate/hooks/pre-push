@@ -1,0 +1,70 @@
+#!/bin/sh
+# allin 仓推送前钩子 —— 「需要网络」的那一层
+#
+# ## 为什么存在（2026-12-01，R1 收口）
+#
+# 此前 allin 只有两层：pre-commit（秒级、离线）与 CI（全量、权威）。
+# **中间那层是空的**，于是「需要网络、但值得在推送前跑一次」的判据没地方去：
+#   · g04-push-evidence —— 判远端同步状态（ls-remote），因需要网络被排除在 pre-commit 之外，
+#     结果就是「没人跑」；
+#   · PORTFOLIO 新鲜度 —— 判生成物是否落后于 Gitee（HTTP），此前完全无人判。
+#
+# 调研的共识是三层分工：
+#   pre-commit  数秒、只碰暂存改动、可离线   → formatter/lint 级别
+#   pre-push    可慢一些、只跑一次           → 类型检查 / 需要网络的判据
+#   CI          全量、不可绕过               → 底线
+#
+# 本文件补的就是中间那层。
+#
+# ## 纪律
+#
+# · **网络不可达不阻塞推送**：输出 UNVERIFIED 并放行。换机、离线、远端抖动都不该挡推送；
+#   真正的底线在 CI（那里网络失败即红，用 --strict）。
+# · **不碰工作区**：只读判断，不自动改文件、不自动提交。
+# · 可用 `git push --no-verify` 绕过 —— 这是钩子的固有属性，不是缺陷；
+#   所以「必须挡住」的判据仍以 CI 为准。
+
+set -u
+
+repo_root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+cd "$repo_root" || exit 0
+
+py=""
+for cand in .venv/Scripts/python.exe .venv/bin/python; do
+    [ -x "$cand" ] && { py="$cand"; break; }
+done
+if [ -z "$py" ]; then
+    echo "[pre-push] 未找到 .venv 解释器，跳过联网判据（不阻塞推送）" >&2
+    exit 0
+fi
+
+rc=0
+
+# ---- ① PORTFOLIO 与 Gitee 实时一致（R1 第一顺位）----
+echo "[pre-push] PORTFOLIO 新鲜度（联网）…"
+if ! "$py" tools/gate/check_portfolio_fresh.py; then
+    rc=1
+fi
+
+# ---- ② g04 推送就绪（远端同步状态，ls-remote）----
+g04="$(ls .venv/Lib/site-packages/allin_governance/_gatesuite/gates/g04_push_evidence.py 2>/dev/null \
+      || ls .venv/lib/*/site-packages/allin_governance/_gatesuite/gates/g04_push_evidence.py 2>/dev/null | head -1)"
+if [ -n "$g04" ]; then
+    echo "[pre-push] g04 推送就绪（远端同步状态）…"
+    if ! "$py" "$g04"; then
+        rc=1
+    fi
+else
+    echo "[pre-push] 未找到 g04（allin_governance 未安装），跳过" >&2
+fi
+
+if [ "$rc" -ne 0 ]; then
+    echo "" >&2
+    echo "[pre-push] FAIL：上述判据未通过。" >&2
+    echo "  · 生成物过期 → python tools/build_portfolio.py --apply（并同步 SVG/SPEC-204 的仓数）" >&2
+    echo "  · 远端未同步 → git fetch origin && git merge --ff-only origin/<branch>" >&2
+    echo "  · 确需绕过   → git push --no-verify（CI 仍会判，底线不丢）" >&2
+    exit 1
+fi
+
+exit 0

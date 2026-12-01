@@ -4,7 +4,7 @@
 > **怎么用**：想找东西先在这里搜；**不要**靠翻目录。找"规矩"看 `规范/`，找"现在的值"看 `事实源/`，找"当时怎么发生的"看 `记录/`。
 > **谁保证它不过期**：`python tools/gate/docs_index.py`（判据 D1–D19）——文件没登记、登记没文件、规范缺头部、规范名带日期、分类错位、ASCII 别名缺失、交接卷断号、计划闭环、事实源留痕、**本行自述份数与实际不符**，任一条都报红。
 > **分类判据与命名规则**：见 [`规范/SPEC-005-文档枢纽契约.md`](规范/SPEC-005-文档枢纽契约.md)。
-> **时点** 2026-11-30 ｜ **覆盖** 根 4 + 规范 22 + 事实源 32 + 记录 96 = **154 份**（不含 `md/` 历史树 232 篇）
+> **时点** 2026-11-30 ｜ **覆盖** 根 4 + 规范 23 + 事实源 32 + 记录 96 = **155 份**（不含 `md/` 历史树 232 篇）
 > ⚠ **本行份数由门禁 D8 逐次核对**：改完文档忘了改这里的数字会直接报红（2026-09-28 曾出现「头部写 51 / 实际 49」）。
 
 | 类别 | 目录 | ASCII 别名 | 是什么 | 可变性 |
@@ -27,7 +27,7 @@
 | HUB-05 | [`事实源/README.md`](事实源/README.md) · [`记录/README.md`](记录/README.md) · [`记录/交接/README.md`](记录/交接/README.md) | 各类准入判据与卷宗规则 |
 | HUB-06 | [`新人开发上手指南.md`](新人开发上手指南.md) | **已退役（2026-11-29）**：迁移页，指向 `agent/docs/guide/` 的两册 HTML（使用册=三仓 / 开发册=四仓）。旧七步教程定位模糊、版本写死，改由 `agent guide build/check/run` 维护 |
 
-## 二、规范（`规范/`，22 份）
+## 二、规范（`规范/`，23 份）
 
 **头部契约字段**：编号 / 效力 / 状态 / 生效 / 最后修订 / 适用面 / 承载体 / 引用格式（`SPEC-005` §5，门禁 D3 校验）。
 
@@ -65,6 +65,7 @@
 | SPEC-204 | [系统架构](规范/SPEC-204-系统架构.md) | 准则 | 生效 | 2026-11-04 | 「制度+枢纽+执行器」三位一体分层架构、安全边界汇总、依赖与可移植性（ADR-0007 自 `architecture/` 迁入） | `architecture/*.svg` · `architecture/adr/` |
 | SPEC-205 | [allin-console 契约（治理控制台）](规范/SPEC-205-allin-console契约.md) | 准则 | 生效 | 2026-11-22 | Electron 外壳 + CLI 总线 + JS cordis 插件宿主；83 项目统一 CLI 对接（2026-11-25 复测）；**不做 Chromium 内核分支**（定位为开发者治理控制台） | `console/scripts/check.mjs` · `console/packages/cli-bus`· `console/packages/cordis-js` |
 | SPEC-206 | [公共核边界](规范/SPEC-206-公共核边界.md) | 准则 | 生效 | 2026-11-25 | 「什么东西该进公共核」的四问判据（复用面/爆炸半径/变化频率/谁 maintain）+ 该进的七类（判定器/采集器/骨架执行器/只读模板/通用工具/通用文档/接口契约）+ 不进的五类（实例台账/机器特化/项目集成/记录/产物）+ 上提流程与体检命令；借鉴 IDP 的 golden path 与 setuptools 只读铁律 | `packages/allin-governance/pyproject.toml` · `pyproject.toml`（toolkit）· `docs/规范/` · `工具/machine_content_audit.py` |
+| SPEC-207 | [门禁三层分工与防漂移](规范/SPEC-207-门禁三层分工与防漂移.md) | 铁律 | 生效 | 2026-12-01 | pre-commit（秒级离线）/ pre-push（可联网，推前一次）/ CI（全量不可绕）三层分工与归属判据；网络不可达时 pre-push 输出 UNVERIFIED 放行而底线留 CI（--strict）；§3 防漂移四判据 C1–C4 双向校验（声明↔脚本，漏登与多登都判红）；**已知缺口如实登记**：check:precommit 现指向全量脚本，故 pre-commit 实际跑的是全量而非快速子集 | `tools/gate/hooks/{commit-msg,pre-commit,pre-push}` · `tools/gate/gate-layers.yml` · `tools/gate/check_hook_layers.py` |
 | SPEC-901 | [治理 persona 段存档](规范/SPEC-901-治理persona段存档.md) | 存档 | 生效 | 2026-09-24 | 出厂 preset 内联治理段的逐字节存档 + 双 SHA256 | `g14-preset` |
 
 > **预留**：`SPEC-008–099`（铁律总纲扩充）、`SPEC-106–199`（流程，其中 106/107 已用）、`SPEC-203–299`（项目契约）、`SPEC-301–399`（协作/外部接口）、`SPEC-902–999`（存档）。

@@ -478,6 +478,9 @@ run "$PY" tools/gate/check_blind_gates.py --root "$ROOT" --two-halves
 # 逐条打印理由）—— 不跑的探针不叫通过，这一点必须留在汇总里。
 run "$PY" tools/gate/check_blind_gates.py --root "$ROOT" --external
 
+# 门禁层归属防漂移（SPEC-207 §3.2）：判的正是「哪层放什么」，
+# 离线、秒级，放最内层最能早发现「声明改了脚本没改」与「偷偷加判据不记账」。
+run "$PY" tools/gate/check_hook_layers.py
 run "$PY" tools/gate/docs_index.py
 # docs_index 自检（D1–D17 夹具）：此前只在手工跑（「写了不跑」），且 Windows 无符号链接
 # 权限时干净夹具恒被 D6 误报 ⇒ 修为「探测权限后显式 SKIP」并接入跑批。
