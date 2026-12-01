@@ -42,7 +42,7 @@
 | [siwpan/four-repo-env](https://gitee.com/siwpan/four-repo-env.git) | — | 0 | 公开 | 四仓协同开发虚拟机环境配置：Hyper-V Windows DevVM + Multipass Ubuntu parity |
 | [siwpan/game-prototypes](https://gitee.com/siwpan/game-prototypes.git) | — | 0 | 公开 | Tier③ 收敛归档仓：收纳薄原型/薄工具/薄游戏，保留 git 历史（archive/<repo> 分支） |
 | [siwpan/govrule](https://gitee.com/siwpan/govrule.git) | — | 0 | 公开 | 治理规则 DSL：四值判据 + 证据 + 基线棘轮（离线、零依赖） |
-| [siwpan/hushi_twrj](https://gitee.com/siwpan/hushi_twrj.git) | — | 0 | 公开 | 胡适留学日记全集抓取/OCR/校验归档（纯标准库，零第三方依赖）｜/repos/hushi_twrj |
+| [siwpan/guji_puller](https://gitee.com/siwpan/guji_puller.git) | — | 0 | 公开 | 胡适留学日记全集抓取/OCR/校验归档（纯标准库，零第三方依赖）｜/repos/hushi_twrj |
 | [siwpan/lab](https://gitee.com/siwpan/lab.git) | — | 0 | 公开 | /projects/lab — 多语言国际象棋引擎移植实验场 |
 | [siwpan/magic-tower](https://gitee.com/siwpan/magic-tower.git) | Python | 0 | 公开 | 手冲味道好 |
 | [siwpan/markdown](https://gitee.com/siwpan/markdown.git) | — | 0 | 公开 | Markdown 查看器（Tkinter + Cordis 重写架构）｜/repos/markdown |

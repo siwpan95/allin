@@ -1,4 +1,6 @@
 ﻿id: crawl-hub
+status: retired
+retired_at: 2026-12-01
 name: 爬虫聚合启动器
 category: crawler
 version: 1.0.0

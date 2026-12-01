@@ -1,4 +1,6 @@
 id: sfx
+status: retired
+retired_at: 2026-12-01
 name: 音效下载器
 category: tool
 version: 1.0.0

@@ -46,6 +46,35 @@ def _load_facts() -> dict:
     return json.loads(FACTS.read_text(encoding="utf-8"))
 
 
+def _norm_repo(v: str) -> str:
+    """仓名归一：registry 写 siwpan/xxx，PORTFOLIO 写 xxx / xxx.git。"""
+    v = (v or "").strip().lower().split("/")[-1]
+    return v[:-4] if v.endswith(".git") else v
+
+
+def _retired_repo_keys() -> set[str]:
+    """从 registry 的墓碑状态取已撤退仓名（id + publish.repo 两种写法都要认）。
+
+    2026-12-01 §252 收敛删除 9 仓后，registry 仍留着条目（历史要留），但
+    PORTFOLIO 已按远端 70 仓重生成。联邦读若把墓碑也算「已公开」，就会稳定
+    报 registry 79 vs PORTFOLIO 70 —— 那是口径差，不是事实分歧。
+    只排除 retired：archived / deprecated 在 g17 里虽同属「已撤退」，但本仓
+    dev-toolkit / media-prototypes 等合集是 archived 且仍在 PORTFOLIO 公开清单里，
+    一起排掉会制造反向假分歧。
+    """
+    keys: set[str] = set()
+    base = ROOT / "platform" / "registry" / "projects"
+    for p in base.glob("*.yaml"):
+        text = p.read_text(encoding="utf-8-sig", errors="replace")
+        if not re.search(r"^status:\s*retired\s*$", text, re.MULTILINE):
+            continue
+        keys.add(_norm_repo(p.stem))
+        m = re.search(r"^\s+repo:\s*(\S+)\s*$", text, re.MULTILINE)
+        if m:
+            keys.add(_norm_repo(m.group(1)))
+    return keys
+
+
 def _read_machines() -> dict:
     """机器：从 machine_index（唯一真相是 机器分区索引.md）读，不在本脚本另作推断。"""
     sys.path.insert(0, str(ROOT / "tools" / "gate"))
@@ -118,11 +147,9 @@ def _cross_check(facts: dict, machines: dict, src: dict, bom: dict) -> list[dict
     # 联邦读的价值在于报真分歧，不在于制造假分歧。
     projs = facts.get("projects") or []
 
-    # 归一化：registry 写成 siwpan/xxx，PORTFOLIO 写成 xxx / xxx.git。
-    # 直接比会得出「全部都不在」的假结果（2026-12-01 实测踩到）。
-    def _norm(v: str) -> str:
-        v = (v or "").strip().lower().split("/")[-1]
-        return v[:-4] if v.endswith(".git") else v
+    # 归一化与墓碑过滤统一走模块级 helper（见 _norm_repo / _retired_repo_keys）。
+    _norm = _norm_repo
+    retired = _retired_repo_keys()
 
     # 用 project_id 而不是 publish_repo：2026-12-01 实测，registry 里有一批条目
     # 根本没写 publish_repo（dsh-release-archiver / tavern-rogue / d20-table-link），
@@ -133,7 +160,7 @@ def _cross_check(facts: dict, machines: dict, src: dict, bom: dict) -> list[dict
         if not isinstance(x, dict):
             continue
         key = _norm(x.get("publish_repo") or x.get("project_id") or "")
-        if key:
+        if key and key not in retired:
             pubs.add(key)
     n_proj = len(pubs)
     pf = ROOT / "PORTFOLIO.md"

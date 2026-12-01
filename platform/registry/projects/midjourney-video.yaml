@@ -1,4 +1,6 @@
 id: midjourney-video
+status: retired
+retired_at: 2026-12-01
 name: MJ 视频助手
 category: crawler
 version: 1.0.0

@@ -1,4 +1,6 @@
 ﻿id: mp
+status: retired
+retired_at: 2026-12-01
 name: 随机音乐生成器+可视化
 category: music
 version: 1.0.0

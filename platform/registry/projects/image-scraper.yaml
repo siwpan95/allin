@@ -1,4 +1,6 @@
 id: image-scraper
+status: retired
+retired_at: 2026-12-01
 name: 图片爬取
 category: crawler
 version: 1.0.0

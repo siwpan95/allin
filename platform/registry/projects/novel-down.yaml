@@ -1,4 +1,6 @@
 id: novel-down
+status: retired
+retired_at: 2026-12-01
 name: 读书爬虫（仅免费章节）
 category: crawler
 version: 0.8.40

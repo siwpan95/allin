@@ -1,4 +1,6 @@
 ﻿id: photo
+status: retired
+retired_at: 2026-12-01
 name: 照片工具
 category: media
 version: 1.0.0

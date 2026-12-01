@@ -607,13 +607,13 @@
       "source_file": "platform/registry/projects/govrule.yaml"
     },
     {
-      "project_id": "hushi-twrj",
-      "name": "胡适日记本地存档",
+      "project_id": "guji-puller",
+      "name": "古籍拉取器",
       "category": "crawler",
       "version": "1.0.0",
       "path": "repos/hushi_twrj",
-      "publish_repo": "siwpan/hushi_twrj",
-      "source_file": "platform/registry/projects/hushi-twrj.yaml"
+      "publish_repo": "siwpan/guji_puller",
+      "source_file": "platform/registry/projects/guji-puller.yaml"
     },
     {
       "project_id": "image-scraper",
@@ -1365,7 +1365,7 @@
       "source_file": "docs/事实源/tiering.yaml"
     },
     {
-      "repo": "hushi_twrj",
+      "repo": "guji_puller",
       "tier": "②保留",
       "domain": "爬虫/采集",
       "source_file": "docs/事实源/tiering.yaml"
@@ -1816,73 +1816,73 @@
     },
     {
       "repo": "music-prompt-generator",
-      "tier": "④止损",
+      "tier": "③收敛合并",
       "domain": "AI/大模型",
       "source_file": "docs/事实源/tiering.yaml"
     },
     {
       "repo": "novel-down",
-      "tier": "④止损",
+      "tier": "③收敛合并",
       "domain": "小说/网文",
       "source_file": "docs/事实源/tiering.yaml"
     },
     {
       "repo": "bilibili-helper-py",
-      "tier": "④止损",
+      "tier": "②保留",
       "domain": "爬虫/采集",
       "source_file": "docs/事实源/tiering.yaml"
     },
     {
       "repo": "crawl-hub",
-      "tier": "④止损",
+      "tier": "③收敛合并",
       "domain": "爬虫/采集",
       "source_file": "docs/事实源/tiering.yaml"
     },
     {
       "repo": "image-scraper",
-      "tier": "④止损",
+      "tier": "③收敛合并",
       "domain": "爬虫/采集",
       "source_file": "docs/事实源/tiering.yaml"
     },
     {
       "repo": "midjourney_video",
-      "tier": "④止损",
+      "tier": "③收敛合并",
       "domain": "爬虫/采集",
       "source_file": "docs/事实源/tiering.yaml"
     },
     {
       "repo": "photo",
-      "tier": "④止损",
+      "tier": "③收敛合并",
       "domain": "爬虫/采集",
       "source_file": "docs/事实源/tiering.yaml"
     },
     {
       "repo": "sfx-download",
-      "tier": "④止损",
+      "tier": "③收敛合并",
       "domain": "爬虫/采集",
       "source_file": "docs/事实源/tiering.yaml"
     },
     {
       "repo": "csmusic",
-      "tier": "④止损",
+      "tier": "②保留",
       "domain": "音乐/音频",
       "source_file": "docs/事实源/tiering.yaml"
     },
     {
       "repo": "mp",
-      "tier": "④止损",
+      "tier": "③收敛合并",
       "domain": "音乐/音频",
       "source_file": "docs/事实源/tiering.yaml"
     },
     {
       "repo": "radio_special_instruments",
-      "tier": "④止损",
+      "tier": "②保留",
       "domain": "音乐/音频",
       "source_file": "docs/事实源/tiering.yaml"
     },
     {
       "repo": "wav_music_gen",
-      "tier": "④止损",
+      "tier": "③收敛合并",
       "domain": "音乐/音频",
       "source_file": "docs/事实源/tiering.yaml"
     },

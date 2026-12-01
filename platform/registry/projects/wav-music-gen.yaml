@@ -1,4 +1,6 @@
 ﻿id: wav-music-gen
+status: retired
+retired_at: 2026-12-01
 name: 波形音乐生成
 category: tool
 version: 1.0.0
