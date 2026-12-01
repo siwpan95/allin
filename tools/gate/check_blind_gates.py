@@ -547,6 +547,15 @@ def summarize(results: list[GateResult]) -> dict:
     return counts
 
 
+def _rules_version() -> str:
+    """门禁套件的版本号（判据版本）。读不到就给 unknown，不编造。"""
+    try:
+        import allin_governance as _ag  # noqa: PLC0415
+        return str(getattr(_ag, "__version__", "unknown"))
+    except Exception:  # noqa: BLE001
+        return "unknown"
+
+
 def record(results: list[GateResult], counts: dict, path: Path, root: Path) -> None:
     """落一行机读留痕（audit/ 已被 .gitignore 覆盖，属运行时产物）。
 
@@ -562,6 +571,11 @@ def record(results: list[GateResult], counts: dict, path: Path, root: Path) -> N
             "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "root": str(root),
             "commit": head_commit(root) or "",
+            # 判据版本（2026-12-01，R1-C）：主日志 gate-runs.jsonl 已有 rules 字段，
+            # 派生台账也补上 —— 否则同一批跑批里，主日志能回答「哪个版本的规则判的」、
+            # 派生台账答不出，两份账本对不上。与 textcnn 的 meta.json 同一原则：
+            # **记录依据的版本，而不只是结果**。
+            "rules": _rules_version(),
             "dirty": len(dirty_paths(root)),
             "untracked": untracked_files(root),
             "summary": counts,
