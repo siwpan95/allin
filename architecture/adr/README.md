@@ -39,6 +39,7 @@ ADR 仍留在 `docs/` 之外：ADR 属工程视图，不属四分类文档体系
 | ADR-0013 | [判据读数契约（语言无关）](ADR-0013-判据读数契约.md) | accepted | 2026-11-26 | 三类判据一套契约：成功时输出可解析读数 / 登记无扫描语义及理由 / 二者皆无元判据判红；扫描单位判据自定义、元判据不探针自己（`self` 单列）、读数与判定分离（`scanned 0`+exit 0 仍红、`ext-env` 不判红也绝不是通过） |
 | ADR-0014 | [四仓对标 PDE 而非 MVVM](ADR-0014-四仓对标PDE而非MVVM.md) | proposed | 2026-12-01 | 四仓的真实结构是 XACML 的四角色分离（govrule=PDP 决策 / allin-governance=PEP 执行 / facts=PIP 信息 / agent=PAP 管理）；MVVM 的 View 在四仓无对应物故不成立；只借「四角色分离」一条概念并循环记账；推出两条约束（判据决策不许写进 PEP、PIP 缺数据不许默认放行） |
 | ADR-0015 | [agent 不引入 Cordis 运行时](ADR-0015-agent不引入Cordis运行时.md) | proposed | 2026-12-01 | agent 是一次性 CLI 而非长驻宿主，Cordis 的 fiber/effect/热重载无可兑现收益；家族只留一份 Python Cordis（`vendor/cordis` 4.0.0）；只借「依赖显式声明 + 声明式装配 + 副作用有归属」三条契约；将来要长驻先抽包再装载，不再 vendor、不换 `learn-cordis4py`（其运行时面更窄） |
+| ADR-0016 | [CHANGELOG 不作版本源](ADR-0016-CHANGELOG不作版本源.md) | accepted | 2026-12-01 | 版本真值只有 pyproject/`__init__`/VERSION（硬相等）+ README 展示值；CHANGELOG 是叙事，允许落后，唯一的错是「记未来」；历史由 tag 承担，不回填（回填＝事后重构叙事，形似史实） |
 
 ## 何时必须写 ADR
 
