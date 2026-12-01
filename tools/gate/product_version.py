@@ -2,11 +2,20 @@
 """四仓产品版本 BOM 门禁（SPEC-007）。
 
 两种模式：
-  --bump <产品版本>   从四仓**现场**读 commit + 组件版本，生成 BOM（只增不改）
-  默认                校验所有 BOM：版本格式/文件名一致、commit 真实、版本现场一致、四仓齐备
+  --bump <产品版本>   从四仓**现场**读 commit + 组件版本 + 发行 wheel 哈希，生成 BOM（只增不改）
+  默认                校验所有 BOM：版本格式/文件名一致、commit 真实、版本现场一致、四仓齐备、
+                      最新 BOM 的 wheel 字段合规
 
 为什么生成与校验同一个脚本：BOM 字段必须机器现场取，手写就会漂移；
 同一个读取函数既写又验，才不会出现「生成器写 A、门禁查 B」的两套口径。
+
+wheel_sha256 判据形态裁定（2026-12-01，实证留痕）：同源连建两次 wheel 哈希不同
+（pip 构建时间戳未规范化），**「现场重建比对」机制上不成立**。因此：
+  - BOM 的 wheel_sha256 是**发行事实记录**（--bump 那一刻构建/持有的发行 wheel）；
+  - 门禁弱判据：最新 BOM 三 pip 仓须有 wheel/wheel_sha256（64 hex），allin 为 null；
+    本地若存在同名 wheel 产物则哈希必须吻合；
+  - 强判据用 --verify-wheels <目录>：对**保留的发行产物**（bundle/wheels、
+    Release 附件解包）逐个比哈希——验证的是发布出去的那份，不是重建出来的。
 
 零第三方依赖。退出码：0 全绿 / 1 有违规 / 2 用法错。
 """
@@ -14,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
+import hashlib
 import json
 import re
 import subprocess
@@ -32,6 +42,9 @@ GATE = "product-version"
 EXIT_OK, EXIT_BLOCKING, EXIT_USAGE = 0, 1, 2
 
 COMPONENTS = ("allin", "agent", "govrule", "allin-governance")
+# 可 wheel 化的组件（allin 无打包面，wheel 字段恒 null——见项目书 §7.2）
+WHEEL_COMPONENTS = ("agent", "govrule", "allin-governance")
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 
@@ -79,6 +92,41 @@ def _find_tag(repo: Path, commit: str) -> str | None:
     return tags[0] if tags else None
 
 
+def _sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _wheel_fact(repo: Path, version: str) -> tuple[str, str] | None:
+    """组件的发行 wheel 事实（文件名, sha256）。
+
+    优先 dist/ 里版本匹配的既有产物（发版线刚构建/上传的那份）；
+    没有才现场 pip wheel --no-deps 构建到 dist_wheel/（离线，构建后端依赖已在 venv）。
+    wheel 文件名规范化后第二段即版本（发行名内连字符已转下划线）。
+    """
+    dist = repo / "dist"
+    if dist.is_dir():
+        for f in sorted(dist.glob("*.whl")):
+            parts = f.name.split("-")
+            if len(parts) >= 3 and parts[1] == version:
+                return f.name, _sha256(f)
+    out = repo / "dist_wheel"
+    out.mkdir(exist_ok=True)
+    r = subprocess.run([sys.executable, "-m", "pip", "wheel", "--no-deps", "-q",
+                        "-w", str(out), str(repo)],
+                       capture_output=True, text=True, timeout=600)
+    if r.returncode != 0:
+        raise RuntimeError(f"{repo.name}: wheel 构建失败：{(r.stderr or '')[-300:]}")
+    for f in sorted(out.glob("*.whl")):
+        parts = f.name.split("-")
+        if len(parts) >= 3 and parts[1] == version:
+            return f.name, _sha256(f)
+    return None
+
+
 def collect(repos: Path) -> dict:
     components = {}
     for name in COMPONENTS:
@@ -86,10 +134,16 @@ def collect(repos: Path) -> dict:
         if not (repo / ".git").exists():
             raise RuntimeError(f"缺仓：{repo}")
         commit = _git(repo, "rev-parse", "HEAD")
+        version = _read_version_file(repo)
+        wheel: tuple[str, str] | None = None
+        if name in WHEEL_COMPONENTS:
+            wheel = _wheel_fact(repo, version)
         components[name] = {
             "commit": commit,
-            "version": _read_version_file(repo),
+            "version": version,
             "tag": _find_tag(repo, commit),
+            "wheel": wheel[0] if wheel else None,
+            "wheel_sha256": wheel[1] if wheel else None,
         }
     return components
 
@@ -105,11 +159,15 @@ def render(version: str, components: dict, now: str) -> str:
     for name in COMPONENTS:
         c = components[name]
         tag = "null" if c["tag"] is None else c["tag"]
+        wheel = "null" if c.get("wheel") is None else c["wheel"]
+        wsha = "null" if c.get("wheel_sha256") is None else c["wheel_sha256"]
         lines += [
             f"  {name}:",
             f'    commit: "{c["commit"]}"',
             f'    version: "{c["version"]}"',
             f"    tag: {tag}",
+            f"    wheel: {wheel}",
+            f"    wheel_sha256: {wsha}",
         ]
     return "\n".join(lines) + "\n"
 
@@ -215,6 +273,24 @@ def check(repos: Path) -> tuple[bool, list[str]]:
                         problems.append(f"{label}/{name}: BOM 版本 {ver} ≠ 现场 {live}")
                 except (OSError, ValueError, RuntimeError) as exc:
                     problems.append(f"{label}/{name}: 现场版本读不到：{exc}")
+            # wheel 字段判据（2026-12-01）：仅最新 BOM（旧 BOM 早于本字段，属历史快照）。
+            # wheel_sha256 是发行事实记录，不是可复算承诺（同源重建哈希不同，见模块 docstring）。
+            if version == latest_ver:
+                w, ws = c.get("wheel"), c.get("wheel_sha256")
+                if name not in WHEEL_COMPONENTS:
+                    if w is not None or ws is not None:
+                        problems.append(f"{label}/{name}: 无打包面组件不应有 wheel 字段")
+                elif not (isinstance(w, str) and w.endswith(".whl")):
+                    problems.append(f"{label}/{name}: wheel 字段缺失或不是 .whl 文件名")
+                elif not (isinstance(ws, str) and HEX64.fullmatch(ws)):
+                    problems.append(f"{label}/{name}: wheel_sha256 缺失或不是 64 位 hex")
+                else:
+                    # 本地存在同名产物则强比（发行事实可核）；不存在不强求
+                    for wf in (repo / "dist" / w, repo / "dist_wheel" / w):
+                        if wf.is_file():
+                            if _sha256(wf) != ws:
+                                problems.append(f"{label}/{name}: 本地 {wf.parent.name}/{w} 哈希与 BOM 不符")
+                            break
         if check_tags:
             # 只对**已进入 HEAD 提交树**的 BOM 要求 tag（2026-12-01 修，SPEC-007 冲突 B）。
             # tag `release-v<版本>` 必须锚定「含该 BOM 的提交」，而该提交要先过本门禁
@@ -267,10 +343,51 @@ def resolve(version: str, repos: Path) -> int:
     return EXIT_OK
 
 
+def verify_wheels(artdir: Path) -> int:
+    """强判据：对**保留的发行产物**目录（bundle/wheels、Release 附件解包）
+    逐个比哈希。验证的是发布出去的那份，不是重建出来的。"""
+    boms = list_boms()
+    if not boms:
+        print("没有 BOM，无从核对", file=sys.stderr)
+        return EXIT_BLOCKING
+    latest = max(boms, key=lambda p: tuple(int(x) for x in p.stem[len(BOM_PREFIX):].split(".")))
+    try:
+        data = parse(latest.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(f"BOM 解析失败：{exc}", file=sys.stderr)
+        return EXIT_BLOCKING
+    comps = data.get("components") or {}
+    problems: list[str] = []
+    for name in WHEEL_COMPONENTS:
+        c = comps.get(name) or {}
+        w, ws = c.get("wheel"), c.get("wheel_sha256")
+        if not w or not ws:
+            problems.append(f"{name}: BOM 缺 wheel 事实（先 --bump 重新生成）")
+            continue
+        f = artdir / w
+        if not f.is_file():
+            problems.append(f"{name}: {w} 不在 {artdir}")
+            continue
+        got = _sha256(f)
+        if got != ws:
+            problems.append(f"{name}: {w} 哈希不符（BOM {ws[:12]}… vs 产物 {got[:12]}…）")
+        else:
+            print(f"[OK] {name}: {w} 哈希与 BOM 一致")
+    if problems:
+        for q in problems:
+            print(f"[product-version] {q}", file=sys.stderr)
+        print(f"== verify-wheels: FAIL（{len(problems)} 处）")
+        return EXIT_BLOCKING
+    print(f"== verify-wheels: PASS（{latest.name} vs {artdir}）")
+    return EXIT_OK
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="product-version", description="四仓产品版本 BOM 门禁")
     ap.add_argument("--bump", metavar="VERSION", help="从四仓现场生成新 BOM（只增不改）")
     ap.add_argument("--resolve", metavar="VERSION", help="产品版本 → 四仓定位与回滚命令（只读）")
+    ap.add_argument("--verify-wheels", metavar="DIR", type=Path,
+                    help="强判据：发行产物目录（bundle/wheels、附件解包）逐个比哈希")
     ap.add_argument("--repos", type=Path, default=REPOS, help="发布区根（默认仓的父目录）")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--selfcheck", action="store_true", help="夹具自测：篡改 BOM 必须判红")
@@ -305,6 +422,12 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.resolve:
         return resolve(args.resolve, args.repos)
+
+    if args.verify_wheels:
+        if not args.verify_wheels.is_dir():
+            print(f"目录不存在：{args.verify_wheels}", file=sys.stderr)
+            return EXIT_USAGE
+        return verify_wheels(args.verify_wheels)
 
     if args.bump:
         if not SEMVER.fullmatch(args.bump):
