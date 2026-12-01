@@ -896,6 +896,8 @@ tiering:
   tier: ③收敛合并
   action: 收敛合并：迁入 music-prototypes（保留 git 历史），原仓删除。2026-12-01 调研复核存在更好实现：SongAI Farm 等在线提示词生成器 + awesome-ai-music-prompts 开源语料库
   archive_target: music-prototypes
+  retired_at: 2026-12-01
+  retired_note: archive/music-prompt-generator 分支已推送至 music-prototypes 远端并 SHA 复核相符（ec1a505）；Gitee 远端删除（HTTP 204）带令牌复核 404；本地目录删除，全目录备份于 <工作区>/_repos_frozen_backup_2026-12-01/music-prompt-generator
   note: 薄音乐件
 - repo: novel-down
   seq: 125
@@ -903,6 +905,8 @@ tiering:
   tier: ③收敛合并
   action: 收敛合并：迁入 dev-toolkit（保留 git 历史），原仓删除。2026-12-01 调研复核存在更好实现：So-Novel / Tomato Novel Downloader / novel-downloader（多书源、EPUB/TXT、2026 仍活跃）
   archive_target: dev-toolkit
+  retired_at: 2026-12-01
+  retired_note: archive/novel-down 分支已推送至 dev-toolkit 远端并 SHA 复核相符（20ed66d）；Gitee 远端删除（HTTP 204）带令牌复核 404；本地目录删除，全目录备份于 <工作区>/_repos_frozen_backup_2026-12-01/novel-down
   note: 爬虫灰+版权
 - repo: bilibili-helper-py
   seq: 126
@@ -917,6 +921,8 @@ tiering:
   tier: ③收敛合并
   action: 收敛合并：迁入 dev-toolkit（保留 git 历史），原仓删除。2026-12-01 调研复核存在更好实现：Scrapy / Crawlee / Firecrawl / Crawl4AI 等活跃开源框架全面覆盖
   archive_target: dev-toolkit
+  retired_at: 2026-12-01
+  retired_note: archive/crawl-hub 分支已推送至 dev-toolkit 远端并 SHA 复核相符（b0d60be）；Gitee 远端删除（HTTP 204）带令牌复核 404；本地目录删除，全目录备份于 <工作区>/_repos_frozen_backup_2026-12-01/crawl-hub
   note: 爬虫灰+脆
 - repo: image-scraper
   seq: 128
@@ -924,6 +930,8 @@ tiering:
   tier: ③收敛合并
   action: 收敛合并：迁入 dev-toolkit（保留 git 历史），原仓删除。2026-12-01 调研复核存在更好实现：gallery-dl（20.6k★、数百站点、持续发版）
   archive_target: dev-toolkit
+  retired_at: 2026-12-01
+  retired_note: archive/image-scraper 分支已推送至 dev-toolkit 远端并 SHA 复核相符（d084e8d）；Gitee 远端删除（HTTP 204）带令牌复核 404；本地目录删除，全目录备份于 <工作区>/_repos_frozen_backup_2026-12-01/image-scraper
   note: 爬虫灰+脆
 - repo: midjourney_video
   seq: 129
@@ -931,6 +939,8 @@ tiering:
   tier: ③收敛合并
   action: 收敛合并：迁入 media-prototypes（保留 git 历史），原仓删除。2026-12-01 调研复核存在更好实现：mjScraper（Playwright 浏览器上下文下载）/ OpenCLI MJ 适配器 / ComfyUI MJ-Scraper
   archive_target: media-prototypes
+  retired_at: 2026-12-01
+  retired_note: archive/midjourney_video 分支已推送至 media-prototypes 远端并 SHA 复核相符（769a722）；Gitee 远端删除（HTTP 204）带令牌复核 404；本地目录删除，全目录备份于 <工作区>/_repos_frozen_backup_2026-12-01/midjourney_video
   note: 爬虫灰+脆
 - repo: photo
   seq: 130
@@ -938,6 +948,8 @@ tiering:
   tier: ③收敛合并
   action: 收敛合并：迁入 dev-toolkit（保留 git 历史），原仓删除。2026-12-01 调研复核存在更好实现：gallery-dl（同 image-scraper 判据）
   archive_target: dev-toolkit
+  retired_at: 2026-12-01
+  retired_note: archive/photo 分支已推送至 dev-toolkit 远端并 SHA 复核相符（1684e25）；Gitee 远端删除（HTTP 204）带令牌复核 404；本地目录删除，全目录备份于 <工作区>/_repos_frozen_backup_2026-12-01/photo
   note: 爬虫灰+脆
 - repo: sfx-download
   seq: 131
@@ -945,6 +957,8 @@ tiering:
   tier: ③收敛合并
   action: 收敛合并：迁入 music-prototypes（保留 git 历史），原仓删除。2026-12-01 调研复核存在更好实现：Freesound 官方 freesound-python + fsnd CLI（搜索/元数据/原始文件下载）
   archive_target: music-prototypes
+  retired_at: 2026-12-01
+  retired_note: archive/sfx-download 分支已推送至 music-prototypes 远端并 SHA 复核相符（1565ed9）；Gitee 远端删除（HTTP 204）带令牌复核 404；本地目录删除，全目录备份于 <工作区>/_repos_frozen_backup_2026-12-01/sfx-download
   note: 爬虫灰+脆
 - repo: csmusic
   seq: 132
@@ -959,6 +973,8 @@ tiering:
   tier: ③收敛合并
   action: 收敛合并：迁入 music-prototypes（保留 git 历史），原仓删除。2026-12-01 调研复核存在更好实现：仓内 bloodmusic①（AutoWav 算法作曲）+ 开源 MusicGen / Stable Audio Open
   archive_target: music-prototypes
+  retired_at: 2026-12-01
+  retired_note: archive/mp 分支已推送至 music-prototypes 远端并 SHA 复核相符（5826023）；Gitee 远端删除（HTTP 204）带令牌复核 404；本地目录删除，全目录备份于 <工作区>/_repos_frozen_backup_2026-12-01/mp
   note: 薄音乐件
 - repo: radio_special_instruments
   seq: 134
@@ -973,6 +989,8 @@ tiering:
   tier: ③收敛合并
   action: 收敛合并：迁入 music-prototypes（保留 git 历史），原仓删除。2026-12-01 调研复核存在更好实现：仓内实证 bloodmusic autowav（其 README 明记「自 wav_music_gen 并入」）
   archive_target: music-prototypes
+  retired_at: 2026-12-01
+  retired_note: archive/wav_music_gen 分支已推送至 music-prototypes 远端并 SHA 复核相符（f658098）；Gitee 远端删除（HTTP 204）带令牌复核 404；本地目录删除，全目录备份于 <工作区>/_repos_frozen_backup_2026-12-01/wav_music_gen
   note: 薄音乐件
 - repo: dev-toolkit
   seq: 136
