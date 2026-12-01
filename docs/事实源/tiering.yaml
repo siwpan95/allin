@@ -344,11 +344,11 @@ tiering:
   action: D&D SRD 酒馆异闻录自走棋，打磨
   archive_target: ''
   note: 游戏旗舰
-- repo: hushi_twrj
+- repo: guji_puller
   seq: 49
   domain: 爬虫/采集
   tier: ②保留
-  action: 胡适日记本地存档（公有领域虚阁网），法律风险最低、有文化价值，低优先
+  action: 古籍拉取器（原 hushi_twrj 胡适日记全档，2026-12-01 转型多来源古籍拉取：殆知阁/Kanripo/维基文库），低优先
   archive_target: ''
   note: 爬虫（归档级）
 - repo: webcopier

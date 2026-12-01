@@ -2,7 +2,7 @@
 """allin 统一命令行接口 —— cordis 内核 boot 后按子命令调度四大支柱服务。
 
 用法（经 venv 的 python 运行，见 allin.bat）：
-  allin tools gitee-release -- status --name hushi_twrj
+  allin tools gitee-release -- status --name guji_puller
   allin tools credential gitee get
   allin tools skills
   allin docs portfolio [--apply]
