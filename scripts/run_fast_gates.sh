@@ -83,6 +83,8 @@ run_fast "check_hook_layers"        "$PY" tools/gate/check_hook_layers.py
 run_fast "check_gate_effects"       "$PY" tools/gate/check_gate_effects.py
 # 判据的程序化入口（W1）：scan 有就有、没有就明说；缺省＝没声明＝判红。
 run_fast "check_gate_contract"      "$PY" tools/gate/check_gate_contract.py --quiet-notes
+# 声明=实装（2026-12-01 实测漂移：钉 2.5.24 而装 2.5.27，无人发现）
+run_fast "check_deps_pin"           "$PY" tools/gate/check_deps_pin.py
 run_fast "runtime_defaults"         "$PY" tools/gate/runtime_defaults_check.py
 run_fast "check_readme_refs"        "$PY" tools/gate/check_readme_refs.py
 run_fast "product_version"          "$PY" tools/gate/product_version.py

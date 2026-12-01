@@ -20,6 +20,7 @@ layers:
     - "tools/gate/check_gate_drift.py"
     - "tools/gate/check_gate_effects.py"
     - "tools/gate/check_gate_contract.py"
+    - "tools/gate/check_deps_pin.py"
     - "tools/gate/check_hook_layers.py"
     - "tools/gate/check_readme_refs.py"
     - "tools/gate/docs_index.py"
