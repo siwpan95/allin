@@ -57,8 +57,11 @@ def parser():
 # -------------------------------------------------------------- build_parser
 def test_build_parser_defaults(parser):
     args = parser.parse_args(["whoami"])
-    assert args.owner == "siwpan"
-    assert args.name == "pluginplayer"
+    # 2026-12-01 起 owner/name **不再有硬编码默认**（曾默认 siwpan / pluginplayer）：
+    # 留空即「从 origin 推断」，推不出来必须 exit 2 —— 不许猜一个仓
+    #（真因：硬编码默认会把操作带到了别的仓；见 _gitee/release.py 的 derive_identity）。
+    assert args.owner == ""
+    assert args.name == ""
     # --repo 默认是空串哨兵（→ cwd），不是工具自身仓根：2026-10-06 事故回归点
     assert args.repo == ""
     assert args.token == ""
@@ -107,6 +110,9 @@ def test_build_parser_attach_upload_flags(parser):
 
 # ------------------------------------------------------------------ repo_path
 def test_repo_path_formats_owner_and_name(parser):
-    assert gr.repo_path(parser.parse_args(["whoami"])) == "/repos/siwpan/pluginplayer"
+    # 默认（未给 --owner/--name）是空串哨兵 → 走 origin 推断路径，不预拼 owner/name；
+    # 显式给出时才格式化。origin 推断本身由 _gitee/release.py 的自测覆盖
+    # （「origin 推断 owner/name」「origin 非 gitee -> exit 2（不猜仓）」两条）。
+    assert gr.repo_path(parser.parse_args(["whoami"])) == "/repos//"
     custom = parser.parse_args(["--owner", "cat", "--name", "dog", "whoami"])
     assert gr.repo_path(custom) == "/repos/cat/dog"
