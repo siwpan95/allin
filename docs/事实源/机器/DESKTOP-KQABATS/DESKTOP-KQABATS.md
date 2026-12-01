@@ -1,5 +1,29 @@
 # 机器事实 · `DESKTOP-KQABATS`
 
+> **时点** 2026-12-01 14:56（**@`DESKTOP-KQABATS` 合集收敛删除 9 仓 + 发布区计数订正 79 → 70 + `ALLIN_ROOT` 环境变量订正** ——
+>   用户指令「11 个冻结仓联网调研有无更好实现：有则归对应合集并删远端本地，无则改档；bilibili 改档」落地：
+>   ① 改档 3 仓（调研无更好实现接任）④止损 → ②保留：bilibili-helper-py（用户指认已为活跃仓）/ csmusic（成品库
+>   数据资产本体即价值）/ radio_special_instruments（CC0 采样包定向收藏），三仓 README 冻结横幅已摘；
+>   ② 收敛删除 9 仓（调研有更好实现）：crawl-hub / image-scraper / photo / novel-down → dev-toolkit，
+>   midjourney_video → media-prototypes，music-prompt-generator / mp / sfx-download / wav_music_gen → music-prototypes；
+>   每仓流程：全目录备份于 `E:\projects\_repos_frozen_backup_2026-12-01\<仓>` → 合集容器内建 `archive/<仓>` 分支
+>   推送远端并 SHA 逐一复核相符 → Gitee API 删除（HTTP 204）→ 带令牌复核 404 → 删本地目录；
+>   ③ `PORTFOLIO.md` 带令牌通道重生成 70 仓（78 − 9 + four-repo-env 上远端 +1；匿名 API 已限流 403）；
+>   ④ 用户级环境变量 `ALLIN_ROOT` 由失效旧值 `E:\projects\allin` 订正为 `E:\projects\repos\allin`（setx，新会话生效）；
+>   ⑤ tiering 12 条改档 + 9 条 retired_at 留痕提交推送（`3550921` / `af1af77`）；g14/g16/g19 门禁为存量红
+>   （HEAD stash 对照同红，与本轮改动无关，docs_index 全绿）。
+>   **GitHub 侧镜像未删**：@`DESKTOP-KQABATS` 凭据管理器无 github.com 条目（无 delete_repo 权限令牌），9 仓 GitHub 镜像匿名
+>   404（私有不可见），留待用户提供令牌或网页手动删除。
+>   **可机检断言**（判据见 `g20-facts`，现场复测 2026-12-01，10 项）：
+>   仓根 `E:\projects\repos\allin` **现存**；
+>   旧根 `E:\projects\allin` **已不存在**；
+>   发布区 `E:\projects\repos` **70** 个目录（2026-11-30 时点 79，2026-12-01 合集收敛删除 −9）；
+>   主 Python `D:\Python314\python.exe` **现存**；`D:\musickit` **现存**；
+>   `D:\private-radio-stations` **现存**；`E:\projects\reference` **现存**；
+>   `E:\projects\_governance` **现存**；`E:\projects\foolproof-operation-master` **现存**；
+>   仓内门禁解释器 `E:\projects\repos\allin\.venv\Scripts\python.exe`（3.13.14）**现存**。）
+> **留痕** 实施流水 [`记录/交接/2026-12.md` §252](../../../记录/交接/2026-12.md)（@`DESKTOP-KQABATS`，无跨机传递项）
+
 > **时点** 2026-11-30 09:50（**@`DESKTOP-KQABATS` 周更月账自动化 + 发布区计数漂移订正 78 → 79** ——
 >   周一 09:30 自动化按指令落地：① allin `git pull --ff-only` 快进 `bee52a0 → c35a98f`
 >   （远端仅订正 @`DESKTOP-KQABATS` 月账 3 处交接卷链接层级）；`requirements-dev.txt` 公共核钉值 `2.5.24`
