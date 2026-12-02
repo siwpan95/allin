@@ -396,6 +396,26 @@ def test_preset_list_present_dir_still_clean(monkeypatch, tmp_path):
     assert allin_cli._exit_code(rc) == 0   # 不得误伤「成功列出」路径
 
 
+def test_tools_gitee_release_uses_packaged_entrypoint(monkeypatch):
+    import kernel.services.tools_service as ts
+
+    captured = {}
+
+    def fake_run(cmd, cwd=None, env=None):
+        captured.update(cmd=cmd, cwd=cwd, env=env)
+        return 0
+
+    monkeypatch.setattr(ts, "_run", fake_run)
+    monkeypatch.setattr(ts, "get_gitee_token", lambda: "FAKE_TOKEN")
+
+    rc = ts.ToolService(_SvcCtx()).gitee_release(["--owner", "acme", "--name", "widget", "status"])
+    assert rc == 0
+    assert captured["cmd"][1:4] == ["-m", "allin_governance", "gitee"]
+    assert captured["cmd"][4:] == ["--owner", "acme", "--name", "widget", "status"]
+    assert captured["env"]["GITEE_TOKEN"] == "FAKE_TOKEN"
+    assert "gitee_release.py" not in " ".join(captured["cmd"])
+
+
 def test_tools_skills_missing_dir_is_nonzero(monkeypatch, tmp_path, capsys):
     import kernel.services.tools_service as ts
 

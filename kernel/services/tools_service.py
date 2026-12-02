@@ -61,10 +61,12 @@ class ToolService(Service):
     def __cordis_init__(self):
         return None
 
-    # ---- gitee_release.py：建仓 / 转公开 / 发布 / 核验 ----
+    # ---- Gitee：建仓 / 转公开 / 发布 / 核验（真身已迁入 allin-governance）----
     def gitee_release(self, args):
-        tool = os.path.join(TOOLS_DIR, 'gitee_release.py')
-        cmd = [sys.executable, tool] + list(args)
+        # 2026-12-02 修复：旧实现仍指向 `tools/gitee_release.py`，该文件 2.2.0 已迁出，
+        # 于是 `allin tools gitee-release ...` 实际只会得到「找不到文件」。唯一真身在包内，
+        # 这里改走包入口；令牌仍由本服务的统一取令牌纪律注入，不让工具自己读 GCM。
+        cmd = [sys.executable, '-m', 'allin_governance', 'gitee'] + list(args)
         env = dict(os.environ)
         tok = get_gitee_token()
         if tok:
