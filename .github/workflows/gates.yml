@@ -145,6 +145,26 @@ jobs:
       - name: 治理指标（B9/B10：落退出码 + SKIP 单列 + 例外双口径）
         run: .venv/bin/python tools/gate/gate_metrics.py --snapshot --strict --json
 
+      - name: g01 失败项注解
+        if: failure()
+        shell: bash
+        run: |
+          .venv/bin/python -m govrule run --rules ../govrule/rules --root . \
+            --format json --json --rule g01.dead-root > /tmp/g01.json || true
+          .venv/bin/python - <<'PY'
+          import json
+          p = "/tmp/g01.json"
+          try:
+              text = open(p, encoding="utf-8-sig").read()
+              data = json.loads(text[text.find("{"):])
+          except (OSError, ValueError):
+              raise SystemExit(0)
+          for rule in data.get("rules", []):
+              for finding in rule.get("findings", []):
+                  msg = str(finding).replace("%", "%25").replace("\n", "%0A").replace("\r", "%0D")
+                  print(f"::error title=g01-dead-root::{msg}")
+          PY
+
   gates-windows:
     name: 治理门禁（Windows · 完整 20 道，含 g20-facts）
     runs-on: windows-latest
