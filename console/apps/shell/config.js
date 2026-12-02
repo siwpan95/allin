@@ -4,7 +4,7 @@
  * 为什么需要这个文件：
  *   源码态 console 位于 `<allin>/console/`，`@allin/core` 能靠 `__dirname`
  *   往上推三层找到 `platform/registry`。但**安装后** console 在
- *   `C:\Program Files\allin console\`，那里没有 allin 仓。
+ *   `C:\Program Files\allin console\`，那里没有 allin 仓。 gov-paths: allow
  *   ⇒ 运行时必须知道「本机的 allin 仓根」和「发布区根」在哪。
  *
  * 查找顺序（先具体后通用）：

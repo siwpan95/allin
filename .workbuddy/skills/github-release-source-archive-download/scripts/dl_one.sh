@@ -14,7 +14,7 @@ set -u
 
 REPO="$1"        # e.g. deepseek-ai/deepseek-harness
 TAG="$2"         # e.g. dsh-v0.2.0-rc.2  (mind repo-specific prefixes!)
-DST="$3"         # e.g. D:/deepseek harness GitHub
+DST="$3"         # e.g. D:/deepseek harness GitHub  # gov-paths: allow
 EXT="$4"         # zip | tar.gz
 DLDIR="${TMPDIR:-/tmp}/_ghd"
 LOG="$DLDIR/dl_${TAG}_${EXT}.log"
