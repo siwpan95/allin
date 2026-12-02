@@ -1,10 +1,10 @@
 id: agent
 name: agent 总控
 category: automation
-version: 1.2.1
+version: 1.3.0
 path: repos/agent
 manual: true
-note: 四仓分工的总控/总入口：按 agent.contract.yml 选路到 allin / allin-governance / govrule；不持有事实、不写人工目录。
+note: 四仓分工的总控/总入口：按 agent.contract.yml 选路到 allin / allin-governance / govrule；不持有事实、不写人工目录。含 allin-console CDP 本地控制通道（loopback + 白名单 + effect 授权）。
 launch:
   command: python -m agent entry --list
 publish:
