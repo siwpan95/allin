@@ -50,11 +50,21 @@
 
 set -euo pipefail
 
+# Windows 下 pip-audit 解析含中文注释的 requirements 时会按 GBK 解码并崩溃；
+# 统一 UTF-8 模式，Linux / Windows 两侧同口径。
+export PYTHONUTF8=1
+export PYTHONIOENCODING=utf-8
+
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT" || { echo "ENV ERROR: 无法进入仓根 $ROOT" >&2; exit 3; }
 
 # 解释器：CI 经 ALLIN_PYTHON 指定（与门禁同一个解释器），否则 python3。
 PY="${ALLIN_PYTHON:-python3}"
+
+# Windows Git Bash 的 PATH 可能先命中 C:\Windows\System32\find.exe；
+# 优先用 POSIX find，避免把「空扫描面」误判成环境错误。
+FIND_BIN="find"
+if [ -x /usr/bin/find ]; then FIND_BIN="/usr/bin/find"; fi
 
 # ---------------------------------------------------------------------------
 # 扫描面：显式白名单（仓内真实入库的 Python 源码目录 / 文件）。
@@ -74,7 +84,7 @@ SAST_SURFACE=(
   "kernel"
   "scripts"
   "tools"
-  "preset"
+  # "preset" 2026-12-02 移除：目录内已无 Python 源码，保留会触发「空扫描面」return 3。
   ".workbuddy/skills"
   "allin_cli.py"
   "__init__.py"
@@ -129,7 +139,7 @@ validate_surface() {
       return 3
     fi
     if [ -d "$p" ]; then
-      first="$(find "$p" -type f -name '*.py' \
+      first="$("$FIND_BIN" "$p" -type f -name '*.py' \
         -not -path '*/vendor/*' -not -path '*/node_modules/*' \
         -not -path '*/.venv/*' -not -path '*/__pycache__/*' \
         -not -path '*/site/*' -print -quit 2>/dev/null)"

@@ -1,7 +1,7 @@
 id: allin-governance
 name: allin-governance · 治理内核仓（判据真身 + 门禁套件 + 离线体检器）
 category: tool
-version: 2.3.0
+version: 2.5.30
 path: repos/allin-governance
 status: active
 manual: true

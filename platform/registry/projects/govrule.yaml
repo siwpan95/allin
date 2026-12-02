@@ -1,7 +1,7 @@
 id: govrule
 name: govrule · 治理规则 DSL（四值判据 + 证据 + 基线棘轮）
 category: tool
-version: 1.32.0
+version: 1.32.1
 path: repos/govrule
 status: active
 manual: true
@@ -19,7 +19,7 @@ note: >-
   无 CST/Resolver/Typeck/join/LSP，`same_shape` 的配对语义未闭合。
   已登记理由与 `allin-governance` 同型：仓先存在，g17 完备性才看得见它。
 launch:
-  command: govrule list --rules rules
+  command: python -m govrule list --rules rules
 publish:
   repo: siwpan/govrule
   branch: main

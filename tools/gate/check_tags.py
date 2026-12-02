@@ -66,6 +66,14 @@ LEGACY_TAGS = {
     "archive/keep-pre-rebase-part-20261103": "2026-10-30 pre-rebase 分叉保全 tag（2026-11-03 建），非发布 tag，保留不删",
     "archive/keep-reposcan-fix-20261028-20261103": "2026-10-28 reposcan 修复存档 tag（2026-11-03 建），非发布 tag，保留不删",
     "archive/stash-2026-11-17-discipline-70": "2026-11-22 纪律 70 stash 存档 tag，非发布 tag，保留不删",
+    # 2026-12-02：1.0.4–1.0.9 均为已推送轻量 tag。铁律 70 禁止删后重建，
+    # 故按历史遗留保留；release-v1.0.10 起必须 annotated。
+    "release-v1.0.4": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
+    "release-v1.0.5": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
+    "release-v1.0.6": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
+    "release-v1.0.7": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
+    "release-v1.0.8": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
+    "release-v1.0.9": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
 }
 
 #: 迟于这个日期的 tag，其指向的 commit 必须在 origin/master 上。
