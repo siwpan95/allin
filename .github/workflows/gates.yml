@@ -66,6 +66,21 @@ jobs:
       # 因为它同时验证了两件事：① 20 道门禁在陌生 Linux 机器上跑绿；
       # ② 指南里写的那条「10 分钟上手」路径**真的能跑**（否则指南就是空头承诺）。
       # 若这里失败，说明的不是「CI 环境有问题」，而是「用户照文档做会失败」。
+      - name: 取兄弟仓（BOM / agent_regression 需要）
+        shell: bash
+        run: |
+          for r in agent govrule allin-governance; do
+            if [ ! -d "../$r/.git" ]; then
+              git clone --quiet "https://github.com/siwpan95/$r.git" "../$r"
+            fi
+          done
+
+      - name: 配置 git hooks（check_hook_layers C1/C2）
+        shell: bash
+        run: |
+          git config core.hooksPath tools/gate/hooks
+          chmod +x tools/gate/hooks/pre-push tools/gate/hooks/pre-commit
+
       - name: bootstrap（按上手指南的三条命令）
         run: bash scripts/bootstrap.sh
 
@@ -152,6 +167,21 @@ jobs:
       # 该 job 原先直接跑裸门禁、不跑 bootstrap，于是 docs/spec 等 junction
       # 从未被创建，g15 的 D6 报 4 条红，Windows job 挂在一个纯属「步骤顺序」
       # 的问题上，与门禁本身无关。
+      - name: 取兄弟仓（BOM / agent_regression 需要）
+        shell: bash
+        run: |
+          for r in agent govrule allin-governance; do
+            if [ ! -d "../$r/.git" ]; then
+              git clone --quiet "https://github.com/siwpan95/$r.git" "../$r"
+            fi
+          done
+
+      - name: 配置 git hooks（check_hook_layers C1/C2）
+        shell: bash
+        run: |
+          git config core.hooksPath tools/gate/hooks
+          chmod +x tools/gate/hooks/pre-push tools/gate/hooks/pre-commit
+
       - name: bootstrap（按上手指南的三条命令）
         shell: bash
         run: bash scripts/bootstrap.sh

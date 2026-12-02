@@ -169,18 +169,20 @@ def _f_publish_subs():
 
 @fact("ml_route_source_without_model")
 def _f_ml_route_no_model():
-    """无模型权重时的路由来源 —— 必须是 `fallback`（降级纪律）。"""
+    """显式给不存在的权重时，路由来源必须是 `fallback`（降级纪律）。"""
     from allin_governance._ml import Router
-    r = Router(model_path=None)
+    missing = str(Path(FACTS["root"]()) / "_no_such_ml_model_.pt")
+    r = Router(model_path=missing)
     res = r.predict(["门禁 D19 必须由它自己拦住"])
     return res[0].final.source
 
 
-@fact("ml_route_label_governance")
+@fact("ml_route_label_criterion")
 def _f_ml_route_label():
-    """规则降级对「门禁/判据」类文本的判断 —— 必须是 governance。"""
+    """规则降级对「门禁/判据」类文本的判断 —— 三分法下必须是 criterion。"""
     from allin_governance._ml import Router
-    r = Router(model_path=None)
+    missing = str(Path(FACTS["root"]()) / "_no_such_ml_model_.pt")
+    r = Router(model_path=missing)
     return r.predict(["门禁 D19 判据必须由它自己拦住"])[0].final.label
 
 
@@ -379,8 +381,8 @@ def _register_all():
             why="骨架入口必须在")
     assert_("ml 无模型时走 fallback", use=("ml_route_source_without_model", "fallback"),
             why="降级纪律：没有权重不许硬答")
-    assert_("ml 规则判 governance 正确", use=("ml_route_label_governance", "governance"),
-            why="降级实现的基本正确性")
+    assert_("ml 规则判 criterion 正确", use=("ml_route_label_criterion", "criterion"),
+            why="三分法下判据类文本必须归 criterion")
     # C 跨文件语义
     assert_("INDEX 份数自述一致", use=("index_header_counts", "self_consistent"),
             rule="self_consistent", why="头部 a+b+c+d 必须等于声明的总数")

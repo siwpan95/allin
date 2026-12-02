@@ -12,7 +12,7 @@
     "publish 五步齐全",
     "ml 四步齐全",
     "ml 无模型时走 fallback",
-    "ml 规则判 governance 正确",
+    "ml 规则判 criterion 正确",
     "INDEX 份数自述一致",
     "门禁数自述 = registry",
     "SPEC-005 判据节数 >= check_d* 数",

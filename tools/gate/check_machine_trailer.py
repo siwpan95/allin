@@ -399,11 +399,22 @@ def load_exemptions(repo: Path | str, path: str | None = None) -> dict[str, dict
     """
     candidates = [Path(path)] if path else [
         Path(repo) / "exceptions.yml",
-        Path(repo) / ".venv" / "Lib" / "site-packages" / "allin_governance"
-        / "_gatesuite" / "exceptions.yml",
-        Path(repo) / ".venv" / "lib" / "python3.12" / "site-packages" / "allin_governance"
-        / "_gatesuite" / "exceptions.yml",
     ]
+    if not path:
+        # 包内台账：优先按当前解释器的 purelib 定位，避免 Python 3.13 仍去找 3.12。
+        try:
+            import sysconfig
+            candidates.append(
+                Path(sysconfig.get_paths()["purelib"]) / "allin_governance"
+                / "_gatesuite" / "exceptions.yml")
+        except (KeyError, OSError, ImportError):
+            pass
+        candidates.extend([
+            Path(repo) / ".venv" / "Lib" / "site-packages" / "allin_governance"
+            / "_gatesuite" / "exceptions.yml",
+            Path(repo) / ".venv" / "lib" / "python3.12" / "site-packages" / "allin_governance"
+            / "_gatesuite" / "exceptions.yml",
+        ])
     target = next((c for c in candidates if c.is_file()), None)
     if target is None:
         return {}
