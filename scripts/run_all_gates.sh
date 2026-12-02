@@ -106,6 +106,9 @@ NA_YML="$ROOT/tools/gate/not-applicable.yml"
 BENIGN_SKIP_PATTERNS=()
 if [ -f "$NA_YML" ] && can_yaml "$PY"; then
   while IFS= read -r _na_p; do
+    # Windows 下 Python print 输出 CRLF；read -r 会保留 \r，
+    # 带 \r 的模式永远匹配不上 note_skip 标签，导致环境性 SKIP 被误算成真实性 SKIP。
+    _na_p="${_na_p%$'\r'}"
     [ -n "$_na_p" ] && BENIGN_SKIP_PATTERNS+=("$_na_p")
   done < <("$PY" -c "
 import sys, yaml
