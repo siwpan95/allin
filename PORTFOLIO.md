@@ -5,7 +5,7 @@
 > 不预先克隆全量仓库。本索引随远端变化而过期，需刷新时重跑：`python tools/build_portfolio.py --apply`。
 > 简介列里的多段盘符路径已按铁律 5 机械去符盘（远端原文可能仍含盘符）。
 
-**共 69 个仓库**（公开 69 · 私有 0）。
+**共 70 个仓库**（公开 70 · 私有 0）。
 
 ## 全量清单（按仓库名排序）
 
@@ -26,6 +26,7 @@
 | [siwpan/bilibili-helper-py](https://gitee.com/siwpan/bilibili-helper-py.git) | — | 0 | 公开 | B 站视频下载桌面版（Playwright 复用浏览器登录态）：合集批量、代理与日志系统 |
 | [siwpan/bloodmusic](https://gitee.com/siwpan/bloodmusic.git) | — | 1 | 公开 | 程序化音频合成引擎（BloodMusic v2）：BGM / SFX 实时生成，6 引擎 12 风格预设，零外部采样 |
 | [siwpan/board-replay](https://gitee.com/siwpan/board-replay.git) | — | 0 | 公开 | Cordis 内核的围棋（SGF）复盘器：棋盘可视化 / 逐步复盘 / PNG 出图。复用 cordis-table-app/pomodmer 骨架。 |
+| [siwpan/cordis-browser](https://gitee.com/siwpan/cordis-browser.git) | — | 0 | 公开 | cordis-browser |
 | [siwpan/cordis-py](https://gitee.com/siwpan/cordis-py.git) | — | 0 | 公开 | 字典场景引擎 Python 移植版（场景即字典，能力即插件） |
 | [siwpan/cordis-snake](https://gitee.com/siwpan/cordis-snake.git) | — | 0 | 公开 | Cordis「一切皆插件」贪吃蛇：可运行的架构样例（真实 HMR、依赖闭包重载、storage 沙箱 fail-closed） |
 | [siwpan/cordis-table-app](https://gitee.com/siwpan/cordis-table-app.git) | — | 0 | 公开 | 基于 Cordis 内核 + OpenPyXL 的表格小应用：Node.js 宿主编排，Python 经 JSON-RPC stdio 桥接 OpenPyXL。 |
@@ -74,7 +75,7 @@
 | [siwpan/tavern-rogue](https://gitee.com/siwpan/tavern-rogue.git) | — | 0 | 公开 | 基于 D&D SRD 的 Roguelike 自走棋游戏 |
 | [siwpan/video-generator](https://gitee.com/siwpan/video-generator.git) | — | 0 | 公开 | 程序化 / 生成式视频生成器：9685 效果预设 + 音频驱动视觉 + LLM 语义组合 + 扩散层，CLI 与 Gradio 双入口 |
 | [siwpan/webcopier](https://gitee.com/siwpan/webcopier.git) | — | 0 | 公开 | 网页正文抓取程序：单页 / 批量 / 整站三模式，六种提取方式 + 反爬适配 |
-| [siwpan/weiqi_lab](https://gitee.com/siwpan/weiqi_lab.git) | — | 0 | 公开 | ������������������������������ JS ���� + Markov/CNN ������������MIT�� |
+| [siwpan/weiqi_lab](https://gitee.com/siwpan/weiqi_lab.git) | — | 0 | 公开 | 多语言围棋引擎移植 + 对局多样性研究实验场 |
 | [siwpan/weor](https://gitee.com/siwpan/weor.git) | — | 0 | 公开 | weor（自 ai-collection 拆分） |
 | [siwpan/worldbuilder](https://gitee.com/siwpan/worldbuilder.git) | — | 0 | 公开 | 程序化生成工具包：噪声 / 地牢 / 洞穴 / 生物群系 / 城镇 / 命名 / 掉落，纯 Python + numpy，seed 可复现 |
 | [siwpan/worldwright](https://gitee.com/siwpan/worldwright.git) | — | 0 | 公开 | 《造界》—— 3dworld 的表现层：worldbuilder 出世界数据，3dworld 出画面。三区（河谷/城邦/洞窟）  84 秒成片 |
