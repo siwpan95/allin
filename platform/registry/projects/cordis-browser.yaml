@@ -1,0 +1,12 @@
+id: cordis-browser
+name: Cordis 浏览器骨架
+category: tool
+version: 0.0.1
+path: repos/cordis-browser
+manual: true
+launch:
+  command: npm start
+publish:
+  repo: siwpan/cordis-browser
+  branch: master
+note: 轻量级 Chromium 浏览器骨架（Electron 内核 + Cordis 治理外壳）：多标签 / 请求拦截 / 插件热卸载 / 用户脚本宿主（GM_* 子集）+ 插件市场；npm start 启动，npm run check 自检

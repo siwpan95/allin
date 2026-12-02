@@ -2,7 +2,7 @@ id: guji-puller
 name: 古籍拉取器
 category: crawler
 version: 1.0.0
-path: repos/hushi_twrj
+path: repos/guji_puller
 manual: true
 note: 古籍拉取器（原 hushi_twrj 胡适日记全档，2026-12-01 转型）：胡适日记归档 + 殆知阁/Kanripo/维基文库多来源拉取（纯标准库，零第三方依赖）
 launch:
