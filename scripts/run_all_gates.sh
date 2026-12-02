@@ -55,8 +55,9 @@ EOF
   fi
 fi
 if [ -z "$PY" ]; then
-  echo "ENV ERROR: 找不到可用的 Python 3.9+。" >&2
-  echo "          用 ALLIN_PYTHON=<完整解释器> bash scripts/run_all_gates.sh 指定。" >&2
+  echo "ENV ERROR: 缺工具 python（需要 Python 3.9+）。" >&2
+  echo "  用途：跑仓内 Python 门禁（docs_index / product_version / machine_ledger 等）。" >&2
+  echo "  修复：安装 Python 3.11+，或用 ALLIN_PYTHON=<完整解释器> bash scripts/run_all_gates.sh 指定。" >&2
   exit 3
 fi
 if can_yaml "$PY"; then

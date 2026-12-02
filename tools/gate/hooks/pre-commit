@@ -55,9 +55,12 @@ fi
 # 详见交接卷 §223.1）⇒ 改走权威入口 `scripts/run_all_gates.sh`（已验证能绿）。
 # 代价是提交时门禁耗时约 4~5 分钟；判据不放宽，用时间换「提交面必绿」。
 if ! command -v npm >/dev/null 2>&1; then
-    echo "[pre-commit] FAIL: 找不到 npm —— 治理门禁跑不了（需要 Node.js >= 22.18），拒绝放行" >&2
-    exit 1
+echo "[pre-commit] FAIL: 缺工具 npm（需要 Node.js >= 22.18）。" >&2
+echo "  用途：跑 check:precommit 治理门禁；缺它时提交面无法判定，拒绝假绿。" >&2
+echo "  修复：安装 Node.js >= 22.18 并把 npm 放入 PATH，或显式调用 npm 完整路径后重试。" >&2
+exit 1
 fi
+
 
 echo "[pre-commit] 跑治理门禁（权威入口 scripts/run_all_gates.sh）…"
 if ! npm run --silent check:precommit; then
