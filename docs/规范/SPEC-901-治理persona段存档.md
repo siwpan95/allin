@@ -63,7 +63,7 @@ $seg = [regex]::Match($raw, '(?s)<!-- GOVERNANCE:BEGIN -->.*?<!-- GOVERNANCE:END
       - git 在本机报 `dubious ownership`，需 `git config --global --add safe.directory <路径>`。
       - PowerShell 会**枚举函数返回的集合**（HashSet 必须 `return ,$set`）；单引号里 `'\'` 是一个字符。
       - 中文 Windows 控制台默认 GBK：入口统一 `sys.stdout.reconfigure(encoding="utf-8")`；JSON 读写显式 `encoding="utf-8"`。
-      - 工作区事实源：`/allin/docs/新机配置汇总_2026-09-24.md`。**本机与原型机是同一套工作区换硬件**（G:/F: 两块外置盘已在新机上）。
+      - 工作区事实源：`/allin/docs/新机配置汇总_2026-09-24.md`。**本机与原型机是同一套工作区换硬件**（G:/F: 两块外置盘已在新机上）。 <!-- gov-paths: allow -->
       <!-- GOVERNANCE:END -->
 ```
 
