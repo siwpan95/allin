@@ -25,6 +25,7 @@ import argparse
 import datetime as _dt
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -90,6 +91,13 @@ def _find_tag(repo: Path, commit: str) -> str | None:
         return None
     tags = [t for t in r.stdout.strip().splitlines() if t]
     return tags[0] if tags else None
+
+
+def _atomic_write_text(path: Path, text: str) -> None:
+    """同目录临时文件 + os.replace：失败只留原文件，不留半份 BOM。"""
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
 
 
 def _sha256(path: Path) -> str:
@@ -516,31 +524,36 @@ def main(argv: list[str] | None = None) -> int:
             return EXIT_USAGE
         now = _dt.datetime.now().astimezone().isoformat(timespec="seconds")
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(render(args.bump, comps, now), encoding="utf-8")
+        _atomic_write_text(out, render(args.bump, comps, now))
         print(f"[OK] 已生成 {out}（四仓现场 commit + 版本）")
 
         # 生成后**立刻**登记进 INDEX.md 并同步自述份数。
         # 2026-12-01 实测：只生成不登记 ⇒ g15 的 D1（未登记）+ D8（自述份数不符）必红，
         # 手工补过四轮（1.0.4/1.0.5/1.0.6 → 1.0.7/1.0.8），每轮都是「插一行 + 改两个数字」。
+        # 2026-12-02：失败必须回退新 BOM——半份交付比没有交付更危险（tag 会锚定半成品）。
         try:
             import version_surface
-        except ImportError:                       # 脚本被单独拷走时不该让整个 bump 失败
-            version_surface = None
-        if version_surface is not None:
+        except ImportError as exc:
+            out.unlink(missing_ok=True)
+            print(f"[FAIL] 找不到 version_surface，BOM 已回退，禁止留下未登记半成品：{exc}",
+                  file=sys.stderr)
+            return EXIT_USAGE
+        try:
             def _ver_key(v: str) -> tuple:
                 return tuple(int(x) for x in v.split("."))
             older = sorted((p for p in list_boms() if p != out),
                            key=lambda p: _ver_key(p.name[len(BOM_PREFIX):-len(".yml")]))
             prev = (parse(older[-1].read_text(encoding="utf-8")).get("components", {})
                     if older else None)
-            try:
-                for line in version_surface.register_bom_in_index(
-                        args.bump, comps, docs=FACTS.parent, date=now[:10], prev=prev,
-                        generated_at=now):
-                    print(f"[OK] INDEX 已同步：{line}")
-            except (OSError, RuntimeError, ValueError) as exc:
-                print(f"[WARN] BOM 已生成，但 INDEX 登记失败（须手工补，否则 g15 判红）：{exc}",
-                      file=sys.stderr)
+            for line in version_surface.register_bom_in_index(
+                    args.bump, comps, docs=FACTS.parent, date=now[:10], prev=prev,
+                    generated_at=now):
+                print(f"[OK] INDEX 已同步：{line}")
+        except (OSError, RuntimeError, ValueError) as exc:
+            out.unlink(missing_ok=True)
+            print(f"[FAIL] INDEX 登记失败，BOM 已回退（不许留下未登记半成品）：{exc}",
+                  file=sys.stderr)
+            return EXIT_USAGE
         return EXIT_OK
 
     ok, problems = check(args.repos)
