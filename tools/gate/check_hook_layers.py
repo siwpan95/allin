@@ -31,6 +31,12 @@ import re
 import subprocess
 import sys
 
+# Windows runner 默认 cp1252，中文输出会 UnicodeEncodeError；统一 UTF-8。
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HOOKS = ROOT / "tools" / "gate" / "hooks"
 DECL = ROOT / "tools" / "gate" / "gate-layers.yml"
