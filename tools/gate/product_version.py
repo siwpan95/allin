@@ -102,7 +102,7 @@ def _atomic_write_text(path: Path, text: str) -> None:
 
 def _sha256(path: Path) -> str:
     h = hashlib.sha256()
-    with open(path, "rb") as fh:
+    with open(path, "rb") as fh:  # gov-python: allow (binary I/O; encoding N/A) P3 L-1
         for chunk in iter(lambda: fh.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()

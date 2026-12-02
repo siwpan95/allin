@@ -61,13 +61,13 @@ def _read_index(path: Path) -> tuple[str, bool]:
     带不带 BOM 必须**原样保留** —— 写回时多一个 BOM 会让 git diff 凭空多出
     首行变化，看起来像「整个文件被重写」。
     """
-    with open(path, "rb") as fh:
+    with open(path, "rb") as fh:  # gov-python: allow (binary I/O; encoding N/A) P3 L-1
         raw = fh.read()
     return raw.decode("utf-8-sig"), raw.startswith(b"\xef\xbb\xbf")
 
 
 def _write_index(path: Path, text: str, had_bom: bool) -> None:
-    with open(path, "wb") as fh:
+    with open(path, "wb") as fh:  # gov-python: allow (binary I/O; encoding N/A) P3 L-1
         if had_bom:
             fh.write(b"\xef\xbb\xbf")
         fh.write(text.encode("utf-8"))
