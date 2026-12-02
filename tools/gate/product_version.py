@@ -131,7 +131,7 @@ def _wheel_fact(repo: Path, version: str) -> tuple[str, str] | None:
     out.mkdir(exist_ok=True)
     r = subprocess.run([sys.executable, "-m", "pip", "wheel", "--no-deps", "-q",
                         "-w", str(out), str(repo)],
-                       capture_output=True, text=True, timeout=600)
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
     if r.returncode != 0:
         raise RuntimeError(f"{repo.name}: wheel 构建失败：{(r.stderr or '')[-300:]}")
     for f in sorted(out.glob("*.whl")):
@@ -246,7 +246,7 @@ def parse(text: str) -> dict:
 def _tag_holds_bom(tag: str, bom: Path, allin: Path) -> tuple[bool, str]:
     """产品版本 tag 必须指向**包含该 BOM 文件**的提交（防 BOM 与 tag 脱钩）。"""
     r = subprocess.run(["git", "-C", str(allin), "cat-file", "-e", f"{tag}:docs/事实源/{bom.name}"],
-                       capture_output=True, text=True, timeout=20)
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20)
     if r.returncode != 0:
         return False, f"tag {tag} 指向的提交树里没有 {bom.name}"
     return True, ""
@@ -300,7 +300,7 @@ def check(repos: Path) -> tuple[bool, list[str]]:
                 problems.append(f"{label}/{name}: 仓不存在 {repo}")
                 continue
             r = subprocess.run(["git", "-C", str(repo), "cat-file", "-t", commit],
-                               capture_output=True, text=True, timeout=20)
+                               capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20)
             if r.returncode != 0 or r.stdout.strip() != "commit":
                 problems.append(f"{label}/{name}: commit {commit[:8]} 在该仓不存在")
             if version == latest_ver:
@@ -342,7 +342,7 @@ def check(repos: Path) -> tuple[bool, list[str]]:
                 rel = p.resolve().relative_to((repos / "allin").resolve()).as_posix()
                 r2 = subprocess.run(
                     ["git", "-C", str(repos / "allin"), "cat-file", "-e", f"HEAD:{rel}"],
-                    capture_output=True, text=True, timeout=20)
+                    capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20)
                 tracked = r2.returncode == 0
             except (ValueError, OSError, subprocess.SubprocessError):
                 tracked = True  # 判不清就按「已进 HEAD」处理，宁可要求 tag 也不放过
@@ -486,14 +486,14 @@ def main(argv: list[str] | None = None) -> int:
         allin = args.repos / "allin"
         try:
             subprocess.run(["git", "-C", str(allin), "fetch", "--tags", "--quiet"],
-                           capture_output=True, text=True, timeout=60)
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
         except (OSError, subprocess.SubprocessError):
             pass                                  # 离线时降级为「只查本地」，不阻断 bump
         tag_name = f"release-v{args.bump}"
         try:
             existing = subprocess.run(
                 ["git", "-C", str(allin), "tag", "-l", tag_name],
-                capture_output=True, text=True, timeout=20).stdout.strip()
+                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20).stdout.strip()
         except (OSError, subprocess.SubprocessError):
             existing = ""
         if existing:
@@ -509,7 +509,7 @@ def main(argv: list[str] | None = None) -> int:
             try:
                 r = subprocess.run(["git", "-C", str(allin), "ls-tree", "--name-only",
                                     ref, bom_rel],
-                                   capture_output=True, text=True, timeout=20)
+                                   capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20)
                 if r.returncode == 0 and bom_rel in r.stdout:
                     print(f"版本号已被占用：远端 {ref} 已有 {bom_rel}（tag 可能还没打）。"
                           f"请换一个产品版本号再 bump —— 同名两份 BOM 会互相覆盖。",

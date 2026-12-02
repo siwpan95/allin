@@ -1,0 +1,29 @@
+# 产品版本 1.0.11 · BOM（SPEC-007）—— 只增不改，回滚唯一依据
+# 字段由 tools/gate/product_version.py --bump 现场生成，禁止手写。
+product_version: 1.0.11
+generated_at: "2026-12-02T18:51:32+08:00"
+components:
+  allin:
+    commit: "187b27b665a266bfbf337f25ce4e104d7c9268a4"
+    version: "0.1.0"
+    tag: null
+    wheel: null
+    wheel_sha256: null
+  agent:
+    commit: "6eb2fe89e409649adc68eed2c0f2cef07b5b3f2f"
+    version: "1.1.0"
+    tag: v1.1.0
+    wheel: siwpan_agent-1.1.0-py3-none-any.whl
+    wheel_sha256: 37f88a58140158ad506b1488e5834b403bf7af885cbcf46d0c38b901321c665d
+  govrule:
+    commit: "be7fc01ed0265c87b5c4ae6fd8b9f7a33637ed92"
+    version: "1.32.1"
+    tag: v1.32.1
+    wheel: govrule-1.32.1-py3-none-any.whl
+    wheel_sha256: d9347e7a8c6a267a962836c6a499d517c270ce4c1c9ee29c276d65c088d9db7f
+  allin-governance:
+    commit: "e1205d5196d6d250cbdf6ebc7619bf859c4a8839"
+    version: "2.5.31"
+    tag: v2.5.31
+    wheel: allin_governance-2.5.31-py3-none-any.whl
+    wheel_sha256: ef0a5bac8f28387f3457b0cfab64201b8fe509a5447ddaca34ef972273a0442e
