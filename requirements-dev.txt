@@ -79,4 +79,4 @@ pip-audit>=2.7
 allin-governance==2.5.29
 # 判据的声明式表达（govrule）：与本仓 20 道 Python 门禁同源，日常由 `agent check` 统一调用。
 # 只服务本体系（同 allin-governance），不对外分发。
-govrule==1.31.16
+govrule==1.32.0
