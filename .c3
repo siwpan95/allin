@@ -1,0 +1,3 @@
+token=sk-ABCDEFGHIJKLMNOPQRSTUV
+aws=AKIAABCDEFGHIJKLMNOP
+real failure: assertion
