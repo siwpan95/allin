@@ -37,30 +37,64 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def _bash_is_usable() -> tuple[bool, str]:
-    """``bash 在 PATH`` ≠ ``bash 能用``。
+def _resolve_bash() -> tuple[str | None, str]:
+    """选一个**真的能处理本仓 Windows 路径**的 bash，返回（绝对路径, 不可用原因）。
 
-    与 test_p2_sec_remediation.py 同一条探测（该文件记录了完整踩坑经过）：
-    CI Windows runner 的 ``C:\\Windows\\System32\\bash.exe`` 是 WSL 启动器 shim，
-    没装发行版时只打印提示并 exit 1。只判 ``shutil.which`` 会本机恒绿、CI 恒红。
-    这里复制而非 import：tests/ 不是包，跨文件 import 需要 sys.path 手术，
-    为 12 行代码动 sys.path 不值得。
+    2026-11-12 初代判据的续集（2026-12-03）：宿主装了 WSL 发行版后，
+    ``C:\\Windows\\System32\\bash.exe`` 从「打印提示即退出」变成**真 WSL 入口**。
+    而 ``subprocess.run(["bash", ...])`` 走 CreateProcess（**System32 先于 PATH**），
+    ``shutil.which`` 却按 PATH 报 Git Bash —— 探测与调用**静默换了两个 bash**：
+    探测时 WSL bash 能答 POSIX_OK，harness 里却读不到 ``G:\\...`` 路径
+    （``sed: can't read ""``），测试由绿转红且 fail 信息完全不指向真因。
+    联网调研（2026-12-03）：spec-kit / Archon 均踩过同坑，标准解法 =
+    ``uname -s`` 内核校验（只收 MSYS/MINGW/CYGWIN，拒 Linux/WSL）+ 绝对路径调用。
+    WSL bash 不是坏 bash，只是**文件系统语义不同**（/mnt/c vs C:\\）——
+    本仓 harness 传的是原生 Windows 路径，判据必须钉在「能读这些路径」上。
+
+    仍复制而非 import：tests/ 不是包，跨文件 import 需要 sys.path 手术
+    （与 test_p2_sec_remediation.py 各持一份同款实现，改时两处同步）。
     """
-    if shutil.which("bash") is None:
-        return False, "bash 不在 PATH"
-    try:
-        r = subprocess.run(["bash", "-c", 'printf "%s" POSIX_OK'],
-                           capture_output=True, text=True, encoding="utf-8",
-                           errors="replace", timeout=15)
-    except Exception as exc:  # noqa: BLE001 - 环境探测，任何失败都只降级为 skip
-        return False, f"bash 调用失败：{exc}"
-    if r.returncode != 0 or (r.stdout or "").strip() != "POSIX_OK":
-        return False, (f"PATH 上的 bash 不是可用 POSIX shell"
-                       f"（rc={r.returncode}, stdout={(r.stdout or '')[:80]!r}）")
-    return True, ""
+    import os
+    cands: list[str] = []
+    override = os.environ.get("ALLIN_TEST_BASH")
+    if override:
+        cands.append(override)
+    w = shutil.which("bash")
+    if w:
+        cands.append(w)
+    cands += [r"C:\Program Files\Git\bin\bash.exe",
+              r"C:\Program Files\Git\usr\bin\bash.exe"]
+    tried: list[str] = []
+    for c in cands:
+        if not c or not os.path.exists(c):
+            continue
+        try:
+            u = subprocess.run([c, "-c", "uname -s"], capture_output=True,
+                               text=True, encoding="utf-8", errors="replace",
+                               timeout=15)
+        except (OSError, subprocess.SubprocessError) as exc:
+            tried.append(f"{c}: {exc}")
+            continue
+        kernel = (u.stdout or "").strip().upper()
+        if u.returncode != 0 or not any(k in kernel for k in ("MSYS", "MINGW", "CYGWIN")):
+            tried.append(f"{c}: uname={kernel or (u.stderr or '').strip()[:60]!r}（非 MSYS/MINGW，拒）")
+            continue
+        try:
+            t = subprocess.run([c, "-c", 'test -f "$1" && echo T', "_",
+                                str(ROOT / "scripts" / "run_all_gates.sh")],
+                               capture_output=True, text=True, encoding="utf-8",
+                               errors="replace", timeout=15)
+        except (OSError, subprocess.SubprocessError) as exc:
+            tried.append(f"{c}: {exc}")
+            continue
+        if "T" not in (t.stdout or ""):
+            tried.append(f"{c}: 读不到本仓 Windows 路径")
+            continue
+        return c, ""
+    return None, "所有 bash 候选均不可用：" + ("；".join(tried) if tried else "PATH/标准路径均未找到")
 
 
-_BASH_USABLE, _BASH_REASON = _bash_is_usable()
+_BASH, _BASH_REASON = _resolve_bash()
 
 # 抽取 log_run 所依赖的两个函数定义，喂五个用例，把 JSONL 交给 Python 断言。
 _HARNESS = r'''
@@ -96,11 +130,11 @@ log_run "step:skip(missing-node-deps" 0 0 true
 '''
 
 
-@pytest.mark.skipif(not _BASH_USABLE, reason=_BASH_REASON or "bash 不可用")
+@pytest.mark.skipif(_BASH is None, reason=_BASH_REASON or "bash 不可用")
 def test_log_run_tail_field(tmp_path):
     out = tmp_path / "tail-verify.jsonl"
     r = subprocess.run(
-        ["bash", "-c", _HARNESS, "_",
+        [_BASH, "-c", _HARNESS, "_",
          str(ROOT / "scripts" / "run_all_gates.sh"),
          out.as_posix(), sys.executable],
         capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
