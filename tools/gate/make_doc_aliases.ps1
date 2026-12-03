@@ -11,7 +11,7 @@
         docs/规范/   -> docs/spec/
         docs/事实源/ -> docs/facts/
         docs/记录/   -> docs/records/
-        docs/md/     -> docs/历史/     （历史树真身本就是 ASCII）
+        docs/历史/   -> docs/md/
 
     为什么用 junction 而不是复制：同一份内容进两次库违反「单一事实源」。
     为什么别名要能重建：junction 不入库，换机/克隆后必须重跑本脚本。
@@ -53,7 +53,7 @@ $map = [ordered]@{
     '规范'   = 'spec'
     '事实源' = 'facts'
     '记录'   = 'records'
-    'md'     = '历史'
+    '历史'   = 'md'
 }
 
 $bad = 0

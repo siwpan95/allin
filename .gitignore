@@ -82,7 +82,7 @@ bin-release/
 /docs/spec/
 /docs/facts/
 /docs/records/
-/docs/历史/
+/docs/md/
 
 # ===== 门禁运行产物与基线（2026-09-28）=====
 # scan_hardcoded.ps1 每次非静默运行都会落 300 KB 级明细 CSV；基线文件「不存在=空基线」。

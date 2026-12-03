@@ -1,7 +1,7 @@
 # SPEC-005 · 文档枢纽契约
 
 > **编号** SPEC-005 ｜ **效力** 铁律级（目录与命名契约）｜ **状态** 生效
-> **生效** 2026-09-28 ｜ **最后修订** 2026-11-09 ｜ **适用面** `docs/` 全部内容 + 仓根 `facts/` 结构化真身 + 任何引用本枢纽的外部落点
+> **生效** 2026-09-28 ｜ **最后修订** 2026-12-03 ｜ **适用面** `docs/` 全部内容 + 仓根 `facts/` 结构化真身 + 任何引用本枢纽的外部落点
 > **承载体** `tools/gate/docs_index.py`（D1–D19，D9–D17 的**唯一实现**在包内 `_gatesuite/runtime/docs_contract.py`，两个入口 import 同一份）；DSH 分发版同源门禁 `governance/gates/g15_docs_contract.py`；结构化事实源的独立脚本门禁 `python -m allin_governance._facts.cli validate` / `tools/gate/facts_parity.py` / `tools/gate/relative_refs_gate.py` / `tools/gate/facts_provenance.py` / `deploy/dolt/import_from_git.py --selftest`（照 `g21` 模式接 `scripts/run_all_gates.sh`，**不占 g00–g20 的 20 道聚合口径**）
 > **引用格式** `SPEC-005 §3.2`
 
@@ -72,7 +72,7 @@ docs/
 | `规范/` | `spec/` | — |
 | `事实源/` | `facts/` | — |
 | `记录/` | `records/` | — |
-| `md/`（本身即 ASCII） | — | `历史/` |
+| `历史/` | `md/` | — |
 
 - 别名由 **junction** 实现，**不进 git**（`.gitignore` 显式忽略）；理由：同一份内容进两次库违反"单一事实源"。
 - 别名丢失/换机后重建：`pwsh -File tools/gate/make_doc_aliases.ps1`；校验：`... -Check`。

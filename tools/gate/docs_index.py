@@ -71,8 +71,8 @@ except ImportError:
 
 EXIT_OK, EXIT_FAIL, EXIT_USAGE, EXIT_ENV = 0, 1, 2, 3
 
-HIST_DIR = "md"                     # 历史树，冻结，不参与 D1/D4
-ALIASES = {"spec": "规范", "facts": "事实源", "records": "记录", "历史": "md"}
+HIST_DIR = "历史"                   # 历史树，冻结，不参与 D1/D4
+ALIASES = {"spec": "规范", "facts": "事实源", "records": "记录", "md": "历史"}
 HUB_FILES = {"README.md", "INDEX.md", "MEMORY.md"}
 
 SPEC_HDR_FIELDS = ["编号", "效力", "状态", "生效", "最后修订", "适用面", "承载体", "引用格式"]
@@ -543,7 +543,7 @@ def build_fixture(kind: str, base: str) -> str:
     for hub in ("README.md", "INDEX.md"):
         with io.open(os.path.join(docs, hub), "w", encoding="utf-8") as f:
             f.write("# 门面\n")
-    os.makedirs(os.path.join(docs, "md"), exist_ok=True)   # 历史树真身（D6 需要）
+    os.makedirs(os.path.join(docs, "历史"), exist_ok=True)   # 历史树真身（D6 需要）
 
     # 自述份数行（D8）：夹具实际为 根 2 + 规范 1 + 事实源 2 + 记录 3 = 8
     c_root, c_spec, c_fact, c_rec = 2, 1, 2, 3
