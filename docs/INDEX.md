@@ -128,6 +128,7 @@
 | FACT-47 | [产品版本-1.0.15.yml](事实源/产品版本-1.0.15.yml) | 2026-12-02 | **四仓整体打包第十六个 BOM**（产品版本 1.0.15）：组件版本 allin 0.1.0 / agent 1.3.0 / govrule 1.33.0 / allin-governance 2.5.33；三 pip 组件 wheel 与 wheel_sha256 齐备；现场生成于 22:39；机器生成、只增不改 | [`SPEC-007`](规范/SPEC-007-四仓产品版本与BOM契约.md) · `tools/gate/product_version.py` |
 | FACT-48 | [产品版本-1.0.16.yml](事实源/产品版本-1.0.16.yml) | 2026-12-02 | **四仓整体打包第十七个 BOM**（产品版本 1.0.16）：组件版本 allin 0.1.0 / agent 1.3.0 / govrule 1.33.0 / allin-governance 2.5.34；三 pip 组件 wheel 与 wheel_sha256 齐备；现场生成于 23:27；机器生成、只增不改 | [`SPEC-007`](规范/SPEC-007-四仓产品版本与BOM契约.md) · `tools/gate/product_version.py` |
 | FACT-50 | [产品版本-1.0.17.yml](事实源/产品版本-1.0.17.yml) | 2026-12-03 | **四仓整体打包第十八个 BOM**（产品版本 1.0.17）：组件版本 allin 0.1.0 / agent 1.3.2 / govrule 1.33.0 / allin-governance 2.5.34；三 pip 组件 wheel 与 wheel_sha256 齐备；现场生成于 13:29；机器生成、只增不改 | [`SPEC-007`](规范/SPEC-007-四仓产品版本与BOM契约.md) · `tools/gate/product_version.py` |
+| FACT-51 | [siwpan 月账 · 2026-12](事实源/机器/siwpan/月账/2026-12.md) | 2026-12-04 | **本机月度工作记录**（`agent ledger tick` 自会话记忆按日追加，只增不改）：本机自持、不跨机合并 | `机器/siwpan/siwpan.md` 月账归属声明 |
 
 ## 四、记录（`记录/`，97 份，**只增不改，不作为约束**）
 
