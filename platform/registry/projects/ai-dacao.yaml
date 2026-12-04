@@ -1,0 +1,18 @@
+id: ai-dacao
+name: AI大操练 · 三合一整合（write/paixu/peasy-ai 子包）
+category: tool
+version: 1.0.0
+path: repos/ai-dacao
+manual: true
+note: >-
+  2026-12-04 远端迁移落位（交接卷 §259）：write / paixu / peasy-ai 三仓并入本仓为
+  packages/ 子包——**无共同祖先的包结构重组，非改 URL**；三个旧远端均已 404。
+  唯一入口 main.py + stack/ Cordis 配置树；三个旧仓的 git 历史以 bundles/ 留痕。
+  旧三仓本地检出归档于 repos/_archive-ai-dacao/（.git 保留）。
+launch:
+  command: python main.py status
+publish:
+  repo: siwpan98/ai-dacao
+  branch: master
+verify:
+  command: python main.py status

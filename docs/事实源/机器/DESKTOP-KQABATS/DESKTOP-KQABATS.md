@@ -476,6 +476,7 @@
 | 2026-11-24 | 「仓根迁入发布区」本机真机验证：父目录非 `repos` 时回退推导生效；`worldwright` 补 clone + `allin` 用 junction 挂发布区（单一工作树），发布区 141 → 143 | 交接卷 §187 |
 | 2026-11-24 | 远端 squash（6 笔→`1d15ce4`）后留备份分支本地对齐（未 force push）；`py_test_runner` 残留移入既定备份区（发布区 77 → 76、备份 66 → 67）；5 个 `archive/*` tag 登记豁免 | 交接卷 §198 |
 | 2026-11-25 | 公共核从 0.0.0a2 升到线上 **2.0.2** 恢复门禁；**V1 六条 E2E 第二台机复跑**（仓外干净 venv）按分级判据全通过；**V2 本机台账自验**订正过期误诊并补齐；全链两处尾款（忽略的测试夹具误判 / 运行时产物路径断言）清理 | 交接卷 §223；本机月账 2026-11 |
+| 2026-12-04 | **write / paixu / peasy-ai 三仓远端迁移跟进（§259 交接，四项全闭合）**：①分区文件与月账 grep 复核——无旧远端（siwpan/write、siwpan95/write、siwpan/paixu、siwpan/peasy-ai）引用，口径无需改；②三仓本地检出（均干净、历史完整）已归档 `E:\projects\repos\_archive-ai-dacao\{write,paixu,peasy-ai}`（.git 保留；write 用 robocopy /MOVE——`mv` 报 Device busy，5976 文件全量入档，残壳空目录因当日 10:00 自动化进程占 cwd 暂留，待释放后删）；③新仓 `ai-dacao` 已 clone 至 `E:\projects\repos\ai-dacao`（234M，HEAD `479e888`，`packages/write` 2779 文件与交接口径一致）；④「廓者未名夜·正文日更」自动化**改道新仓**：改名加「· ai-dacao 新仓」、cwd→ai-dacao、prompt 全改 `packages/write/` 前缀、推送改 origin 单端并去 github 镜像（当日 10:00 旧口径运行注定失败一次，属迁移窗口内预期） | 交接卷 §259（2026-12 卷） |
 
 ---
 | 2026-11-07 | SPEC-005 v1.8 落地 D16/D17 时，本机分区文件的**留痕缺口**按铁律 6 登记统辖索引待修项（当轮双入口基线棘轮挂账） | SPEC-005 §11 修订记录 v1.8 行 |
