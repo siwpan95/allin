@@ -17,7 +17,7 @@
 >   **可机检断言**（判据见 `g20-facts`，现场复测 2026-12-01，10 项）：
 >   仓根 `E:\projects\repos\allin` **现存**；
 >   旧根 `E:\projects\allin` **已不存在**；
->   发布区 `E:\projects\repos` **70** 个目录（2026-11-30 时点 79，2026-12-01 合集收敛删除 −9）；
+>   发布区 `E:\projects\repos` **62** 个目录（原 70，2026-12-01 时点；2026-12-04 ai-dacao 迁移移出 8 目录至发布区外备份区 `E:\projects\repos-backup\_archive-ai-dacao`，交接卷 §259）；
 >   主 Python `D:\Python314\python.exe` **现存**；`D:\musickit` **现存**；
 >   `D:\private-radio-stations` **现存**；`E:\projects\reference` **现存**；
 >   `E:\projects\_governance` **现存**；`E:\projects\foolproof-operation-master` **现存**；

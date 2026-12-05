@@ -30,5 +30,5 @@ verify:
 publish:
   # 2026-10-26 建仓并纳入治理：原非 git 仓（README 曾写"local/（本地发布区，盘符随机器） 为未发布区"），
   # 已建仓发布并迁至 repos/（仓库区，盘符随机器）
-  repo: siwpan/write
+  repo: siwpan98/ai-dacao
   branch: master

@@ -1,3 +1,5 @@
+# 远端迁移 2026-12-04：原远端已删，内容并入 ai-dacao（活跃仓=packages/ 子包；冻结仓=bundles/ 合集）；
+# 本地检出已移出发布区至 repos-backup/_archive-ai-dacao/。交接卷 §259。
 # 2026-12-04 迁移：本仓已并入 siwpan98/ai-dacao 为 packages/peasy-ai 子包（无共同祖先，非改 URL）；
 # 旧远端均已 404；本地检出归档 repos/_archive-ai-dacao/peasy-ai（.git 保留）。交接卷 §259。
 id: peasy-ai
@@ -14,7 +16,7 @@ launch:
   # 需先 pip install -e .（或 pip install peasy-ai），再以模块方式启动。
   command: python -m easy_ai
 publish:
-  repo: siwpan/peasy-ai
+  repo: siwpan98/ai-dacao
   branch: master
   pypi: peasy-ai
 verify:

@@ -1,4 +1,6 @@
-﻿id: photo
+﻿# 远端迁移 2026-12-04：原远端已删，内容并入 ai-dacao（活跃仓=packages/ 子包；冻结仓=bundles/ 合集）；
+# 本地检出已移出发布区至 repos-backup/_archive-ai-dacao/。交接卷 §259。
+id: photo
 status: retired
 retired_at: 2026-12-01
 name: 照片工具
@@ -9,5 +11,5 @@ manual: true
 launch:
   command: python app.py
 publish:
-  repo: siwpan/photo
+  repo: siwpan98/ai-dacao
   branch: master
