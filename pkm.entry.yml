@@ -1,0 +1,21 @@
+# 知识资产声明 —— allin 仓（各机事实源持有者）
+# 联邦视图只引用本文件；本仓是这些资产的唯一权威。
+schema: pkm/entry/v0
+repo: allin
+role: 各机事实源的持有者（分区/月账/registry/扫描观测态）
+owner: SIWPAN
+assets:
+  - path: docs/INDEX.md
+    kind: index
+    freshness: never            # 手写索引，D1–D19 门禁守份数与双射（非生成物）
+    expires: never
+  - path: docs/事实源/**
+    kind: fact
+    freshness: 90d
+    expires: on:换机/加减盘/重装系统（机器分区事实立即失效，动作前现场复测）
+  - path: docs/规范/**
+    kind: spec
+    freshness: never
+    expires: never
+knowledge:
+  toolkit: none                 # 四分类+INDEX 是仓内导航与门禁，不是独立 PKM
