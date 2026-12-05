@@ -46,6 +46,21 @@ if ! "$py" tools/gate/check_portfolio_fresh.py; then
     rc=1
 fi
 
+# ---- ② 慢判据层（P2-3，2026-12-06）：product_version 9s / docs_index 2.2s ----
+# 它们语义是「全仓一致性」而非「这次改动」，且实测超 pre-commit 5s 预算（SPEC-207），
+# 归 pre-push。先解析 py（本文件上半段已解析过则复用）。
+if [ -z "${py:-}" ]; then
+    for cand in "$ROOT/.venv/Scripts/python.exe" "$ROOT/.venv/bin/python"; do
+        [ -x "$cand" ] && { py="$cand"; break; }
+    done
+fi
+if [ -n "${py:-}" ]; then
+    echo "[pre-push] product_version（产品版本 BOM 一致）…"
+    "$py" tools/gate/product_version.py || rc=1
+    echo "[pre-push] docs_index（文档索引契约）…"
+    "$py" tools/gate/docs_index.py || rc=1
+fi
+
 # ---- ② g04 推送就绪（远端同步状态，ls-remote）----
 g04="$(ls .venv/Lib/site-packages/allin_governance/_gatesuite/gates/g04_push_evidence.py 2>/dev/null \
       || ls .venv/lib/*/site-packages/allin_governance/_gatesuite/gates/g04_push_evidence.py 2>/dev/null | head -1)"

@@ -24,11 +24,12 @@ layers:
     - "tools/gate/check_pin_lag.py"
     - "tools/gate/check_hook_layers.py"
     - "tools/gate/check_readme_refs.py"
-    - "tools/gate/docs_index.py"
-    - "tools/gate/product_version.py"
     - "tools/gate/runtime_defaults_check.py"
 
   pre-push:
+    # P2-3（2026-12-06）：慢判据（9s/2.2s）从 pre-commit 下移
+    - "tools/gate/product_version.py"
+    - "tools/gate/docs_index.py"
     # 需要网络/远端，推送前跑一次
     - "tools/gate/check_portfolio_fresh.py"
     - "g04_push_evidence.py"

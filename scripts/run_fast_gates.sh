@@ -89,10 +89,8 @@ run_fast "check_deps_pin"           "$PY" tools/gate/check_deps_pin.py
 run_fast "check_pin_lag"            "$PY" tools/gate/check_pin_lag.py
 run_fast "runtime_defaults"         "$PY" tools/gate/runtime_defaults_check.py
 run_fast "check_readme_refs"        "$PY" tools/gate/check_readme_refs.py
-run_fast "product_version"          "$PY" tools/gate/product_version.py
 run_fast "check_ps1_bom"            "$PY" tools/gate/check_ps1_bom.py --root .
 run_fast "check_conflict_markers"   "$PY" tools/gate/check_conflict_markers.py
-run_fast "docs_index"               "$PY" tools/gate/docs_index.py
 
 t1=$(date +%s)
 elapsed=$(( t1 - t0 ))
