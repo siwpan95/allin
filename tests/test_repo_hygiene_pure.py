@@ -70,7 +70,7 @@ def test_value_looks_secret_negative(value):
 @pytest.mark.parametrize("value", [
     "a1b2c3d4e5f67890abcdef1234567890",        # 正例夹具：数字+字母混合  # gov-credentials: allow
     "0123456789abcdef0123456789abcdef",        # 长 hex（只用 a-f）  # gov-credentials: allow
-    "AKIA1234567890MNOPQRST",                  # 类 AWS 令牌：数字+大写混合
+    "AKIA1234567890MNOPQRST",                  # 类 AWS 令牌：数字+大写混合  # gov-credentials: allow
 ])
 def test_value_looks_secret_positive(value):
     assert rh._value_looks_secret(value) is True
