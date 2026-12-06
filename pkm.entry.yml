@@ -18,4 +18,17 @@ assets:
     freshness: never
     expires: never
 knowledge:
+  refs:
+    - repo: allin-governance
+      path: src/allin_governance/_gatesuite
+      why: 门禁套件（run_all_gates 的判据来源）
+    - repo: govrule
+      path: rules
+      why: 12 条通用判据
+    - repo: allin-PKM
+      path: catalog/federation.md
+      why: 事实源与声明索引
+    - repo: agent
+      path: capabilities.yml
+      why: 统一接口契约
   toolkit: none                 # 四分类+INDEX 是仓内导航与门禁，不是独立 PKM
