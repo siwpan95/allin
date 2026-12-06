@@ -1,4 +1,4 @@
-# written: 2026-12-06T08:11:37+08:00 commit: none reason: 占位符第一批 + 口径文档自清后（g01 946→~250）
+# written: 2026-12-06T08:13:10+08:00 commit: none reason: 口径文档零盘符（final）
 # keys: 256
 g01.dead-root|.workbuddy/skills/dsh-deploy-repair/SKILL.md|27
 g01.dead-root|.workbuddy/skills/pluginplayer-win-build/SKILL.md|107
