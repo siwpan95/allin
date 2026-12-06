@@ -35,11 +35,11 @@ PyPI 命名不是"404 空闲就能发"。必须过三关：
 ## 阶段 1：凭据自检（只读，不阻塞）
 
 ```bash
-python C:\Users\psw\.workbuddy\scripts\pypi_creds.py check
+python <HOME>\.workbuddy\scripts\pypi_creds.py check
 ```
 - 命中 → 直接用，twine 自动带凭据，**命令行永不明文**。
 - 全空才问人；一拿到就 `set {pypi|testpypi} <token>` 落盘（Windows 凭据管理器，DPAPI 按用户加密）。
-- 令牌在 `G:\凭据管理器\私人令牌.txt`（按文件名 glob，别记死路径）。
+- 令牌在 `<G_DRIVE>/凭据管理器\私人令牌.txt`（按文件名 glob，别记死路径）。
   两个 pypi 令牌：先判 `test.pypi.org` 再判 `pypi.org`（后者是前者的子串，顺序反了会写错槽）。
 
 ## 阶段 2：pyproject.toml（setuptools / PEP 621）

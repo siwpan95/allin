@@ -4,7 +4,7 @@
 > 无 hostname、无硬件、不参与任何实机判据。
 > **时点** 2026-11-25（用户定调「造一台虚构原型机承载所有无标识月账」当日新建）。
 > **观测工具** 本卷**无 hostname 可自测**（它不是机器），但其**残留物证可在承载机现场核验**：
-> 外置盘 `F:\` / `G:\` 现接于 `@DESKTOP-8RSV60V`（全哥 2026-11-26 定调：**本机是目前最权威的原型机残留载体**）。
+> 外置盘 `<F_DRIVE>/` / `<G_DRIVE>/` 现接于 `@DESKTOP-8RSV60V`（全哥 2026-11-26 定调：**本机是目前最权威的原型机残留载体**）。
 > 内容来源三层：git 提交 · 交接卷 · **承载机盘上残留实测**（见 §5.1）。
 > **失效条件** 不随换机 / 换盘 / 重装失效；**唯一的失效方式是有人把分机之后的工作写进本卷**。
 > **上位判据** [`docs/规范/SPEC-006-机器与路径约定.md`](../../../规范/SPEC-006-机器与路径约定.md)（怎么观测、怎么裁决冲突）、
@@ -54,10 +54,10 @@
 ⚠ 这一节是给「下一个读仓的人」写的防误读声明。
 
 **事实**：原型机的外置盘（`F:` / `G:`）现接于 `@DESKTOP-8RSV60V`。因此在该机分区文件里能看到
-「F:/G: 都在（**原型机的外置盘已接到本机**）」这类表述，也能在文件系统上摸到 `G:\repos`、
-`G:\archive`、`G:\nodejs` 等痕迹。
+「<F_DRIVE>/G: 都在（**原型机的外置盘已接到本机**）」这类表述，也能在文件系统上摸到 `<REPOS_ROOT>`、
+`<G_DRIVE>/archive`、`<G_DRIVE>/nodejs` 等痕迹。
 
-**误读**（必须避免）：「`G:\repos` 在 8RSV60V 上 ⇒ 那些仓是 8RSV60V 建的 / 那些活是 8RSV60V 干的」。
+**误读**（必须避免）：「`<REPOS_ROOT>` 在 8RSV60V 上 ⇒ 那些仓是 8RSV60V 建的 / 那些活是 8RSV60V 干的」。
 
 **正确读法**：
 - 盘在谁身上，只说明**谁在承载它**，不说明**谁产出了它**；
@@ -65,7 +65,7 @@
 - 同理，**`G:` 盘上的仓数不是该机的业绩指标** —— 那是原型机时期的存量 + 后续同步的结果。
 
 **盘符指纹（原型机时期的物证，可交叉验证）**：交接卷 2026-10 卷里多次出现本仓在 `G:` 上的作业
-（`G:\archive` 归档统一 38→39）、以及用户指认的主 Python 在 `F:\Python\pythoncore-3.14-64`。
+（`<G_DRIVE>/archive` 归档统一 38→39）、以及用户指认的主 Python 在 `<F_DRIVE>/Python\pythoncore-3.14-64`。
 这两处盘符**同时属于原型机**，而 8RSV60V 分区文件记的盘位是 `C/D/E` 三卷 —— ⇒
 **盘符不能用来判「谁干的」，只能用来判「盘现在在谁那儿」。**
 
@@ -96,11 +96,11 @@
 
 | 残留 | 实测值 | 意义 |
 | --- | --- | --- |
-| `F:\Python\pythoncore-3.14-64\python.exe` | **Python 3.14.6**（实跑 `--version` 成功） | 原型机主 Python 仍在位、可执行；与 2026-10 卷「主 Python 在 `F:`」互证 |
-| `F:\Python\bin`、`F:\Python\_cache` | 存在（mtime 2026-08-26） | 同批安装的运行时旁件 |
-| `F:\Python314_embed_backup` | 存在 | 嵌入式备份（旧机形态） |
-| `G:\nodejs` | 存在，含 `node.exe` / `npm` / `corepack`（mtime **2026-09-28**） | 原型机 Node 运行时；mtime 落在原型机时期 |
-| `G:\Python314` | 存在 | G 盘侧 Python（与 F 盘并存，早期多环境形态） |
+| `<F_DRIVE>/Python\pythoncore-3.14-64\python.exe` | **Python 3.14.6**（实跑 `--version` 成功） | 原型机主 Python 仍在位、可执行；与 2026-10 卷「主 Python 在 `F:`」互证 |
+| `<F_DRIVE>/Python\bin`、`<F_DRIVE>/Python\_cache` | 存在（mtime 2026-08-26） | 同批安装的运行时旁件 |
+| `<F_DRIVE>/Python314_embed_backup` | 存在 | 嵌入式备份（旧机形态） |
+| `<G_DRIVE>/nodejs` | 存在，含 `node.exe` / `npm` / `corepack`（mtime **2026-09-28**） | 原型机 Node 运行时；mtime 落在原型机时期 |
+| `<G_DRIVE>/Python314` | 存在 | G 盘侧 Python（与 F 盘并存，早期多环境形态） |
 
 ### B. 目录形态残留（初代「`G:` = 仓根」物证）
 
@@ -109,33 +109,33 @@
 
 | 初代分组 | 初代条目 | 现存 | 差异原因 |
 | --- | --- | --- | --- |
-| `G:\repos` | 114 | **77** | 2026-10 起多轮清理 / 建仓归位 / 停用（66 冻结仓移备份区等） |
-| `G:\local` | 7 | **3**（`archived` / `miu2d` / 清理清单） | 2026-10-26 清理 26 项（清单见该目录 `_CLEANUP_MANIFEST_20261026.md`） |
-| `G:\tools` | 1 | **2 个 README** | 2026-11-26 整理：有用件并入 allin `tools/archive/prototype-01/`，其余删除（备份于 `G:\archive\legacy-tools-backup-20261126`） |
-| `G:\allin` | 1 | **0** | 仓根已迁至 `G:\repos\allin`（2026-11-24） |
+| `<REPOS_ROOT>` | 114 | **77** | 2026-10 起多轮清理 / 建仓归位 / 停用（66 冻结仓移备份区等） |
+| `<G_DRIVE>/local` | 7 | **3**（`archived` / `miu2d` / 清理清单） | 2026-10-26 清理 26 项（清单见该目录 `_CLEANUP_MANIFEST_20261026.md`） |
+| `<G_DRIVE>/tools` | 1 | **2 个 README** | 2026-11-26 整理：有用件并入 allin `tools/archive/prototype-01/`，其余删除（备份于 `<G_DRIVE>/archive\legacy-tools-backup-20261126`） |
+| `<G_DRIVE>/allin` | 1 | **0** | 仓根已迁至 `<REPOS_ROOT>\allin`（2026-11-24） |
 
 ### C. 索引生成过程残留（与 `目录索引.txt` 同源）
 
 | 残留 | 说明 |
 | --- | --- |
-| `G:\logs`（mtime 2026-09-28） | 含 `_gen_index_final.ps1` / `_finalize_index.ps1` / `_index_final.txt` / `_ct3.out` 等 —— **就是生成 `目录索引.txt` 那一轮的运行日志**，与索引头部「2026-09-28 21:28」对得上 |
-| `G:\tools`（旧物） | `build_dir_index.py` 原件已并入 allin 归档位（`.bak`），备份完整 |
+| `<G_DRIVE>/logs`（mtime 2026-09-28） | 含 `_gen_index_final.ps1` / `_finalize_index.ps1` / `_index_final.txt` / `_ct3.out` 等 —— **就是生成 `目录索引.txt` 那一轮的运行日志**，与索引头部「2026-09-28 21:28」对得上 |
+| `<G_DRIVE>/tools`（旧物） | `build_dir_index.py` 原件已并入 allin 归档位（`.bak`），备份完整 |
 
 ### D. 归档与备份残留
 
 | 残留 | 内容 |
 | --- | --- |
-| `G:\archive`（50 项） | 含 `allin-git-backup-before-filter-20260925`（**filter-branch 剔除索引前的全仓备份**）、`allin-platform.bundle`、多个 `*-retired-*` 目录 |
-| `G:\__archive_before_cleanup_20261026` | 6 个 `tar.gz`（`tools-backup` / `backup` / `test` / `_pp` 等），2026-10-26 大清理前快照 |
-| `G:\_safety_backup` | `README.md` + `legacy-mirrors-20260928` |
-| `G:\_git_backup` | 多个仓的 `.bundle`（`bloodmusic` / `easy-ai` 重建前备份）+ release 正文 |
-| `G:\found.000` ~ `found.014` | 磁盘修复产生的 `.chk` 碎片（15 个目录），非项目内容 |
+| `<G_DRIVE>/archive`（50 项） | 含 `allin-git-backup-before-filter-20260925`（**filter-branch 剔除索引前的全仓备份**）、`allin-platform.bundle`、多个 `*-retired-*` 目录 |
+| `<G_DRIVE>/__archive_before_cleanup_20261026` | 6 个 `tar.gz`（`tools-backup` / `backup` / `test` / `_pp` 等），2026-10-26 大清理前快照 |
+| `<G_DRIVE>/_safety_backup` | `README.md` + `legacy-mirrors-20260928` |
+| `<G_DRIVE>/_git_backup` | 多个仓的 `.bundle`（`bloodmusic` / `easy-ai` 重建前备份）+ release 正文 |
+| `<G_DRIVE>/found.000` ~ `found.014` | 磁盘修复产生的 `.chk` 碎片（15 个目录），非项目内容 |
 
 ### E. 高敏残留（不入库、不引用内容）
 
 | 残留 | 处置 |
 | --- | --- |
-| `G:\凭据管理器`（8 个文件，mtime 2026-09~10） | 含 PyPI / TestPyPI 恢复码、`github.txt`、`deepseek.txt`、`npm` 恢复码、`私人令牌.txt` 等**明文凭据**。**本卷不记录任何内容**，仅登记「此处有明文凭据」；建议该机自行迁移进凭据管理器并清理盘上明文（属该机安全动作，不由本卷代做） |
+| `<G_DRIVE>/凭据管理器`（8 个文件，mtime 2026-09~10） | 含 PyPI / TestPyPI 恢复码、`github.txt`、`deepseek.txt`、`npm` 恢复码、`私人令牌.txt` 等**明文凭据**。**本卷不记录任何内容**，仅登记「此处有明文凭据」；建议该机自行迁移进凭据管理器并清理盘上明文（属该机安全动作，不由本卷代做） |
 
 ### G. 索引本体与 git 历史的可还原性（2026-11-26 核查）
 
@@ -161,7 +161,7 @@
 
 ### H. 全盘文件快照（2026-08-28，比 `目录索引.txt` 更早的初代形态）
 
-> 全哥点名「`G:\archive\目录索引-全盘快照-20260828`，archive 才是原型机重灾区」。
+> 全哥点名「`<G_DRIVE>/archive\目录索引-全盘快照-20260828`，archive 才是原型机重灾区」。
 > 该件是全盘快照形态的**唯一存世原件**，已入库归档。
 
 | 项 | 值 |

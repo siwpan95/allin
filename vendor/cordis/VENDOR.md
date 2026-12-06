@@ -7,7 +7,7 @@
 - **上游仓库**：`github.com/geohotstan/cordis-py`（pure Python port of cordiverse/cordis v4）
 - **import 名**：`cordis`（与现有 `host/pipeline.py` 一致：`from cordis import Context`）
 - **获取方式**：GitHub「Download ZIP」of `main` 分支 → 文件 `cordis-py-main.zip`
-  （落于 `G:/repos/3dworld/cordis-py-main.zip`，**请勿删除**，留作溯源）
+  （落于 `<REPOS_ROOT>/3dworld/cordis-py-main.zip`，**请勿删除**，留作溯源）
 - **版本 / 提交锁定**：
   - 包版本 `__version__ = "4.0.0"`（pyproject `version = "4.0.0"`），与 vendored 源码一致 ✓
   - 分支 `main`，下载日期 **2026-10-09**
@@ -60,7 +60,7 @@ v4.0.0 的 `Context` 采用 **fiber 属性式 API**：`provide` / `inject` / `ef
 1. **已为本 venv 挂 .pth**（推荐，已做）：
    `.venv/Lib/site-packages/zz_vendor_cordis.pth` 含一行 `<repo>/vendor/cordis/src`
    （仓内相对路径 `vendor/cordis/src`）→ 任意 `.venv` 下代码直接 `import cordis`。
-   2026-11-10 补记：原文此处为他机绝对路径 `G:/repos/3dworld/vendor/cordis/src`；
+   2026-11-10 补记：原文此处为他机绝对路径 `<REPOS_ROOT>/3dworld/vendor/cordis/src`；
    本机 G 盘已不存在，故改为与机器无关的占位表述，其余历史事实保持不变。
 2. **临时加路径**（换环境/CI）：
    ```python

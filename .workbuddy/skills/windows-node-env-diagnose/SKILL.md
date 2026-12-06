@@ -77,7 +77,7 @@ python -m venv .venv && .venv/Scripts/pip install -i https://mirrors.aliyun.com/
    失败就 warn 点名原因，别等到用户点功能才炸。
 
 ### 陷阱 5：硬编码盘符/仓库路径 → 项目一搬家就全废
-`C:\Users\<name>\...`、`F:\Python314\python.exe` 这类写死路径是**跨机器/搬家杀手**。
+`C:\Users\<name>\...`、`<F_DRIVE>/Python314\python.exe` 这类写死路径是**跨机器/搬家杀手**。
 Windows 上的自发现手段（按优先级）：
 - **`.bat`**：`cd /d "%~dp0"`（本脚本所在目录），子目录用 `%~dp0apps\portal`。
   生成 bat 的脚本要输出 `%~dp0` 而非烧死的绝对路径，否则产物被污染。
@@ -85,7 +85,7 @@ Windows 上的自发现手段（按优先级）：
   其中 **`root` = 该 yml 所在目录**（不是仓库根！要 `path.join(root,'..','..')` 上溯）。
   写成 `process.env.XXX || path.join(root, ...)` 留环境变量覆盖口。
 - **Python**：`os.path.dirname(os.path.abspath(__file__))` 上溯；解释器用
-  `sys.executable` 兜底，别写死 `F:\Python3xx\python.exe`。
+  `sys.executable` 兜底，别写死 `<F_DRIVE>/Python3xx\python.exe`。
 - **OBS 场景等用户目录**：`%APPDATA%` / `os.environ['APPDATA']` + 环境变量覆盖。
 
 验证可移植性的离线手法：**复刻作用域做纯函数求值**，喂几个假根路径看输出是否跟随：
@@ -223,12 +223,12 @@ mtime 取证显示 node/python/git 三件套在同一分钟内被批量改动）
 
 **绕行通道（四件套，全部实测可用）**：
 1. **换 PowerShell 工具跑命令**（bash 坏不影响它）；
-2. **Python**：找系统 Python（本例 `G:\Python314` 完好），另建临时 venv
+2. **Python**：找系统 Python（本例 `<G_DRIVE>/Python314` 完好），另建临时 venv
    （放工作区 `tmp/` 或任意非 `binaries` 位置）。⚠️ **先清环境变量**：
    `$env:PYTHONHOME = $null; $env:PYTHONPATH = $null`
    —— WorkBuddy 向 PowerShell 会话注入的 `PYTHONPATH` shim 会直接坏掉 venv python
    （症状：`Fatal Python error: Failed to import encodings`，**不是** python 装坏了）；
-3. **Git**：找系统 Git（本例 `G:\Git\cmd\git.exe`）；提交身份/凭据全局共享，直接可用；
+3. **Git**：找系统 Git（本例 `<G_DRIVE>/Git\cmd\git.exe`）；提交身份/凭据全局共享，直接可用；
 4. **读输出**：PowerShell 的 stdout 捕获不可靠，且重定向文件默认编码非 UTF-8 →
    **让目标程序自己写文件**（例如 `git log --output=<file>`、`git log -1 --format=%B --output=f`），
    再用文件工具 Read（UTF-8）判读。**不要用 PowerShell 重定向的文本判断中文乱码**

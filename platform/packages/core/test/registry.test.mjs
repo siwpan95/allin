@@ -122,7 +122,7 @@ test('validateEntry: 墓碑条目豁免 path 存在性，但形状校验不放�
   assert.ok(withMode('exists', () => validateEntry({ ...tomb, status: undefined }, ports))
               .some(e => e.includes('不存在')), '无 status 默认按活性处理')
   // ③ 豁免不放宽形状纪律：盘符依旧 fail-loud
-  const drive = validateEntry({ ...tomb, path: 'G:\\repos\\calc' }, ports)
+  const drive = validateEntry({ ...tomb, path: '<G_DRIVE>/\repos\\calc' }, ports)
   assert.ok(drive.some(e => e.includes('盘符')), '墓碑也不许写盘符')
   // ④ absolute（异机降级口）下两种条目都不做存在性 —— 显式钉住，避免将来漂成两边说不清
   assert.deepEqual(withMode('absolute', () => validateEntry(tomb, ports)), [])
@@ -163,7 +163,7 @@ test('skipLocalExistence: remote-only 只豁免存在性，形状校验照旧', 
     '显式声明后豁免 path 存在性')
   assert.ok(withMode('exists', () => validateEntry({ ...remoteOnly, checkout: undefined }, ports))
     .some(e => e.includes('不存在')), '去掉声明必须重新报 path 不存在')
-  assert.ok(withMode('exists', () => validateEntry({ ...remoteOnly, path: 'G:\\repos\\x' }, ports))
+  assert.ok(withMode('exists', () => validateEntry({ ...remoteOnly, path: '<G_DRIVE>/\repos\\x' }, ports))
     .some(e => e.includes('盘符')), '豁免不等于放行：禁盘符形状校验照旧')
 })
 

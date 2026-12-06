@@ -7,7 +7,7 @@ agent_created: true
 # dsh 部署修复
 
 适用对象：`dsh`（DeepSeek Harness）本地源码检出，**现役路径 `D:\deepseek-harness`**。
-（2026-10-26 订正：旧检出 `G:\repos\deepseek-harness` 已合并进现役副本并移除，**该路径不再存在**，勿再按它排查。）
+（2026-10-26 订正：旧检出 `<REPOS_ROOT>\deepseek-harness` 已合并进现役副本并移除，**该路径不再存在**，勿再按它排查。）
 
 ## 0. 先做只读体检（永远第一步）
 
@@ -181,7 +181,7 @@ grep -rln "shortcuts" packages apps --include=*.ts | grep "/src/"   # src 里根
 
 `start-dsh-web.py --port 0` 也能用（它把非默认 port 透传给 CLI），并且保留全部自愈能力（含生成 `tsconfig.runtime.json`）。
 写一个薄封装即可补足三件事：**每检出 HOME 播种、端口文件发现、控制台绑定生命周期**。
-参考实现见 `D:\deepseek-harness\start-dsh-ephemeral.py` + `.cmd`（**现役检出的唯一一份**；旧的 `G:\repos\deepseek-harness` 已于 2026-10-26 移除）。
+参考实现见 `D:\deepseek-harness\start-dsh-ephemeral.py` + `.cmd`（**现役检出的唯一一份**；旧的 `<REPOS_ROOT>\deepseek-harness` 已于 2026-10-26 移除）。
 
 播种要点：profile 里 `link:` 的治理预设/Tavily 必须指向**当前检出**，否则两个检出会互相挂载对方的 governance。
 
@@ -336,7 +336,7 @@ mv apps/desktop/lib     <backup>/desktop-lib-old         # 259 个文件
 **症状**：install 开跑 ~1 分钟后被杀，报
 
 ```
-[ERROR] [safe-delete] 操作失败: spawnSync F:\workbuddy\resources\vendor\genie-trash\win32-x64.exe ETIMEDOUT
+[ERROR] [safe-delete] 操作失败: spawnSync <F_DRIVE>/workbuddy\resources\vendor\genie-trash\win32-x64.exe ETIMEDOUT
     at trashViaBinary (node-safe-delete-shim.cjs:296:15)
     at storePathRelativeToHome (pnpm.mjs:161783:16)
     at async createStoreController (pnpm.mjs:161926:20)
@@ -354,7 +354,7 @@ mv apps/desktop/lib     <backup>/desktop-lib-old         # 259 个文件
 ```sh
 pnpm store path                    # 金丝雀：走同一条代码路径。报 ETIMEDOUT = 命中本问题
 ls -la <检出>/_tmp_*               # 探针残留：0 字节、名字形如 _tmp_<pid>_<32位hex>、链接数≥2
-F:/workbuddy/resources/vendor/genie-trash/win32-x64.exe <随便一个临时文件>   # 实测二进制
+<F_DRIVE>/workbuddy/resources/vendor/genie-trash/win32-x64.exe <随便一个临时文件>   # 实测二进制
 ```
 
 > 探针**不是** `.pnpm-tmp*`，而是 pnpm `pathTemp()` 的 `_tmp_<pid>_<hash>`，落在**检出根目录**。
@@ -373,8 +373,8 @@ F:/workbuddy/resources/vendor/genie-trash/win32-x64.exe <随便一个临时文�
 
    ```sh
    # 先确认原 store，避免换了 store 触发全量重下
-   grep -oE '"storeDir":[^,}]*' node_modules/.modules.yaml.disabled   # 例：G:\\.pnpm-store\\v11
-   pnpm install --frozen-lockfile --store-dir=G:/.pnpm-store
+   grep -oE '"storeDir":[^,}]*' node_modules/.modules.yaml.disabled   # 例：<G_DRIVE>/\.pnpm-store\\v11
+   pnpm install --frozen-lockfile --store-dir=<G_DRIVE>/.pnpm-store
    ```
 
 3. **最后手段（属绕过，必须先向用户明示）**：`CODEBUDDY_SAFE_DELETE_ENABLED=0`
@@ -387,7 +387,7 @@ F:/workbuddy/resources/vendor/genie-trash/win32-x64.exe <随便一个临时文�
 
 ```
 Error: [safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":50,"threshold":50,"scope":"turn",
-  "targets":["G:\\repos\\deepseek-harness\\.dsh-build\\client-build-environment.json"],"targetCount":1}
+  "targets":["<G_DRIVE>/\repos\\deepseek-harness\\.dsh-build\\client-build-environment.json"],"targetCount":1}
 ```
 
 **两个实测触发点**（删的都**不是用户数据**，是程序自己刚建的中间物）：

@@ -44,7 +44,7 @@ def _resolve_bash() -> tuple[str | None, str]:
     ``C:\\Windows\\System32\\bash.exe`` 从「打印提示即退出」变成**真 WSL 入口**。
     而 ``subprocess.run(["bash", ...])`` 走 CreateProcess（**System32 先于 PATH**），
     ``shutil.which`` 却按 PATH 报 Git Bash —— 探测与调用**静默换了两个 bash**：
-    探测时 WSL bash 能答 POSIX_OK，harness 里却读不到 ``G:\\...`` 路径
+    探测时 WSL bash 能答 POSIX_OK，harness 里却读不到 ``<G_DRIVE>/\...`` 路径
     （``sed: can't read ""``），测试由绿转红且 fail 信息完全不指向真因。
     联网调研（2026-12-03）：spec-kit / Archon 均踩过同坑，标准解法 =
     ``uname -s`` 内核校验（只收 MSYS/MINGW/CYGWIN，拒 Linux/WSL）+ 绝对路径调用。

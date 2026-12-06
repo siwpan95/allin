@@ -6,7 +6,7 @@ agent_created: true
 
 # pyglet 应用：打包 exe + 视频化发行
 
-源自 3dworld S3 实战（2026-10-08/09）。完整案例：`G:\repos\3dworld` 的
+源自 3dworld S3 实战（2026-10-08/09）。完整案例：`<REPOS_ROOT>\3dworld` 的
 `docs/分发指南.md` + `scripts/build_exe.py`。
 
 ## 打包（PyInstaller）
@@ -43,9 +43,9 @@ timeout 40 ./dist/<name>.exe --smoke 3 > /tmp/exe.log 2>&1; echo "RC=$?"; cat /t
 
 ## 离线录制（ffmpeg）
 
-- 本机可用 ffmpeg（**PATH 上的 `G:\Python314\Scripts\ffmpeg.exe` 是 108KB 坏壳，勿用**）：
-  - `G:\repos\musickit\radio\ffmpeg\ffmpeg.exe`（7.1，87MB 单文件，推荐）
-  - `G:\repos\pluginplayer\vendor\ffmpeg\bin\ffmpeg.exe`（9.0.1 shared，需同目录 DLL）
+- 本机可用 ffmpeg（**PATH 上的 `<G_DRIVE>/Python314\Scripts\ffmpeg.exe` 是 108KB 坏壳，勿用**）：
+  - `<REPOS_ROOT>\musickit\radio\ffmpeg\ffmpeg.exe`（7.1，87MB 单文件，推荐）
+  - `<REPOS_ROOT>\pluginplayer\vendor\ffmpeg\bin\ffmpeg.exe`（9.0.1 shared，需同目录 DLL）
 - 查找逻辑必须**逐一 `-version` 校验**（防坏壳被 which 优先命中——3dworld 的
   `record_all.ffmpeg_exe()` 已按此修复，可参考其写法）。
 - 规模参考：15 个动画（总 705s 素材，30fps 逐帧离屏）**约 5-6 分钟**录完。

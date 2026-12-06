@@ -40,7 +40,7 @@
 2. **查覆盖**：现有件是否已覆盖新判据 —— **跑一次看输出，不靠文件名或描述推测**。
    证据：贴出该门禁的实际输出（含 `scanned` / `blocking` / `exempted` 计数），并说明它为什么没覆盖你要的判据。
    *前车之鉴（2026-10-30）*：`g19_docs_refs` 的 `PATH_REF` 前缀白名单只含 `docs|tools|scripts|platform|kernel|preset|architecture`，
-   机器绝对路径（`G:\…`）一条都不解析 —— 这个结论**只能读源码得出，跑它是全绿的**。
+   机器绝对路径（`<G_DRIVE>/…`）一条都不解析 —— 这个结论**只能读源码得出，跑它是全绿的**。
 3. **查冲突**：新判据会不会与现有判据打架 —— 列出**受影响的现有门禁与全部自述点**。
    证据：若新增门禁，须列出「门禁总数」自述的所有位置（`g00-meta` / `agent_regression` / `scripts/run_all_gates.sh` / 文档 6 处以上），
    并说明是**一次改**还是**分批次**。
@@ -60,16 +60,16 @@
   仅保留作沿革。取用纪律见 [`SPEC-101 §0/§2`](SPEC-101-推送流程.md)；**两条链独立**（GCM 供 `git push`；
   `gitee_release.py` 必须显式 `--token` / `--token-file` / `GITEE_TOKEN`，三者皆无则直接报错）。
 - **remote URL 明文凭据面（2026-09-22 记账 → 2026-10-06 复测结清）**：原记「4 处 `.git/config` 的 origin 内含
-  `siwpan:<token>@gitee.com`」——`G:\platform`、`/repos/bee`、`/repos/particle`、
+  `siwpan:<token>@gitee.com`」——`<G_DRIVE>/platform`、`/repos/bee`、`/repos/particle`、
   `/archive/arcade2-collection-model-retired-20260827`（R1 时记 16 处，09-22 实测 4 处），当时用户拍板**只记账不清理**。
   **2026-10-06 按 `调试铁律 52` 的权威判据复测**（正则 `https://[^/\s]+:[0-9a-zA-Z]{20,}@` **扫 config 全文**，
   含 `[branch]` 段，而不只是 `remote` 段）：`bee`、`particle` **均已清**（09-23 已 `set-url` 为无令牌 URL），
   `platform` 目录已不存在（09-28 归位并入 `/repos/allin-platform`），**`/repos` 全 116 仓 0 命中**
   ⇒ **本项结清**（唯一未复测的是 archive 那处，已不在 `/repos` 扫描面内）。
-- **原 `G:\私人令牌.txt` 清单（2026-09-22 盘点，只记种类不记值）—— ⚠ 该文件已不存在，本清单作废留档**：
+- **原 `<G_DRIVE>/私人令牌.txt` 清单（2026-09-22 盘点，只记种类不记值）—— ⚠ 该文件已不存在，本清单作废留档**：
   ① gitee token（32-hex）② DeepSeek key（`sk-…`）③ Tavily（`tvly-dev-…` + MCP URL）
   ④ TestPyPI / PyPI 令牌各 1（`pypi-AgE…`）⑤ unsplash（Application ID / Access Key / Secret key）
-  ⑥ pexels API Key。**2026-10-06 复测**：`G:\私人令牌.txt`、`G:\allin\私人令牌.txt`、`G:\platform\私人令牌.txt`
+  ⑥ pexels API Key。**2026-10-06 复测**：`<G_DRIVE>/私人令牌.txt`、`<G_DRIVE>/allin\私人令牌.txt`、`<G_DRIVE>/platform\私人令牌.txt`
   **三处均不存在** ⇒ 现行凭据只在 **Windows 凭据管理器**内（`git:https://gitee.com` / `git:https://oauth2@gitee.com`）。
   - **仍然有效的纪律**（与文件在不在无关）：① 真实值绝不进代码/配置/仓库，一律 example 化 + `.gitignore`；
     ② 取用走「CLI 参数 → 环境变量 `<NAME>_KEY` → config」，**已跟踪的 `config.json` 里只留空串占位**；
@@ -78,8 +78,8 @@
 - **机器本地明文凭据面（2026-11-01 新增，`g03` 第三面机械化）**：上面各条管的是「**进了仓的**」与
   「`.git/config` 里的**」；**机器上的明文文件**（桌面、工作区根、用户目录里的 `.txt`）同样会泄密，
   且**从不进仓 ⇒ 任何仓内判据都看不见它**（实测本机曾有一份明文 PAT 躺在工作区根的 `.txt`）。
-  ⇒ 纪律：① 凭据落点收进**受管库**（本机 `C:\Users\13122\.dsvault\`，**DPAPI CurrentUser 信封加密**，
-  明文只存在于内存、用完即清；另一台 `C:\Users\psw\.dsvault` 走 PBKDF2+AES-256-GCM）；
+  ⇒ 纪律：① 凭据落点收进**受管库**（本机 `<HOME>\.dsvault\`，**DPAPI CurrentUser 信封加密**，
+  明文只存在于内存、用完即清；另一台 `<HOME>\.dsvault` 走 PBKDF2+AES-256-GCM）；
   ② `g03` 增**第三面**：扫描工作区根与用户常见目录，命中明文凭据即报红（**门禁不替人搬凭据，只把红线机械化**）；
   ③ 凭据文件**改名归档不算收敛**（明文还在）⇒ 必须真正删除，密文里已有可验证副本。
 

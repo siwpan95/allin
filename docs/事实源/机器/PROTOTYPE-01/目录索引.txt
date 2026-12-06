@@ -1,8 +1,8 @@
-# G:\ 目录索引 —— 项目目录文档化索引（以 README 为准绳）
+# <G_DRIVE>/ 目录索引 —— 项目目录文档化索引（以 README 为准绳）
 #
 # 形态：每个项目一条 = 标题 + 首段摘要 + README 相对链接 + 体量
 # 事实源：各项目自己的 README（本文件不复制正文，只做索引；改项目请改它的 README）
-# 生成时间：2026-09-28 21:28    生成器：G:\tools\build_dir_index.py
+# 生成时间：2026-09-28 21:28    生成器：<G_DRIVE>/tools\build_dir_index.py
 # 条目：123 个项目    缺失 README：1 个
 #
 # 说明：本索引替代原「全盘文件快照」形态（原 48.53 MB / 555,220 行，含 Temp/assets/node_modules 等非项目行）。
@@ -26,7 +26,7 @@
 | `backroom` | backroom · 后室光线投射演示 | 独立仓 siwpan/backroom（一仓一目录）。Backrooms（后室）风格的光线投射（raycaster）演示程序（pygame + numpy）。 发布面：gitee release v1.0.0（Windows 可执行程序，P… | [`backroom/README.md`](backroom/README.md) | 12 | 57 KB |
 | `bee` | Bee（蜜蜂挂机 RPG / 无尽的进度条） | 一款蜜蜂主题的挂机 RPG（放置进度条）游戏，支持系统托盘与实时音频。 | [`bee/README.md`](bee/README.md) | 644 | 144.6 MB |
 | `bilibili-helper-py` | B站视频下载助手 - Python桌面版 v2.1 | 原 Chrome 扩展的独立桌面版本，基于 Playwright 浏览器自动化，可直接使用浏览器登录状态下载视频。 | [`bilibili-helper-py/README.md`](bilibili-helper-py/README.md) | 52 | 5.05 GB |
-| `calculator` | calculator · Calculator ∞ Alchemia 解密终端 | 独立仓 siwpan/calculator（本地 G:\repos\calculator）。终端计算器（MVC 架构 + 密码学功能），零外部依赖、纯鼠标交互。 已并入街机 arcade（siwpan/arcade，games/calcul… | [`calculator/README.md`](calculator/README.md) | 7 | 39 KB |
+| `calculator` | calculator · Calculator ∞ Alchemia 解密终端 | 独立仓 siwpan/calculator（本地 <REPOS_ROOT>\calculator）。终端计算器（MVC 架构 + 密码学功能），零外部依赖、纯鼠标交互。 已并入街机 arcade（siwpan/arcade，games/calcul… | [`calculator/README.md`](calculator/README.md) | 7 | 39 KB |
 | `captcha-demo` | captcha_demo（人机验证演示系统） | 基于 tkinter 的人机验证（验证码）演示系统，采用 MVVM 架构，使用 tkinter Canvas 绘制界面，覆盖 6 类验证码识别交互。 | [`captcha-demo/README.md`](captcha-demo/README.md) | 18 | 327 KB |
 | `cellular_automaton` | Cellular Automaton Wallpaper | 一个功能丰富的 2D 元胞自动机桌面壁纸程序，基于 pygame + numpy 实现，包含 142 条规则（涵盖 4 大类）、7 种颜色主题、11 种预定义图案，支持连续状态 CA、反应-扩散系统、辉光后处理与自动轮换壁纸模式。 | [`cellular_automaton/README.md`](cellular_automaton/README.md) | 330 | 200.0 MB |
 | `cordis-snake` | Cordis 贪吃蛇 · 一切皆插件的游戏 | 用 Cordis 元框架（DeepSeek Harness 同款运行时内核）把贪吃蛇实现成一个 「无特权核心、一切皆插件」 的应用。本项目既是一个能玩的终端贪吃蛇， 也是一份可运行的 Cordis 架构样例：游戏逻辑、世界状态、蛇群、计时心… | [`cordis-snake/README.md`](cordis-snake/README.md) | 53 | 413 KB |
@@ -137,13 +137,13 @@
 | `pq-multiverse` | Progress Quest Multiverse | 一个 Progress Quest 的复刻版，结合多个流行游戏的世界观、角色、装备和怪物，打造一个庞大的多元宇宙自动 RPG 游戏。 | [`pq-multiverse/README.md`](pq-multiverse/README.md) | 121 | 798 KB |
 | `stay` | Progress Quest 2 — The Progression（Python / Tkinter 移植版） | 一个单人进度放置类游戏（Progress Quest 2）的 Python + Tkinter 移植实现。 包含完整的角色养成、战斗、装备、任务、剧情、商店系统，以及一套面向"不可信存档" 的健壮存档机制。 | [`stay/README.md`](stay/README.md) | 50 | 12.4 MB |
 | `test/cordis-main` | <div align="center"> <h1 id="satori">Cordis</h1> </div> | A Meta-Framework of Spatiotemporal Composability. | [`test/cordis-main/README.md`](test/cordis-main/README.md) | 138 | 365 KB |
-| `write` | `G:\local\write` — 网文创作与素材工作区 | 写作侧的工作目录：一部连载网文的正文/设定/素材 + 已公开发布作品的分析报告与参考资料。 非 git 仓（G:\local 为未发布/本地独有项目区）；文件多为文本素材，无构建链路。 | [`write/README.md`](write/README.md) | 2023 | 11.8 MB |
+| `write` | `<G_DRIVE>/local\write` — 网文创作与素材工作区 | 写作侧的工作目录：一部连载网文的正文/设定/素材 + 已公开发布作品的分析报告与参考资料。 非 git 仓（<G_DRIVE>/local 为未发布/本地独有项目区）；文件多为文本素材，无构建链路。 | [`write/README.md`](write/README.md) | 2023 | 11.8 MB |
 
 ## tools/  （1 个项目）
 
 | 项目 | 标题 | 摘要 | README | 文件数 | 体量 |
 | --- | --- | --- | --- | --- | --- |
-| `tools` | `G:\tools` — 工作区可执行工具（Executable Tooling） | 与 G:\allin\docs\（只放文档）分家的脚本区：把规矩变成可执行的检查、把一次性操作变成可复跑的脚本。 门禁类脚本在子目录 gate/；本目录根放工作区级工具。 | [`README.md`](README.md) | 28 | 460 KB |
+| `tools` | `<G_DRIVE>/tools` — 工作区可执行工具（Executable Tooling） | 与 <G_DRIVE>/allin\docs\（只放文档）分家的脚本区：把规矩变成可执行的检查、把一次性操作变成可复跑的脚本。 门禁类脚本在子目录 gate/；本目录根放工作区级工具。 | [`README.md`](README.md) | 28 | 460 KB |
 
 ## allin/  （1 个项目）
 
@@ -155,5 +155,5 @@
 
 | 组 | 目录 | 路径 |
 | --- | --- | --- |
-| allin-platform | `allin-platform` | `G:\allin-platform` |
+| allin-platform | `allin-platform` | `<G_DRIVE>/allin-platform` |
 

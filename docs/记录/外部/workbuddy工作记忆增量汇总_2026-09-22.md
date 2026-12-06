@@ -21,9 +21,9 @@
 | **audio-generation** | `/repos/audio-generation` | Cordis 重构 Phase A（host-js 10/10 绿）+ Phase B（pytest 583→0、players-unified 收编、interactive/service B-lite 20 绿）；内容/QA 自动化（content_pipeline 232 WAV、qa_pipeline 543+16 passed） | 提交 67 文件 6679 行；master → `2a76a82` | 09-17~09-19 |
 | **musickit remix** | `/repos/musickit` | 每小时随机风格混音自动化三轮迭代：v1 内置随机 → v2 提示词驱动（跑偏被纠）→ v3 回归 `--remix`，叠加 `--mixer-style` / `--fusion` / 发布安全默认关 | ACTIVE，FREQ=HOURLY，id `08a8fee6-…`；实测 120.03s | 09-16-19-58-06 |
 | **foolproof-operation** | `/repos/foolproof-operation` | 「🔍 自动发现」601 包归类：15→25 分类、764→760 条目；修 httpx/aiohttp 同名覆盖、CLI 忽略 value、路径型 value；`shlex.split` 自适应；接入自研包 alloy/bloodmusic | 25 分类/761 条目 | 09-19-21-14-30 |
-| **novel-down** | `/repos/novel-down`（siwpan，**main**，公开 MIT） | 从 v0.1.0 建成 → 建仓推送 → 迁入 G:\repos；接入正版/免费镜像站约 20 个；字体反爬破解；镜像站批量铺开（族规则流水线）；出版读物线（虚阁网/国图古籍 OCR）；Tkinter GUI；发行版 + 审计整改 | **v0.8.40**；测试 85→**353**；规则 161（启用 146）；门禁 11 PASS + 自检 11/11；release id 1158890/1158945/1159011 | 09-20-10-38-43 全档、09-22-08-41-13 |
+| **novel-down** | `/repos/novel-down`（siwpan，**main**，公开 MIT） | 从 v0.1.0 建成 → 建仓推送 → 迁入 <REPOS_ROOT>；接入正版/免费镜像站约 20 个；字体反爬破解；镜像站批量铺开（族规则流水线）；出版读物线（虚阁网/国图古籍 OCR）；Tkinter GUI；发行版 + 审计整改 | **v0.8.40**；测试 85→**353**；规则 161（启用 146）；门禁 11 PASS + 自检 11/11；release id 1158890/1158945/1159011 | 09-20-10-38-43 全档、09-22-08-41-13 |
 | **综网废柴逆命**（小说） | `/local/write/综网废柴逆命`（起点中文网） | 37 轮：设定提取 → 三大框架重构 → 第一卷 21 章完成**冻结** → 第二卷《第 9 个》开工（楔子+01/02/03 章）；行业趋势/外部点评对照；竞品调研 | 第一卷 **51,691 字**冻结；第二卷连载中 | 09-20-07-08-27 全档 |
-| **webcopier** | `/repos/webcopier` | 诊断 `F:\Python314` 环境大规模损坏并修复（**非项目代码问题**） | 5 种提取方式 + GUI/全模块导入 + tkinter 全通过 | CodeBuddy 09-20 |
+| **webcopier** | `/repos/webcopier` | 诊断 `<F_DRIVE>/Python314` 环境大规模损坏并修复（**非项目代码问题**） | 5 种提取方式 + GUI/全模块导入 + tkinter 全通过 | CodeBuddy 09-20 |
 | **DSH 本地部署** | `/notpython/deepseek-harness-master` | 修复 npm arborist 空版本 bug；重打 WinError 448 补丁；`start-dsh.bat` 改直调 bin | `npm install --legacy-peer-deps` 装 428 包(35s)；3080 HTTP 200；PID 14120 | 09-22-10-54-28 |
 | **环境/系统（CodeBuddy）** | 本机 | wuauserv 无限重试（DACL 被锁）修复；Windows Terminal 报错弹窗定位；「反复弹窗」排查（迅雷插件/QQPCTray/explorer） | 修复验证通过 | CodeBuddy 09-18/09-19 |
 | **环境（WorkBuddy）** | 本机 | Bash 工具 `command not found` 根因（非 login PATH 缺 /usr/bin）→ shim 补丁 + 计划任务自愈；批量文件删除源排查（9/17-9/18 三次删 .git refs/32 个 .py/site-packages） | 已修复；唯一嫌疑=腾讯电脑管家 18.2.30823.301 | 09-16-21-52-29、09-19 |
@@ -50,7 +50,7 @@
 
 **混音/音频**
 - 混音时长公式 `bars = round(target_sec*bpm/240)`；BPM 取偶数 → bars=bpm/2，精确 120s；实测 1.83MB/22.3s。
-- `F:\Python314`（3.14.7）是**唯一带 tkinter** 的环境；其 pip 写盘/解包/卸载会卡死 → 脚本只做导入检测不装包；bloodmusic 可导入靠 junction + `.pth`。
+- `<F_DRIVE>/Python314`（3.14.7）是**唯一带 tkinter** 的环境；其 pip 写盘/解包/卸载会卡死 → 脚本只做导入检测不装包；bloodmusic 可导入靠 junction + `.pth`。
 
 **novel-down**
 - 版本链 v0.1.0(`4340f79`) → **v0.8.40(`caa5acc`)**；番茄字体反爬：54% 汉字换 PUA，字形轮廓匹配 **362/362 码位 100% 覆盖**，随仓索引 `sourcehan-sc-2.002.bin` **470171 字节**（须严格 2.002R）。
@@ -96,7 +96,7 @@
 17. **「测试全绿」≠「这条路能跑」**：加代码漏 import，pytest 全绿没发现（因为没用例走该路径）；新增测试时要问「这条路径之前有人走过吗」。
 18. **同一个坑（漏 import）连踩三次**（engine 漏 `RuleError`、cli 漏 `BrowserUnavailable`、http_client 漏 `import re`）→ 补 `tests/test_imports.py` 烟雾测试（逐个 import + 断言异常类可见）。
 19. **不采纳审计建议的正当情形**：删 `freeguard.startswith(denied)` 会让「相似域名绕过」拦不住——**政策名单 fail-closed ≠ 规则匹配必须严格**，两处语义不同是有意的（测试比审计更懂既有意图）。
-20. 门禁过度声称：`HARDCODED_PATH_RE` 的 `\b` 对 `F:/Python314` 一直失效（`\b` 前后都是 word 字符）→ 改用负向先行断言。
+20. 门禁过度声称：`HARDCODED_PATH_RE` 的 `\b` 对 `<F_DRIVE>/Python314` 一直失效（`\b` 前后都是 word 字符）→ 改用负向先行断言。
 21. 自检用例写错比门禁坏掉更难发现 → 教训写进代码注释。
 22. **批量删除须先定位唯一分类再删**，删完用「对比备份找丢失包」断言兜底（httpx/aiohttp 曾整组误删 4 条）；判定用取证（联网核验），不按「名字眼熟 / PyPI 可查」。
 23. pip 名是全局命名空间：自研包与公开包重名会装错，须区分「本机装什么」vs「这名字解析到谁」。
@@ -139,9 +139,9 @@
 - **PyPI 正式发布（不可逆公开）**：`allin-engine 1.0.0`（3.38MB）、`bloodmusic 2.0.0`（0.47MB），`twine check` PASSED。
 - **许可证口径**：`pluginplayer` dist 为 **GPLv3 衍生作品**（FFmpeg gyan.dev full_build 标 GPLv3，LICENSE SHA-256 与源码 `COPYING.GPLv3` 一致）；SDL3=zlib、cordis/plugin-loader=MIT；当时决定「本机自用暂不加 LICENSE，一旦对外分发须先补 GPL 兼容许可」——**注意：本轮实测其远端仓 LICENSE 存在（HTTP 200）**，实际许可文本需另行核对。
 - **仓库结构**：`players-unified` 为三端物理合并 **monorepo**（复制非移动，原三仓未删）；`.githooks/pre-commit` 可选钩子对齐 DSH lefthook。
-- **令牌**：gitee 令牌从 `G:\私人令牌.txt` 读入环境变量，不入命令行历史/remote URL；该文件另存正式 PyPI 令牌与 TestPyPI 令牌；**PyPI 恢复码**落盘于 `G:\PyPI-Recovery-Codes-siwpan-*.txt`、`G:\TestPyPI-Recovery-Codes-siwpan-*.txt`。
+- **令牌**：gitee 令牌从 `<G_DRIVE>/私人令牌.txt` 读入环境变量，不入命令行历史/remote URL；该文件另存正式 PyPI 令牌与 TestPyPI 令牌；**PyPI 恢复码**落盘于 `<G_DRIVE>/PyPI-Recovery-Codes-siwpan-*.txt`、`<G_DRIVE>/TestPyPI-Recovery-Codes-siwpan-*.txt`。
 - **第三方源码不入仓**：novel-down 侧记录 `backupqidian` 无 LICENSE（按「保留全部权利」）、`novel-spider` GPL-3.0 不入仓、`stealth.min.js` 评估后未分发；书旗正文加密 = 红线；bilibili-helper 复用登录态 = 红线不借鉴。
-- **环境**：`F:\Python314` 唯一带 tkinter；`G:\local`（本地项目区）与 `G:\repos`（Gitee 推送区）分区约定；DSH `start-dsh.bat` 直调 `bin.js`，3080。
+- **环境**：`<F_DRIVE>/Python314` 唯一带 tkinter；`<G_DRIVE>/local`（本地项目区）与 `<REPOS_ROOT>`（Gitee 推送区）分区约定；DSH `start-dsh.bat` 直调 `bin.js`，3080。
 
 ---
 
@@ -153,7 +153,7 @@
 | `pluginplayer` v1.0.0 推 main | ⚠ 本地落后远端 2 提交（09-14 tonemap Phase 2 等） |
 | `santi-teleprompter` v1.1.0（09-21 远端） | ⚠ 本地 `/repos/santi-teleprompter` **无 `.git`**，含 2 处未推送依赖改动（详见《gitee本地核对报告_2026-09-22》§四） |
 | 记忆中的端口（3080/8899/7911/3210） | ✅ 3080、8899 实测 LISTEN（PID 14120 / 22684 与记录一致）；7911、3210 当前 FREE（按需启动） |
-| `dict-scene-engine`（G:\repos，09-06~09-08 线） | ✅ 目录存在，且有 8 项未提交改动（README/package.json/tests + 3 个 scripts） |
+| `dict-scene-engine`（<REPOS_ROOT>，09-06~09-08 线） | ✅ 目录存在，且有 8 项未提交改动（README/package.json/tests + 3 个 scripts） |
 | registry 与仓覆盖 | ⚠ `musickit`/`players-unified`/`localplayer`/`pluginplayer`/`novel-down`/`dict-scene-engine`/`santi-teleprompter` 均**未登记** platform registry |
 
 ---

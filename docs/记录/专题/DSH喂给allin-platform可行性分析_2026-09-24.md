@@ -134,7 +134,7 @@ breaking-change 常态化的移动目标。
 | DSH preview 期 breaking changes | 高（若走 Route B） | Route A 零暴露；Route B 锁定精确版本 + vendor 化 |
 | peer 依赖拖入 @deepseek-ai/cordis fork | 中 | Route A 不触碰；与现有 cordiverse cordis 4.0.0-rc.9 经验不通用，需单独评估 |
 | node-pty Windows 原生编译 | 中 | 不引 subprocess-local，只抄模式 |
-| 许可/合规 | 低 | MIT + **治理准则·借鉴必记账**（出处：`G:\allin\docs\MEMORY.md` §「治理准则：创新三原则」第 1 条；ADR 已记录来源与范围，持续维护） |
+| 许可/合规 | 低 | MIT + **治理准则·借鉴必记账**（出处：`<G_DRIVE>/allin\docs\MEMORY.md` §「治理准则：创新三原则」第 1 条；ADR 已记录来源与范围，持续维护） |
 | 模式移植走样（形似神不似） | 中 | 每个 DSH 模式落地必须带 ADR 记录「原文位置→落地差异」，已建立该流程 |
 
 **工作量估算（Route A 剩余三项）**：① Host 围栏 ~0.5 天；② 世代发布 ~0.5 天；③ spill 备案 ~0（只写 ADR 不实现）。合计约 1 天，全部带测试。

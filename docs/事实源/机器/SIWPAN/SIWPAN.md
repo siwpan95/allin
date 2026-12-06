@@ -45,7 +45,7 @@ epos` **75** 目录 / 含 `.git` **74** / 含 `origin` **74**；远端 **85** �
 > 属「各机检出集不同」，不是治理缺陷。）
 > **留痕** [交接卷 2026-11](../../../记录/交接/2026-11.md) §一百九十（归档入口清理与历史保全的自留痕）
 > **时点** 2026-11-23（**@`SIWPAN` 仓根迁入发布区** —— 全哥指令「将 /allin 转入 /repos」：
-> 本仓由 `<工作区>/allin` 迁至 `D:\projects\repos\allin`，与 142 个被管仓同住发布区。
+> 本仓由 `<工作区>/allin` 迁至 `<REPOS_ROOT>\allin`，与 142 个被管仓同住发布区。
 > 搬迁连带修好五处只认同级布局的发布区推导：Python 侧 `g17_registry.repos_root`、
 > `tools/license_matrix.py`、`tools/repo_hygiene.py`、`scripts/run_all_gates.sh:detect_repos_root`，
 > JS 侧 `@allin/core`、console shell、MCP 白名单；判据一律为「父目录名是 `repos` 则取父目录」。
@@ -62,12 +62,12 @@ epos` **75** 目录 / 含 `.git` **74** / 含 `origin` **74**；远端 **85** �
 > 落点（a3 上传时交互输入未存）。`D:\projects\pypi.txt` 内两条 token 处置：有效
 > token 收进 `~/.dsvault/` 条目 `pypi_upload`（回程字节级一致；密文 `pypi-` 前缀
 > 检索零明文痕迹），明文文件已删（回收站）；另一条上传实测 403，判废未收编。
-> 全部走 `deepseek_vault.py` CLI（cryptography 依赖在 `E:\Python314`，`.venv` 无）。）
+> 全部走 `deepseek_vault.py` CLI（cryptography 依赖在 `<TOOLS>/Python314`，`.venv` 无）。）
 > **留痕** [交接卷 2026-11](../../../记录/交接/2026-11.md) §一百四十三（a4 发版与凭据收编的自留痕）
 > **时点** 2026-11-06（**@`SIWPAN` 分区文件夹化** —— 结构治理：本文件由 `机器/SIWPAN.md`
 > 迁入 `机器/SIWPAN/SIWPAN.md`（一机一目录，参照业界「一机一档」惯例；收敛口径见
 > [`机器分区索引.md`](../../机器分区索引.md) §7 布局沿革）。本文件夹
-> `D:\projects\repos\allin\docs\事实源\机器\SIWPAN` 现已存在；文件夹内新增 `附属/`（2026-11-28 订正：发布区统一迁 `D:\projects\repos\`，旧址随之废止——govrule g20-facts 实测抓出）
+> `<REPOS_ROOT>\allin\docs\事实源\机器\SIWPAN` 现已存在；文件夹内新增 `附属/`（2026-11-28 订正：发布区统一迁 `<REPOS_ROOT>\`，旧址随之废止——govrule g20-facts 实测抓出）
 > （一次性产物随档保管区），收编仓根 `siwpan旧机配置汇总.html`；
 > g20 门禁与 verify_facts 已同步升级为双形态收集（顶层与文件夹并存为合法过渡态）。）
 > **留痕** [交接卷 2026-11](../../../记录/交接/2026-11.md) §一百三十八（本轮文件夹化与 D16/D17 判据新增的自留痕）
@@ -94,7 +94,7 @@ epos` **75** 目录 / 含 `.git` **74** / 含 `origin` **74**；远端 **85** �
 >   仅存在于那条不可改写的提交信息里）。引用 SIWPAN 分区完成度时以本文件与
 >   `docs/记录/记忆/2026-10.md` 2026-10-30 17:40 取代条为准。
 > **时点** 2026-10-30（**@`SIWPAN` 实测登记**（上午）：凭据审计遗留逐条核对本机归属 ——
->   `C:\Users\psw`、`D:\deepseek-harness`、`.dsvault` 均不存在；`remote.origin.pushurl` = **0** 条。）
+>   `<HOME>`、`D:\deepseek-harness`、`.dsvault` 均不存在；`remote.origin.pushurl` = **0** 条。）
 > **时点** 2026-10-29（**@`SIWPAN` 实测登记** —— 该机与 `DESKTOP-KQABATS` 名对不上，按
 >   `机器分区索引.md` §3 纪律第 4 条**先求证后定性**：用户确认 = **第三台机器，且曾改名（现名 `SIWPAN`）**。）
 > **观测工具** `allin-governance facts measure`（`Get-Volume` / `Get-Disk` / `Get-Command` / `git config`）、
@@ -112,13 +112,13 @@ epos` **75** 目录 / 含 `.git` **74** / 含 `origin` **74**；远端 **85** �
 | --- | --- | --- |
 | **主机名** | **`SIWPAN`** | `Win32_ComputerSystem.Name`（该机 `$env:COMPUTERNAME` = `SIWPAN`，非空） |
 | hostname 大小写 | `hostname` 命令输出**小写** `siwpan` | 与 `Win32_ComputerSystem.Name` 的 `SIWPAN` 是**同一台**（Windows 主机名大小写不敏感），勿当两台 |
-| 用户目录 | `C:\Users\13122` | `$env:USERNAME` = `13122` |
+| 用户目录 | `<HOME>` | `$env:USERNAME` = `13122` |
 | CPU | Intel Core **i7-9750H** @ 2.60GHz | `Win32_Processor`（2026-10-29 实测，本轮未复测） |
 | 内存 | **31.9 GB** | `Win32_ComputerSystem.TotalPhysicalMemory`（2026-10-29 实测） |
 | 系统 | **Windows 11 专业版**，10.0.**26100**（build 26100） | `Win32_OperatingSystem`（measure.py 复测一致） |
 | 物理盘 | **1 块**：`M.2 SSD 1TB`（SATA，932 GB）——三卷同盘分区 | `Get-Disk`（measure.py） |
-| 本仓仓根 | **`D:\projects\repos\allin`** | `git rev-parse --show-toplevel`（2026-11-23 迁入发布区） |
-| 发布区 | **`D:\projects\repos`** | 本仓所在目录（仓根在**发布区内**，不再与发布区同级） |
+| 本仓仓根 | **`<REPOS_ROOT>\allin`** | `git rev-parse --show-toplevel`（2026-11-23 迁入发布区） |
+| 发布区 | **`<REPOS_ROOT>`** | 本仓所在目录（仓根在**发布区内**，不再与发布区同级） |
 
 ## 2. 盘位（2026-10-30 实测）
 
@@ -126,29 +126,29 @@ epos` **75** 目录 / 含 `.git` **74** / 含 `origin` **74**；远端 **85** �
 | --- | --- | --- | --- | --- | --- |
 | `C:` | `system` | NTFS | 118 | 41 | 系统盘 |
 | `D:` | `dalang` | NTFS | 405 | 326 | **工作区盘**（仓根 + 发布区） |
-| `E:` | `erlang` | NTFS | 407 | 389 | 数据盘（主 Python `E:\Python314` 在此） |
+| `E:` | `erlang` | NTFS | 407 | 389 | 数据盘（主 Python `<TOOLS>/Python314` 在此） |
 
 - **仅 C / D / E 三卷，无 F: / G:**（2026-10-29 与 10-30 两轮实测一致）。
-- `C:\Users\psw` **现已不存在**（8RSV60V 侧的用户目录，本机从未有）。
+- `<HOME>` **现已不存在**（8RSV60V 侧的用户目录，本机从未有）。
 - `D:\deepseek-harness` **已不存在**（8RSV60V 侧的 DSH 现役 checkout；本机无 DSH 检出）。
 
 ## 3. 工作区落点（2026-10-30 实测）
 
 | 落点 | 内容 |
 | --- | --- |
-| `D:\projects\repos\allin` | **本仓**（治理仓，`origin` = `https://gitee.com/siwpan/allin.git`；2026-11-23 起住在发布区内） |
-| `D:\projects\repos` | **发布区**（Gitee 仓的本地检出，**全量检出**，含本仓；仓数见 §4） |
+| `<REPOS_ROOT>\allin` | **本仓**（治理仓，`origin` = `https://gitee.com/siwpan/allin.git`；2026-11-23 起住在发布区内） |
+| `<REPOS_ROOT>` | **发布区**（Gitee 仓的本地检出，**全量检出**，含本仓；仓数见 §4） |
 
-- 便携工具链：`C:\Users\13122\.workbuddy\binaries\`（Node / Python / 等，随 WorkBuddy）；
+- 便携工具链：`<HOME>\.workbuddy\binaries\`（Node / Python / 等，随 WorkBuddy）；
   git 走 WorkBuddy vendor 的 PortableGit（见 §5）。
-- WorkBuddy 会话工作区按日期目录管理（`C:\Users\13122\WorkBuddy\<日期时间>\`）。
+- WorkBuddy 会话工作区按日期目录管理（`<HOME>\WorkBuddy\<日期时间>\`）。
 
 ## 4. 仓数口径（2026-12-01 复测；**9 个收敛仓已移出发布区**）
 
 | 项 | 值 | 依据 |
 | --- | --- | --- |
 | **远端仓总数**（Gitee `siwpan`） | **70** | `tools/build_portfolio.py` API 实测（2026-12-01：公开 70 / 私有 0）。两次下降：11-24 冻结子项并合集（143→85）、12-01 再并入 4 个合集（79→70）；跨机共识值唯一登记处见 [`../机器分区索引.md`](../../机器分区索引.md) §5 |
-| **本机发布区目录数** | **70** | `D:\projects\repos` **70** 个目录（含本仓 `allin`；2026-12-01 把 9 个收敛仓移出到 `D:\projects\_repos_frozen_backup_2026-12-01\` 后实测） |
+| **本机发布区目录数** | **70** | `<REPOS_ROOT>` **70** 个目录（含本仓 `allin`；2026-12-01 把 9 个收敛仓移出到 `D:\projects\_repos_frozen_backup_2026-12-01\` 后实测） |
 | 含 `.git` | **70 / 70** | 逐目录实测（2026-12-01：无「非 git 目录」——此前记的 `out` 已不存在） |
 | 含 `origin` | **70 / 70** | 逐仓 `git remote get-url origin`（2026-12-01 实测） |
 | 本机 `.git` 总数 | **70** | 全部位于发布区内（本仓已计入）；备份区那 9 个另带 `.git`，不计入发布区 |
@@ -174,22 +174,22 @@ epos` **75** 目录 / 含 `.git` **74** / 含 `origin` **74**；远端 **85** �
 
 | 工具 | 现值 | 备注 |
 | --- | --- | --- |
-| Python | **`E:\Python314\python.exe` → 3.13.14（有 tkinter，Tk 8.6）** | **本机主 Python**，唯一带 tkinter 的；仓内 `.venv`（ 3.12.13）优先，其余走 PATH 便携解释器 |
-| Node | `C:\Users\13122\.workbuddy\binaries\node\versions\22.22.2-6\node.exe`（v22.22.2） | WorkBuddy 便携工具链 |
+| Python | **`<TOOLS>/Python314\python.exe` → 3.13.14（有 tkinter，Tk 8.6）** | **本机主 Python**，唯一带 tkinter 的；仓内 `.venv`（ 3.12.13）优先，其余走 PATH 便携解释器 |
+| Node | `<HOME>\.workbuddy\binaries\node\versions\22.22.2-6\node.exe`（v22.22.2） | WorkBuddy 便携工具链 |
 | npm | 同目录（10.9.7） | 与 node 同版本目录 |
-| git | `C:\Users\13122\AppData\Local\Programs\WorkBuddy\resources\vendor\PortableGit\mingw64\bin\git.EXE`（**2.55.0.windows.3**） | WorkBuddy vendor 版**在 PATH**（与 KQABATS 的「系统安装版在 PATH」不同） |
+| git | `<HOME>\AppData\Local\Programs\WorkBuddy\resources\vendor\PortableGit\mingw64\bin\git.EXE`（**2.55.0.windows.3**） | WorkBuddy vendor 版**在 PATH**（与 KQABATS 的「系统安装版在 PATH」不同） |
 | pwsh | **`C:\Program Files\PowerShell\7\pwsh.exe`（7.6.6）** | 在 PATH；`powershell` = 系统 Windows PowerShell 5.1 |
-| `.venv` | 本仓 `D:\projects\repos\allin\.venv` **存在**（CPython **3.12.13**，uv 建，含 PyYAML / pytest / bandit 等） | 2026-11-23 搬迁时重建 —— 旧 venv 的 console_scripts 内嵌旧绝对路径，移动后全失效；`run_all_gates.sh` 的仓内 `.venv` 优先策略从此真正生效 |
+| `.venv` | 本仓 `<REPOS_ROOT>\allin\.venv` **存在**（CPython **3.12.13**，uv 建，含 PyYAML / pytest / bandit 等） | 2026-11-23 搬迁时重建 —— 旧 venv 的 console_scripts 内嵌旧绝对路径，移动后全失效；`run_all_gates.sh` 的仓内 `.venv` 优先策略从此真正生效 |
 
 ### 5.1 Python 解释器清单（2026-10-30 实测；选型前先测 `import tkinter`）
 
 | 解释器 | 版本 | tkinter | 定位 |
 | --- | --- | --- | --- |
-| `E:\Python314\python.exe` | **3.13.14** | **有**（Tk 8.6） | ✅ **本机主 Python**（唯一带 tkinter 的；`E:\Python314` 现存） |
-| `C:\Users\13122\.workbuddy\binaries\python\versions\3.13.12\python.exe` | 3.13.14 | **无** | WorkBuddy 便携工具链（**精简构建**）；路径里的 `3.13.12` 是**目录名**，判版本一律 `python -V` |
-| `C:\Users\13122\AppData\Local\Microsoft\WindowsApps\python.exe` | —— | —— | ⚠ **Microsoft Store 占位符**（存在），执行即报「Python was not found」—— **不是解释器**，脚本里别误选 |
+| `<TOOLS>/Python314\python.exe` | **3.13.14** | **有**（Tk 8.6） | ✅ **本机主 Python**（唯一带 tkinter 的；`<TOOLS>/Python314` 现存） |
+| `<HOME>\.workbuddy\binaries\python\versions\3.13.12\python.exe` | 3.13.14 | **无** | WorkBuddy 便携工具链（**精简构建**）；路径里的 `3.13.12` 是**目录名**，判版本一律 `python -V` |
+| `<HOME>\AppData\Local\Microsoft\WindowsApps\python.exe` | —— | —— | ⚠ **Microsoft Store 占位符**（存在），执行即报「Python was not found」—— **不是解释器**，脚本里别误选 |
 
-- ⚠ **依赖 tkinter 的项目（GUI / repocheck GUI 模式）只能用 `E:\Python314\python.exe`**。
+- ⚠ **依赖 tkinter 的项目（GUI / repocheck GUI 模式）只能用 `<TOOLS>/Python314\python.exe`**。
 - ✅ **`repocheck` CLI 与本仓门禁在便携解释器上可跑**（tkinter 仅 GUI 分支需要）；本轮 19+1 道门禁实测全绿。
 
 ## 6. 跨仓环境变量（2026-10-30 实测）

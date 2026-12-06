@@ -1,4 +1,4 @@
 Win+R
 powershell
-cd G:\platform
+cd <G_DRIVE>/platform
 ./start-platform.bat

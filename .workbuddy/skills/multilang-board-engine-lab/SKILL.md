@@ -7,7 +7,7 @@ agent_created: true
 # 多语言棋类引擎实验场（functional-parity engine lab）
 
 适用场景：把"同一套规则内核 + AI 用 N 种语言各实现一遍，并验证功能对等 + 跑跨语言循环赛"这类工程
-（原型：`G:\repos\lab` 国际象棋 10 语言；围棋版：`G:\repos\weiqi_lab` 六语言）。
+（原型：`<REPOS_ROOT>\lab` 国际象棋 10 语言；围棋版：`<REPOS_ROOT>\weiqi_lab` 六语言）。
 
 ## 1. 交付形态（已被验证的目录范式）
 

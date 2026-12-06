@@ -11,7 +11,7 @@ entry_count: 107  # 章节数，不是工作日
 
 # 月账草稿 · 2026-11
 
-> 来源：`DESKTOP-KQABATS`=`C:\Users\13122\WorkBuddy`
+> 来源：`DESKTOP-KQABATS`=`<HOME>\WorkBuddy`
 > 覆盖 21 天 · 单机月账（不做跨机合并）
 
 ## 逐日

@@ -45,9 +45,9 @@
 
 ```bash
 # PowerShell
-$env:TIER3_WORK   = 'G:\tier3-work'
-$env:TIER3_REPOS  = 'G:\repos'
-$env:TIER3_ARCHIVE = 'G:\archive'
+$env:TIER3_WORK   = '<G_DRIVE>/tier3-work'
+$env:TIER3_REPOS  = '<REPOS_ROOT>'
+$env:TIER3_ARCHIVE = '<G_DRIVE>/archive'
 
 # ① 建分支（幂等：已存在的 archive/<仓> 会跳过并计入「已存在」）
 python tools/tier_archive/mk_archive_branches.py

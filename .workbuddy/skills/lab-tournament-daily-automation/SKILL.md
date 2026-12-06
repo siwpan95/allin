@@ -1,26 +1,26 @@
 ---
 name: lab-tournament-daily-automation
-description: 维护 G:\repos\lab（多语言国际象棋引擎 + tournament 循环赛）的每日自动化：Windows 计划任务 + run_daily.cmd 运行器的搭建、核对与排障；以及在「本地提交 vs 远端」方向判断、U 盘/异机快照同步时的验证闸门。触发词：lab 自动化、tournament 定时任务、LabTournamentDaily、引擎自测、_parity、多语言引擎同步、Tier 2、重复惩罚、评估风格档。
+description: 维护 <REPOS_ROOT>\lab（多语言国际象棋引擎 + tournament 循环赛）的每日自动化：Windows 计划任务 + run_daily.cmd 运行器的搭建、核对与排障；以及在「本地提交 vs 远端」方向判断、U 盘/异机快照同步时的验证闸门。触发词：lab 自动化、tournament 定时任务、LabTournamentDaily、引擎自测、_parity、多语言引擎同步、Tier 2、重复惩罚、评估风格档。
 agent_created: true
 ---
 
 # lab tournament 每日自动化维护
 
-适用仓库：`G:\repos\lab`（远端 `https://gitee.com/siwpan/lab`），里程碑标签 Tier 2-A（重复惩罚）/2-B（时间控制）/2-C（评估风格档）。
+适用仓库：`<REPOS_ROOT>\lab`（远端 `https://gitee.com/siwpan/lab`），里程碑标签 Tier 2-A（重复惩罚）/2-B（时间控制）/2-C（评估风格档）。
 
 ## 1. 现状（2026-10-08 已终止调度）
 
 > **状态：每日调度已于 2026-10-08 终止**（用户指示）。`LabTournamentDaily` 已注销，运行资产全部保留在
-> `C:\Users\psw\.workbuddy\lab_tournament\`。恢复方式：
+> `<HOME>\.workbuddy\lab_tournament\`。恢复方式：
 > ```powershell
-> Register-ScheduledTask -Xml (Get-Content 'C:\Users\psw\.workbuddy\lab_tournament\task_definition_20261008.xml' -Raw) -TaskName 'LabTournamentDaily'
+> Register-ScheduledTask -Xml (Get-Content '<HOME>\.workbuddy\lab_tournament\task_definition_20261008.xml' -Raw) -TaskName 'LabTournamentDaily'
 > ```
 > 终止前运行成果：9/29~10/8 共 10 次运行，0 次 ALIGN FAILED、全部 exitcode=0，战报 11 份。手工跑赛仍需重建驱动（见 §3）。
 
 | 组件 | 路径 / 值 |
 |---|---|
 | 计划任务 | `LabTournamentDaily`（**已于 2026-10-08 注销**），每日 03:00，由 `Register-ScheduledTask` 注册 |
-| 运行器 | `C:\Users\psw\.workbuddy\lab_tournament\run_daily.cmd`（CRLF + 全绝对路径） |
+| 运行器 | `<HOME>\.workbuddy\lab_tournament\run_daily.cmd`（CRLF + 全绝对路径） |
 | 任务定义存档 | 同目录 `task_definition_20261008.xml`（Export-ScheduledTask 全量，可原样恢复） |
 | 日志 | 同目录 `tournament_last_run.log`（5MB 上限，混编码，**grep 加 `-a`**） |
 | 本机工具链覆盖 | `tournament/local.env`（gitignored）钉住 LAB_NODE / LAB_PYTHON 绝对路径 |
@@ -33,7 +33,7 @@ agent_created: true
 ## 2. 本机可用引擎（工具链决定）
 
 - ✅ js / py / rust / cpp / ts（rust 用 cargo、cpp 用 `bash build_engines.sh`、ts 用 `chess-cordis` 内 esbuild 打包 `drivers/ts/out/driver.cjs`）
-- ❌ go（`G:\go` 标准库残缺：`src` 仅 8 项，缺 bufio/fmt → 需重装 Go）
+- ❌ go（`<G_DRIVE>/go` 标准库残缺：`src` 仅 8 项，缺 bufio/fmt → 需重装 Go）
 - ❌ cs / fs / vb / java（缺 .NET 8 SDK 与 JDK 21；`vbnc` 不适用）
 - 引擎清单是**探针制**：起不来的自动剔除并在战报注明，不会出假结果（`tournament/probe.mjs` 可单独探）
 
@@ -41,7 +41,7 @@ agent_created: true
 
 ```bash
 cd /g/repos/lab
-"C:/Users/psw/.workbuddy/binaries/python/versions/3.13.12/python.exe" _parity.py           # 8 语言源码级：97 项核心断言逐字一致 + perft 规范
+"<HOME>/.workbuddy/binaries/python/versions/3.13.12/python.exe" _parity.py           # 8 语言源码级：97 项核心断言逐字一致 + perft 规范
 cd PyChess && python main.py test        # 各自 111 项
 cd ../JsChess && node main.js test
 cd ../RustChess && cargo run --quiet --bin rustchess -- test

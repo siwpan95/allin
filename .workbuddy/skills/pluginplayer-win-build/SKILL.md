@@ -29,9 +29,9 @@ WinLibs 免安装包（**不要**带 llvm 的那种，体积大一倍）：
 # 从 GitHub API 挑资产（tag 形如 15.2.0posix-14.0.0-ucrt-r7）
 curl -s "https://api.github.com/repos/brechtsanders/winlibs_mingw/releases?per_page=100"
 # 下载 winlibs-x86_64-posix-seh-gcc-<ver>-mingw-w64ucrt-<ver>-r<rev>.zip 后：
-7z.exe x winlibs-mingw.zip -oC:\ -y      # 包内顶层就是 mingw64/ → 得到 C:\mingw64\bin\g++.exe
+7z.exe x winlibs-mingw.zip -oC:\ -y      # 包内顶层就是 mingw64/ → 得到 <TOOLS>/mingw64\bin\g++.exe
 ```
-验证：`C:\mingw64\bin\g++.exe --version` 应打印 `x86_64-ucrt-posix-seh`。
+验证：`<TOOLS>/mingw64\bin\g++.exe --version` 应打印 `x86_64-ucrt-posix-seh`。
 
 ## 步骤 2：7-Zip（fetch_deps.py 硬依赖）
 脚本会找 `C:\Program Files\7-Zip\7z.exe` 或 PATH 里的 `7z`。**无需系统安装**——
@@ -46,7 +46,7 @@ export PATH="/c/7zip:$PATH"                # Python 的 shutil.which('7z') 即�
 
 ## 步骤 3：vendor/（四个来源，缺一不可）
 ```bash
-PP_GXX='C:\mingw64\bin\g++.exe'
+PP_GXX='<TOOLS>/mingw64\bin\g++.exe'
 python tools/fetch_deps.py     # → vendor/sdl3（头文件+导入库+运行时 DLL）、vendor/ffmpeg
 ```
 `fetch_deps.py` **两个已知缺陷**，必须手工补：
@@ -73,7 +73,7 @@ pkg = r"_deps\libass\mingw-w64-x86_64-libass-<ver>-any.pkg.tar.zst"
 
 ## 步骤 4：构建
 ```bash
-export PP_GXX='C:\mingw64\bin\g++.exe'     # build.py 默认 F:/mingw64/... 多半不存在
+export PP_GXX='<TOOLS>/mingw64\bin\g++.exe'     # build.py 默认 <F_DRIVE>/mingw64/... 多半不存在
 python build.py --release                   # 干净重建 + 插件清单 + 清运行期产物
 ```
 成功口径：`[PASS] 构建成功`、`可发布文件 57 个，合计 144.2 MB`、11 个插件全编译。

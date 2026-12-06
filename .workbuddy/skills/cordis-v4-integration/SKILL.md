@@ -6,7 +6,7 @@ agent_created: true
 
 # Cordis v4.0.0（Python）项目落地
 
-参考实现（本机）：`G:/repos/3dworld/experiments/cordis/`——试点一~三 + 转正全部收口，可直接对照抄：
+参考实现（本机）：`<REPOS_ROOT>/3dworld/experiments/cordis/`——试点一~三 + 转正全部收口，可直接对照抄：
 `tree_boot.py`（配置树引导）、`services/*`（entry 适配层）、`config_boot.py`（headless 验证）、
 两个 `cordis.*.yml`。其他 Cordis 相关项目：image-scraper（多源爬虫）、DeepSeek Harness（dsh）。
 

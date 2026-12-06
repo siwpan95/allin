@@ -28,7 +28,7 @@
 >   周一 09:30 自动化按指令落地：① allin `git pull --ff-only` 快进 `bee52a0 → c35a98f`
 >   （远端仅订正 @`DESKTOP-KQABATS` 月账 3 处交接卷链接层级）；`requirements-dev.txt` 公共核钉值 `2.5.24`
 >   与 `.venv` 已装版本一致，未升级；② `allin-governance ledger draft`（2.5.24）从
->   `C:\Users\13122\WorkBuddy` 聚合 2026-11 会话日报 → `docs/记录/月账草稿/2026-11-30-月账草稿-DESKTOP-KQABATS.md`
+>   `<HOME>\WorkBuddy` 聚合 2026-11 会话日报 → `docs/记录/月账草稿/2026-11-30-月账草稿-DESKTOP-KQABATS.md`
 >   （21 天 / 107 节 / 补记 0 / 时钟可疑 20），登记 `REC-ML-03`（INDEX 记录份数自述 93 → 94、合计 148 → 149，`docs_index` blocking=0）；
 >   ③ 对照 @`DESKTOP-KQABATS` 月账：已入账 13 天、未入账 8 天（草稿有而月账无：11-03/04/05/16/17/18/19/20）；
 >   ④ 草稿与 INDEX 改动**均未提交**，提交推送待用户放行。
@@ -54,7 +54,7 @@
 >   `discover_repos.mjs` 三面对账 local=78 / remote=78 **全零差集**（登记以扫描为准，未手写）；
 >   ③ `ALLIN_ROOT` User 级更新为 `E:\projects\repos\allin`（Machine 级需提权写注册表被拒，旧值残留
 >   无害——Windows 非路径变量 User 级优先于 Machine 级，生效值已正确，待用户提权清理）；
->   ③ 月账草稿机制落地：`allin-governance ledger draft` 从 `C:\Users\13122\WorkBuddy` 聚合
+>   ③ 月账草稿机制落地：`allin-governance ledger draft` 从 `<HOME>\WorkBuddy` 聚合
 >   2026-11 会话日报（20 天 / 106 节，已入账 4 天、未入账 16 天），登记 `REC-ML-02`；
 >   ④ 11-28~29 未提交订正复核后全部有效，随本批提交推送。
 >   **可机检断言**（判据见 `g20-facts`，现场复测 2026-11-29，10 项）：
@@ -75,7 +75,7 @@
 >   `platform/registry/projects/agent.yaml`、prototype-01 归档、`agent.contract.yml`、
 >   `platform/scripts/import_catalog.py` 等，g09 红项 `tools/build_portfolio.py:71` 已随远端修复；
 >   `requirements-dev.txt` 公共核钉值终升 `2.5.6`）；govrule 检出两批
->   （WorkBuddy 会话区 `C:\Users\13122\WorkBuddy\2026-11-27-05-42-02\govrule`）
+>   （WorkBuddy 会话区 `<HOME>\WorkBuddy\2026-11-27-05-42-02\govrule`）
 >   `4f50231 → eadd693 → f940a3c`（新增 `agent_contract.py`、`observed_contract.py`、`runs.py`、
 >   `agent-entrypoint` / `ledger-ownership` / `registry-observed` / `registry-snapshot` 规则与 CI，
 >   tag 至 v0.97.0）。
@@ -292,21 +292,21 @@
 | --- | --- | --- |
 | **主机名** | **`DESKTOP-KQABATS`** | `Win32_ComputerSystem.Name` / `platform.node()` / `hostname` 三者一致 |
 | `$env:COMPUTERNAME` | **非空** = `DESKTOP-KQABATS` | ⚠ **随宿主而异**：WorkBuddy 宿主内非空，当日凌晨在另一类会话内读到**空** ⇒ **不可**用于区分机器，取名仍用 `Win32_ComputerSystem.Name` |
-| 用户目录 | `C:\Users\13122` | `$env:USERNAME` = `13122` |
+| 用户目录 | `<HOME>` | `$env:USERNAME` = `13122` |
 | 厂商 / 主板 | Lecoo / `ADPT1L` | `Win32_BaseBoard` |
 | CPU | 13th Gen Intel Core i5-13420H | `Win32_Processor` |
 | 内存 | 15.7 GB | `Win32_ComputerSystem.TotalPhysicalMemory` |
 | 系统 | Microsoft Windows 11 家庭版 中文版 10.0.26300（build 26300） | `Win32_OperatingSystem`（measure.py 一致） |
 | 物理盘 | 1 块 NVMe `TWSC TSC3AN1T0-F6Q10S`（954 GB）+ 2 个 USB 读不到容量 | `Get-Disk`（measure.py） |
 | 本仓仓根 | **`E:\projects\repos\allin`**（原 `E:\projects\allin`，2026-11-25 迁入发布区） | `git rev-parse --show-toplevel` |
-| **受管凭据库** | `C:\Users\13122\.dsvault\vault.enc`（**DPAPI CurrentUser 信封加密**，密文与本用户+本机绑定；工具 `~/.dsvault/dsvault.py`；**明文零落盘**，取用走子进程 stdout、退出即清） | `dsvault.py list` / `selftest` |
+| **受管凭据库** | `<HOME>\.dsvault\vault.enc`（**DPAPI CurrentUser 信封加密**，密文与本用户+本机绑定；工具 `~/.dsvault/dsvault.py`；**明文零落盘**，取用走子进程 stdout、退出即清） | `dsvault.py list` / `selftest` |
 | 发布区 | `E:\projects\repos` | 与仓根同级 |
 
 ## 2. 盘位（布局 2026-10-30 实测；可用空间 2026-11-09 16:55 复测）
 
 | 盘 | 卷标 | 文件系统 | 容量 GB | 可用 GB | 角色 |
 | --- | --- | --- | --- | --- | --- |
-| `C:` | （无） | NTFS | 200 | 101 | 系统盘；`C:\Users\13122` 家目录（含 `.workbuddy` 便携工具链） |
+| `C:` | （无） | NTFS | 200 | 101 | 系统盘；`<HOME>` 家目录（含 `.workbuddy` 便携工具链） |
 | `D:` | 本地磁盘 | NTFS | 377 | **246**（原 247） | **工具与数据盘**：Python / node / musickit / 各工具现役落点 |
 | `E:` | 本地磁盘 | NTFS | 377 | **308**（原 312） | **工作区 / 项目盘** |
 
@@ -337,7 +337,7 @@
 | `D:\node` | 独立 node 安装（`node.exe` + `corepack` + `node_modules`） |
 | `D:\deep seek` / `D:\leidian` / `D:\sdm` / `D:\VLC` | 各类工具现役落点 |
 
-### 3.2 便携工具链（`C:\Users\13122\.workbuddy\binaries\`）
+### 3.2 便携工具链（`<HOME>\.workbuddy\binaries\`）
 
 | 组件 | 落点 |
 | --- | --- |
@@ -372,7 +372,7 @@
 | 工具 | 现值 | 备注 |
 | --- | --- | --- |
 | Python | **`D:\Python314\python.exe` → 3.14.7**（**有 tkinter，Tk 9.0**） | 本机唯一带 tkinter 的解释器；清单见 §5.1 |
-| Node | `C:\Users\13122\.workbuddy\binaries\node\versions\22.22.2-6\node.exe`（v22.22.2） | 便携工具链 |
+| Node | `<HOME>\.workbuddy\binaries\node\versions\22.22.2-6\node.exe`（v22.22.2） | 便携工具链 |
 | npm | 同目录（**10.9.7**） | 与 node 同版本目录 |
 | git | **PATH 上有两份**：WorkBuddy vendor `…\resources\vendor\PortableGit\mingw64\bin\git.EXE`（2.55.0.windows.3，**Python 等子进程解析到此**）与系统安装版 `C:\Program Files\Git\cmd\git.exe`（**PowerShell 会话解析到此**） | ⚠ **解析到哪一份取决于调用进程**；`git --version` 两处分别报 2.55.0.windows.3 / 2.55.0.windows.5 |
 | pwsh | **不在 PATH** | 本机无 PowerShell 7；`powershell` = 系统 Windows PowerShell 5.1 |
@@ -382,9 +382,9 @@
 | 解释器 | 版本 | tkinter | 定位 |
 | --- | --- | --- | --- |
 | `D:\Python314\python.exe` | **3.14.7** | **有**（Tk 9.0） | ✅ **本机主 Python**（唯一带 tkinter 的） |
-| `C:\Users\13122\.workbuddy\binaries\python\versions\3.13.12\python.exe` | 3.13.14 | **无** | WorkBuddy 便携工具链（**精简构建**）；路径里的 `3.13.12` 是**目录名**，判版本一律 `python -V` |
+| `<HOME>\.workbuddy\binaries\python\versions\3.13.12\python.exe` | 3.13.14 | **无** | WorkBuddy 便携工具链（**精简构建**）；路径里的 `3.13.12` 是**目录名**，判版本一律 `python -V` |
 | `E:\projects\repos\allin\.venv\Scripts\python.exe` | 3.13.14 | **无** | **本仓门禁套件实际使用的解释器**（`scripts/run_all_gates.sh` 钉死它；原 `E:\projects\allin\.venv`，随 2026-11-25 迁入） |
-| `C:\Users\13122\AppData\Local\Microsoft\WindowsApps\python.exe` | —— | —— | ⚠ **Microsoft Store 占位符**，执行即报「Python was not found」—— **不是解释器**，脚本里别误选 |
+| `<HOME>\AppData\Local\Microsoft\WindowsApps\python.exe` | —— | —— | ⚠ **Microsoft Store 占位符**，执行即报「Python was not found」—— **不是解释器**，脚本里别误选 |
 
 - ⚠ **本机没有"随便哪个都行"的余地**：唯一带 tkinter 的是 `D:\Python314\python.exe`（3.14.7）；
   便携 3.13.14 与仓内 `.venv` **都无 tkinter**。
@@ -402,7 +402,7 @@
 | `RIME_SRC` | **未设置**，本机**无落点** | 扫 `D:\`、`E:\` 与常见 RIME 路径（`AppData\Roaming\RIME` 等）均无 rime-ice |
 | `GITEE_TOKEN` | **未设置** | `gitee_release.py` 走 `~/.git-credentials` 首段 hex 的 `--token-file` 口径 |
 
-- ⚠ **与 `DESKTOP-8RSV60V` 侧的记载不同**：那台记「`KONTAKT_TRANSCODE_ROOT` 由 `G:\repos\musickit`
+- ⚠ **与 `DESKTOP-8RSV60V` 侧的记载不同**：那台记「`KONTAKT_TRANSCODE_ROOT` 由 `<REPOS_ROOT>\musickit`
   的 3 个脚本各读一次」，而本机这份检出**没有该读取**。成因是**两机检出不同步** ——
   本机 `D:\musickit` HEAD = `605efc4`（**2026-08-21**），三个脚本最后改动 2026-08-20；那台更新。
   ⇒ **该变量属那台机器的现状，不适用本机**。
@@ -439,8 +439,8 @@
 | 系统 | 家庭版 26300 | 专业版 26300 | 专业版 26100 |
 | 工作区盘 | `E:` | `G:` | `D:` |
 | 发布区规模 | **137（全量检出）**（原 23（部分检出），2026-11-08 拉齐） | 137 | **137（全量检出）** |
-| git 在 PATH | WorkBuddy vendor PortableGit **与**系统安装版**两份并存** | `G:\Git\cmd\git.exe` | WorkBuddy vendor PortableGit |
-| pwsh | **不在 PATH** | `G:\powershell\7` 在 PATH | `C:\Program Files\PowerShell\7` 在 PATH |
+| git 在 PATH | WorkBuddy vendor PortableGit **与**系统安装版**两份并存** | `<G_DRIVE>/Git\cmd\git.exe` | WorkBuddy vendor PortableGit |
+| pwsh | **不在 PATH** | `<G_DRIVE>/powershell\7` 在 PATH | `C:\Program Files\PowerShell\7` 在 PATH |
 
 > **关系定性（用户 2026-10-29 求证）**：三台**并存**；`SIWPAN` 曾改名（现名 `SIWPAN`）。
 > **本机与 `DESKTOP-8RSV60V` 的软件布局同构、盘符映射不同**（那台工作区 G: + 数据 D: + 依赖 F:，

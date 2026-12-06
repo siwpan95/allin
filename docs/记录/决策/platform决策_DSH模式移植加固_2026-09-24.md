@@ -11,7 +11,7 @@
 
 全库评估发现三类结构性弱点：
 1. **规模脱节**：registry 实有 105 个 platform.yaml，README/spec 写 95、api.test 硬断言 95 → `npm test` 红灯；收编新项目忘同步测试与文档。
-2. **强绑定本机**：`G:\platform`（launch/bat/iss）、`G:\allin\...\ports.yaml`（registry）、`G:\repos\an-engine`（portal）、`F:\Python314`（harness/ensure-mirror）——环境变量预留（PLATFORM_ROOT 等）只覆盖一半，任何新机器 `npm run check` 必挂。
+2. **强绑定本机**：`<G_DRIVE>/platform`（launch/bat/iss）、`<G_DRIVE>/allin\...\ports.yaml`（registry）、`<REPOS_ROOT>\an-engine`（portal）、`<F_DRIVE>/Python314`（harness/ensure-mirror）——环境变量预留（PLATFORM_ROOT 等）只覆盖一半，任何新机器 `npm run check` 必挂。
 3. **并发/可靠性隐患**：running.json 非原子读写（崩溃可清空整表）；stopEntry 用 spawnSync+Atomics.wait 阻塞门户事件循环最长 17s；gitee 网络故障被静默当成「无更新」；tasks.log / divergence-events.jsonl 无限增长；浅克隆下回滚旧提交可能不在对象库。
 
 ## Decision
