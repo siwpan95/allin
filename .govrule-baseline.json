@@ -1,13 +1,12 @@
-# written: 2026-12-06T08:10:13+08:00 commit: none reason: 路径占位符化第一批后（g01 warn 946→252）
-# keys: 257
+# written: 2026-12-06T08:11:37+08:00 commit: none reason: 占位符第一批 + 口径文档自清后（g01 946→~250）
+# keys: 256
 g01.dead-root|.workbuddy/skills/dsh-deploy-repair/SKILL.md|27
 g01.dead-root|.workbuddy/skills/pluginplayer-win-build/SKILL.md|107
 g01.dead-root|.workbuddy/skills/pluginplayer-win-build/SKILL.md|205
 g01.dead-root|deploy/dolt/README.md|46
 g01.dead-root|docs/INDEX.md|370
 g01.dead-root|docs/INDEX.md|372
-g01.dead-root|docs/事实源/口径-路径占位符.md|24
-g01.dead-root|docs/事实源/口径-路径占位符.md|26
+g01.dead-root|docs/事实源/口径-路径占位符.md|25
 g01.dead-root|docs/事实源/机器/DESKTOP-8RSV60V/DESKTOP-8RSV60V.md|352
 g01.dead-root|docs/事实源/机器/DESKTOP-8RSV60V/DESKTOP-8RSV60V.md|542
 g01.dead-root|docs/事实源/机器/DESKTOP-8RSV60V/DESKTOP-8RSV60V.md|543
