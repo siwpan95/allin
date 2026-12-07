@@ -335,12 +335,9 @@ def judge(commits: list[dict], machines: list[str], effective_from: str,
         out["requiring"] += 1
         touched_names = sorted(touched)
         bad_unknown = [d for d in declared if d not in known]
-        if bad_unknown:
-            out["unknown"].append({
-                "sha": commit["sha"], "date": commit["date"], "declared": bad_unknown,
-                "known": machines,
-            })
-            out["blocking"] += 1
+        # 通道 (b) 豁免先于一切判红：MISSING / CROSS / UNKNOWN-MACHINE 三态统一
+        # 由台账覆盖（2026-12-07 修复：原顺序 unknown 先计 blocking 再豁免 continue，
+        # 台账命中的提交被双重计数 —— 实测 629f7a3e/ba0041bc 豁免命中仍红）。
         ledger_hit = next((key for key in exemptions if commit["sha"].startswith(key)), None)
         if ledger_hit is not None:
             rule = exemptions[ledger_hit]

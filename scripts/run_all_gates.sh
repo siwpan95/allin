@@ -553,7 +553,7 @@ run "$PY" tools/gate/check_machine_ledger.py --root "$ROOT" --selfcheck
 # 追溯等于让判据一落地就常红（D18/D19 同一先例：只判生效之后，不逼迫改写历史）。
 # 窗口内零提交时打印显式 SKIP（scanned 0 + exit 0 而无 SKIP = 盲门，由 ⑩ 抓）；
 # 另有过期守卫：cutoff 过 45 天仍零提交 ⇒ exit 2（配错或被整体绕过，不能长期静默）。
-run "$PY" tools/gate/check_machine_trailer.py
+run "$PY" tools/gate/check_machine_trailer.py --exceptions tools/gate/governance/exceptions.yml
 # 判据自身回归：14 例负对照（含"拼错机名必须红""中文路径必须命中分区"
 # "out-of-window 不得判绿判红"）+ 变异探针（摘掉判红逻辑后自检必须变红）。
 # 门禁写了不跑 = 没有门禁（第六例）。

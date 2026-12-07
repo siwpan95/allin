@@ -74,6 +74,23 @@ LEGACY_TAGS = {
     "release-v1.0.7": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
     "release-v1.0.8": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
     "release-v1.0.9": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
+    # 2026-12-07 治理批次（逐一核实：13 笔均轻量、远端无 ^{} 解引用=已推送、
+    # 指向 commit 在 origin/master 主线、BOM 绑定全 ok；与 1.0.4–1.0.9 同构）。
+    # 铁律 70 禁止删后重建，按历史遗留保留；发布 tag 判据上线（2026-12-02）后
+    # v1.0.30 起必须 annotated。
+    "release-v1.0.17": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
+    "release-v1.0.18": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
+    "release-v1.0.19": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
+    "release-v1.0.20": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
+    "release-v1.0.21": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
+    "release-v1.0.22": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
+    "release-v1.0.23": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
+    "release-v1.0.24": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
+    "release-v1.0.25": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
+    "release-v1.0.26": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
+    "release-v1.0.27": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
+    "release-v1.0.28": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
+    "release-v1.0.29": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
 }
 
 #: 迟于这个日期的 tag，其指向的 commit 必须在 origin/master 上。

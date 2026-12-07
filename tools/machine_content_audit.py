@@ -96,6 +96,19 @@ EXEMPT = (
     # facts/materials.json 是 docs 的**物料主数据派生视图**：title 抄自各机文档标题，
     # 机器名出现在索引里属设计（它指向的是「那份文档」，不是「那台机器的事实」）。
     "facts/materials.json",
+    # pkm.entry.yml 的 `owner:` 是 pkm/entry/v0 联邦 schema 的**功能性属主字段**
+    # （联邦视图按它路由到权威仓）——机器名在这里是数据值，不是特化事实
+    # （同 deploy/netbox 设备记录名先例：改了反而破坏语义）。2026-12-07 治理批次核实。
+    "pkm.entry.yml",
+    # .govrule-baseline.json 是门禁基线棘轮的**冻结键文件**：键引用历史门禁输出的
+    # 原始行（含当月月账草稿路径），机器名是证据本体，改写会破坏棘轮对账
+    # （性质同 SPEC-005 §11 修订记录表先例：append 证据，机器名=当事机标注）。
+    # 2026-12-07 治理批次核实（24 处命中全部属此类）。
+    ".govrule-baseline.json",
+    # tools/gate/governance/exceptions.yml 是 D2.4(b) 例外台账（被核准的证据，B 类）：
+    # 每条豁免的 reason/compensating 必然点名当事机器（否则台账失去指认能力）。
+    # 性质同 .govrule-baseline.json 与 git log。2026-12-07 治理批次核实。
+    "tools/gate/governance/exceptions.yml",
 )
 
 #: 行内「路径引用」形态（不算特化内容）：`机器/SIWPAN/...`、`(docs/...)`、别名路径等。
