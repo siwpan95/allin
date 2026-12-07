@@ -274,7 +274,7 @@ D14 刻意排除 `记录/` 不同：字节损坏不分活文档与历史证据�
 4. **采集不是事实**：采集流水的原始值未经人工裁决不得覆盖现值（同包内 `_facts/README.md` 口径）。
 5. **生成物有 marker**：Markdown 生成区用 `<!-- FACTS-GENERATED:START sha256:… -->` 包裹，
    `facts render --check` 漂移即红；人工叙述留在 marker 外，不被覆盖。生成物未启用时
-   门禁须**显式 SKIPPED 并计数**，不得冒充通过（未做项见 `记录/交接/2026-11.md` §一百四十六）。
+   门禁须**显式 SKIPPED 并计数**，不得冒充通过（未做项见 `记录/交接/2026-11.md` 第一百四十六节）。
 6. **判据只有一份**：解析 / 校验 / 哈希只在包内 `_facts/cli.py` 实现，门禁与下游适配器一律 import 复用。
 
 **承载体**：`scripts/run_all_gates.sh` 中的 `cli.py validate` / `facts_parity.py` / `offline-check`

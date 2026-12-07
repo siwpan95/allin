@@ -93,7 +93,7 @@ $PY $SKILL --token "<HEX>" --repo "$REPO" --name myproj attach  --tag v1.0.0 --f
 
 > ⚠ **`--repo` 的默认值是 cwd，不是本工具所在仓根（2026-10-06 修订）**。
 > 修订前默认值取的是**工具自身仓根**（`/allin`），于是照抄旧版示例（`--name myproj remote`，不带 `--repo`）
-> 会把 **`/allin` 的 origin 改写成 `siwpan/myproj`** —— 当日实测踩到（`记录/交接/2026-10.md` §一百）。
+> 会把 **`/allin` 的 origin 改写成 `siwpan/myproj`** —— 当日实测踩到（`记录/交接/2026-10.md` 第一百节）。
 > 现在：① 不给 `--repo` ⇒ 取 **cwd**；② 有本地副作用的子命令（`remote` / `release` / `attach` / `upload`）
 > **必须**能解析出 git 工作树，解析不到即**退出码 2**（不再静默作用于别的仓）；
 > ③ `selfcheck` 子命令断言这套解析的取值与两个方向（默认取 cwd / 显式胜出 / 非仓目录响亮失败 /
@@ -262,4 +262,4 @@ git ls-remote origin "refs/heads/$(git rev-parse --abbrev-ref HEAD)"
 | --- | --- | --- | --- |
 | 2026-09-25 | v1.0 | 首版：本地推送 runbook，含「绕过确认」9 手段、三层验收、平台坑表、落点复核 | 从外部整理借鉴并逐条实测本地化（`SPEC-003 §借用外部文档的落点纪律`） |
 | 2026-09-28 | v1.0.1 | 头部补齐 `承载体` / `引用格式` 字段与 `docs/` 中文真身路径 | 文档枢纽大修（`SPEC-005`） |
-| 2026-10-06 | v1.1 | **§2 示例全部补 `--repo "$REPO"` 并加警告**；`承载体` 增加 `gitee_release.py selfcheck` | 当日事故：未带 `--repo` 跑 `remote` 把 `/allin` 的 origin 改写成目标仓（`记录/交接/2026-10.md` §一百）；工具侧默认值已同时改为 cwd + 有副作用子命令强制工作树（`gitee_release.py` 自检 6/6） |
+| 2026-10-06 | v1.1 | **§2 示例全部补 `--repo "$REPO"` 并加警告**；`承载体` 增加 `gitee_release.py selfcheck` | 当日事故：未带 `--repo` 跑 `remote` 把 `/allin` 的 origin 改写成目标仓（`记录/交接/2026-10.md` 第一百节）；工具侧默认值已同时改为 cwd + 有副作用子命令强制工作树（`gitee_release.py` 自检 6/6） |

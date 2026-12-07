@@ -123,22 +123,22 @@
 >   主 Python `D:\Python314\python.exe` **现存**；`D:\musickit` **现存**；
 >   `D:\private-radio-stations` **现存**；`E:\projects\reference` **现存**；
 >   `E:\projects\_governance` **现存**；`E:\projects\foolproof-operation-master` **现存**。）
-> **留痕** [交接卷 2026-11](../../../记录/交接/2026-11.md) §二百三十七（@`DESKTOP-KQABATS` 双仓迁入发布区 · 自留痕）
+> **留痕** [交接卷 2026-11](../../../记录/交接/2026-11.md) 第二百三十七节（@`DESKTOP-KQABATS` 双仓迁入发布区 · 自留痕）
 
 > **时点** 2026-11-24 17:35（**@`DESKTOP-KQABATS` 拉取远端 squash 后对齐 + `py_test_runner` 残留清理 —— 发布区 76** ——
 >   用户指令「拉取远端新增内容，若没有改善，再完成修复推进；删本地仓，记账；提交推送放行」：
 >   远端把 secrets-scan 那批 6 笔 squash 为 `1d15ce4`（含两处夹具修复，g04/g09 红项自愈）；
 >   @`DESKTOP-KQABATS` 本地旧 6 笔以 `backup/pre-squash-20261124` 留档后 `reset --hard` 对齐，无 force push。
 >   g17 仍报 `repos/py_test_runner` 未登记（该仓上游 404 已删、能力已上提 `tools/_shared/pytrunner`）⇒
->   同 [交接卷 2026-11](../../../记录/交接/2026-11.md) §一百九十五 的清理口径（后续批次同理），把残留干净克隆（113 MB、无未提交改动）**移入**既定备份区
+>   同 [交接卷 2026-11](../../../记录/交接/2026-11.md) 第一百九十五节 的清理口径（后续批次同理），把残留干净克隆（113 MB、无未提交改动）**移入**既定备份区
 >   `E:\projects\_repos_frozen_backup_2026-11-24\py_test_runner`（可随时恢复，零数据销毁）。
 >   **可机检断言**（判据见 `g20-facts`，计数口径以最新时点块为准）：
 >   主 Python `D:\Python314\python.exe` **现存**；`D:\musickit` **现存**；
 >   `D:\private-radio-stations` **现存**；`E:\projects\reference` **现存**；
 >   `E:\projects\_governance` **现存**；`E:\projects\foolproof-operation-master` **现存**。）
-> **留痕** [交接卷 2026-11](../../../记录/交接/2026-11.md) §一百九十八（@`DESKTOP-KQABATS` 拉取对齐 + 残留清理 · 自留痕）
+> **留痕** [交接卷 2026-11](../../../记录/交接/2026-11.md) 第一百九十八节（@`DESKTOP-KQABATS` 拉取对齐 + 残留清理 · 自留痕）
 
-> **时点** 2026-11-24 07:55（**@`DESKTOP-KQABATS` 执行用户指令「本地批量清理」—— [交接卷 2026-11](../../../记录/交接/2026-11.md) §一百九十五 的 g17 跨机待决落地 —— 发布区 143 → 77** ——
+> **时点** 2026-11-24 07:55（**@`DESKTOP-KQABATS` 执行用户指令「本地批量清理」—— [交接卷 2026-11](../../../记录/交接/2026-11.md) 第一百九十五节 的 g17 跨机待决落地 —— 发布区 143 → 77** ——
 >   以 g17 精确复算清单为准（66 条 unregistered-repo，与门禁逐一对应）；
 >   移动前预检 **66/66 均有 origin 远端且 HEAD 非空**（历史保全双证：远端 + 归档仓）；
 >   按安全流程**移动到备份区而非删除**：当时 **66 个目录**已计入备份区（计数口径以最新时点块为准）；
@@ -148,7 +148,7 @@
 >   主 Python `D:\Python314\python.exe` **现存**；`D:\musickit` **现存**；
 >   `D:\private-radio-stations` **现存**；`E:\projects\reference` **现存**；
 >   `E:\projects\_governance` **现存**；`E:\projects\foolproof-operation-master` **现存**。）
-> **留痕** [交接卷 2026-11](../../../记录/交接/2026-11.md) §一百九十六（@`DESKTOP-KQABATS` 本地批量清理 · 自留痕）
+> **留痕** [交接卷 2026-11](../../../记录/交接/2026-11.md) 第一百九十六节（@`DESKTOP-KQABATS` 本地批量清理 · 自留痕）
 
 > **时点** 2026-11-24 02:30（**@`DESKTOP-KQABATS` 验证「仓根迁入发布区」在本机布局下的向后兼容性** ——
 >   用户指令「推进 @`DESKTOP-KQABATS` 交接内容」：落实交接卷 §186.7 留给 @`DESKTOP-KQABATS` 的真机验证项。@`DESKTOP-KQABATS` 的 allin 父目录为 `projects`
@@ -162,7 +162,7 @@
 >   主 Python `D:\Python314\python.exe` **现存**；`D:\musickit` **现存**；
 >   `D:\private-radio-stations` **现存**；`E:\projects\reference` **现存**；
 >   `E:\projects\_governance` **现存**；`E:\projects\foolproof-operation-master` **现存**。）
-> **留痕** [交接卷 2026-11](../../../记录/交接/2026-11.md) §一百八十七（@`DESKTOP-KQABATS` 真机验证 · 自留痕）
+> **留痕** [交接卷 2026-11](../../../记录/交接/2026-11.md) 第一百八十七节（@`DESKTOP-KQABATS` 真机验证 · 自留痕）
 
 > **时点** 2026-11-23 18:55（**@`DESKTOP-KQABATS` 新仓 `anatomy3d` 建仓入册（用户指令「按独立项目建仓推进」）—— 发布区 140 → 141** ——
 >   Gitee 新建 `siwpan/anatomy3d`（公开 + MIT，令牌经 wincred 取得，不落盘不回显）；
@@ -192,7 +192,7 @@
 >   主 Python `D:\Python314\python.exe` **现存**；`D:\musickit` **现存**；
 >   `D:\private-radio-stations` **现存**；`E:\projects\reference` **现存**；
 >   `E:\projects\_governance` **现存**；`E:\projects\foolproof-operation-master` **现存**。）
-> **留痕** [交接卷 2026-11](../../../记录/交接/2026-11.md) §一百八十一（@`DESKTOP-KQABATS` 指南复跑 · 计数漂移订正，本机自留痕）
+> **留痕** [交接卷 2026-11](../../../记录/交接/2026-11.md) 第一百八十一节（@`DESKTOP-KQABATS` 指南复跑 · 计数漂移订正，本机自留痕）
 > **时点** 2026-11-09 16:55（**@`DESKTOP-KQABATS` 全量现场复测 · 刷新主机事实文档** ——
 >   用户指令「刷新本机主机事实文档」（@`DESKTOP-KQABATS`）：按 `机器分区索引.md` 的归属纪律
 >   「改事实源前先复测」与头部失效条款，用公共核 facts 采集器（当时的 tools 下 facts 采集脚本，2026-11-25 已随公共核提仓迁出）自动采集
@@ -214,7 +214,7 @@
 >   主 Python `D:\Python314\python.exe` **现存**；`D:\musickit` **现存**；
 >   `D:\private-radio-stations` **现存**；`E:\projects\reference` **现存**；
 >   `E:\projects\_governance` **现存**；`E:\projects\foolproof-operation-master` **现存**。）
-> **留痕** [交接卷 2026-11](../../../记录/交接/2026-11.md) §一百五十（@`DESKTOP-KQABATS` 本机自留痕）
+> **留痕** [交接卷 2026-11](../../../记录/交接/2026-11.md) 第一百五十节（@`DESKTOP-KQABATS` 本机自留痕）
 > **时点** 2026-11-08 19:15（**@`DESKTOP-KQABATS` `calculator` 漂移闭环（用户确认）+ registry 条目删除** ——
 >   用户确认：`E:\projects\repos\calculator` 已移除（由用户自行删除，非异常漂移），上块「成因待用户确认」就此闭环；
 >   registry 条目 `calculator.yaml` 按用户指令删除（注册表 **146 → 145**；该仓本就不在 Gitee 远端，
@@ -224,7 +224,7 @@
 >   主 Python `D:\Python314\python.exe` **现存**；`D:\musickit` **现存**；
 >   `D:\private-radio-stations` **现存**；`E:\projects\reference` **现存**；
 >   `E:\projects\_governance` **现存**。）
-> **留痕** [交接卷 2026-11](../../../记录/交接/2026-11.md) §一百四十五（calculator 漂移闭环 + registry 条目删除，@`DESKTOP-KQABATS` 本机自留痕）
+> **留痕** [交接卷 2026-11](../../../记录/交接/2026-11.md) 第一百四十五节（calculator 漂移闭环 + registry 条目删除，@`DESKTOP-KQABATS` 本机自留痕）
 > **时点** 2026-11-08 18:30（**@`DESKTOP-KQABATS` 发布区全量拉齐（用户指令）+ 事实源订正** ——
 >   用户指令「将 `E:\projects\repos` 缺失项目全部拉齐源码，除 allin；拉取完源码之后利用 `E:\projects\allin` 完成管理与治理；记账后提交推送」：
 >   远端 Gitee 匿名 API 分页实测 **138** 仓（page1=100 / page2=38 / page3=0，含本仓 `allin` 自身）；
@@ -237,7 +237,7 @@
 >   主 Python `D:\Python314\python.exe` **现存**；`D:\musickit` **现存**；
 >   `D:\private-radio-stations` **现存**；`E:\projects\reference` **现存**；
 >   `E:\projects\_governance` **现存**；`E:\projects\foolproof-operation-master` **现存**。）
-> **留痕** [交接卷 2026-11](../../../记录/交接/2026-11.md) §一百四十四（发布区全量拉齐 + 治理收口，@`DESKTOP-KQABATS` 本机自留痕闭合 D17）
+> **留痕** [交接卷 2026-11](../../../记录/交接/2026-11.md) 第一百四十四节（发布区全量拉齐 + 治理收口，@`DESKTOP-KQABATS` 本机自留痕闭合 D17）
 > **时点** 2026-11-06 19:30（**@`DESKTOP-KQABATS` 分区文件夹化** —— 结构治理：本文件由 `机器/DESKTOP-KQABATS.md`
 >   迁入 `机器/DESKTOP-KQABATS/DESKTOP-KQABATS.md`（一机一目录，参照业界「一机一档」惯例；收敛口径见
 >   [`../../事实源/机器分区索引.md`](../../机器分区索引.md) §7 布局沿革）。本文件夹
@@ -251,7 +251,7 @@
 >   主 Python `D:\Python314\python.exe` **现存**；`D:\musickit` **现存**；
 >   `D:\private-radio-stations` **现存**；`E:\projects\reference` **现存**；
 >   `E:\projects\_governance` **现存** —— **7 项断言与 2026-11-03 记值一致，事实未漂移**。）
-> **留痕** [交接卷 2026-11](../../../记录/交接/2026-11.md) §一百三十三（分区文件夹化自迁 + 远端对齐，@`DESKTOP-KQABATS` 本机自留痕闭合 D17）
+> **留痕** [交接卷 2026-11](../../../记录/交接/2026-11.md) 第一百三十三节（分区文件夹化自迁 + 远端对齐，@`DESKTOP-KQABATS` 本机自留痕闭合 D17）
 > **时点** 2026-11-03 05:55（**@`DESKTOP-KQABATS` 跨机待修项自修 + 远端对齐** —— 用户指令「对齐远端，完成交接，完成后提交推送」：
 >   远端 Gitee 匿名 API 分页实测 **138** 仓（page1=100 / page2=38 / page3=0，含本仓 `allin` 自身）；
 >   本机发布区 `E:\projects\repos` **23** 个目录（逐目录 `Test-Path .git` 与 `git remote get-url origin` 全通，与 2026-11-02 记数一致，本轮无增减）；

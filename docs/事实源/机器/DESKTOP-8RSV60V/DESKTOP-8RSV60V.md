@@ -134,7 +134,7 @@
 >   `D:\deepseek-harness` 含 19 个点开头项（`.git` / `.agents` / `.claude` / `.dsh-*` 等）、
 >   `<G_DRIVE>/` 顶层含 `.pnpm-store`。**唯一实质漂移**：`<G_DRIVE>/archive` **43 → 49**，见 §2.2 订正块。
 >   门禁实证：`run_all_gates.sh` ⇒ **exit 0**（20/20 clean）；`docs_index.py` ⇒ **blocking=0**。
->   详见交接卷 `记录/交接/2026-11.md` §一百三十五。）
+>   详见交接卷 `记录/交接/2026-11.md` 第一百三十五节。）
 >
 > **时点** 2026-11-05（**@`DESKTOP-8RSV60V` 本机全量治理对账复测** ——
 >   `<REPOS_ROOT>` **137 个仓（无增减）**：实测 **137 目录 / 137 含 `.git` / 137 含 origin**（逐仓 `git remote get-url origin` 全通）。
