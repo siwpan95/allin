@@ -30,7 +30,7 @@
 >   `D:\private-radio-stations` **现存**；`E:\projects\reference` **现存**；
 >   `E:\projects\_governance` **现存**；`E:\projects\foolproof-operation-master` **现存**；
 >   仓内门禁解释器 `E:\projects\repos\allin\.venv\Scripts\python.exe`（3.13.14）**现存**。）
-> **留痕** 实施流水 [`记录/交接/2026-12.md` §252](../../../记录/交接/2026-12.md)（@`DESKTOP-KQABATS`，无跨机传递项）
+> **留痕** 实施流水 [`纪实-2026-12.md`](纪实-2026-12.md) §252（自交接卷遣返，@`DESKTOP-KQABATS`，无跨机传递项）
 
 > **时点** 2026-11-30 09:50（**@`DESKTOP-KQABATS` 周更月账自动化 + 发布区计数漂移订正 78 → 79** ——
 >   周一 09:30 自动化按指令落地：① allin `git pull --ff-only` 快进 `bee52a0 → c35a98f`
@@ -494,7 +494,7 @@
 
 
 
-> **月账归属（2026-11-25 起）**：本机月账写 `docs/事实源/机器/DESKTOP-KQABATS/月账/YYYY-MM.md`（本机自持，铁律 6）；共有月账 `docs/记录/记忆/` 不再追加本机过程记录。
+> **月账归属（2026-11-25 起）**：本机月账写 `docs/事实源/机器/DESKTOP-KQABATS/月账/YYYY-MM.md`（本机自持，铁律 6）；共有月账 `docs/记录/记忆/` 已于 2026-12-07 解散（内容归位，git 历史可检出）。
 > 约定与理由见 [`机器分区索引.md`](../../机器分区索引.md)「月账与交接的归属」。
 
 *本文件是 DESKTOP-KQABATS 这台的**唯一**事实源。改前先复测，并把旧值以"（原 …）"形式留在同格内。*
