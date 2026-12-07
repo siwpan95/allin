@@ -1,0 +1,26 @@
+id: ai-dacao-write
+name: ai-dacao-write · 网文创作工作区（廓者未名夜等连载正文/设定/素材 + 仓级审校工具链）
+category: content
+version: 1.0.0
+path: repos/ai-dacao-write
+checkout: local
+status: active
+manual: true
+note: >-
+  2026-12-07 补登记（远端新增项目，各机拉取对齐；scan-snapshot b37114835b98783d 对账列
+  needs_manual_review——仓内无可判定启动入口，按需人工路径补）：write 自 ai-dacao 三合一仓
+  拆出为独立仓（2026-12-06 迁移，交接卷 §259 后续；旧远端 siwpan/write 与
+  ai-dacao/packages/write 均已废弃）。廓者未名夜等连载的正文/设定/素材 + 仓级工具链
+  （tools/，Cordis 编排审校与校验流水线，npm run check 错误须 0）。
+  创作工作区 ⇒ category: content；version 1.0.0 取自仓内 package.json，无 git tag。
+  siwpan 投资组合分级 ①核心推进（领域 小说/网文）。
+  launch 为打开目录（创作工作区同旧 write 先例）；verify 用 `git log --oneline -1`
+  （仓级 check 依赖 node_modules + junction 与 pkm:build 前置，重且须环境自愈，不宜作
+  registry verify；git 首词在受控白名单，探仓完好无副作用）。
+launch:
+  command: explorer .
+publish:
+  repo: siwpan98/ai-dacao-write
+  branch: master
+verify:
+  command: git log --oneline -1

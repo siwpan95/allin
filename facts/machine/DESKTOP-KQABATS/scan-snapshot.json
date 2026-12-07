@@ -1,0 +1,2846 @@
+{
+  "generated_at": "2026-12-07T02:04:36.627Z",
+  "owner": "siwpan",
+  "repo_root": "..",
+  "machine": "DESKTOP-KQABATS",
+  "remote": "error: HTTP 404",
+  "machine_fields": [
+    "id",
+    "path",
+    "publish.repo",
+    "publish.branch"
+  ],
+  "human_owned_fields": [
+    "name",
+    "category",
+    "version",
+    "manual",
+    "verify",
+    "gameplay",
+    "note",
+    "status",
+    "order",
+    "port",
+    "stop",
+    "health",
+    "checkout"
+  ],
+  "counts": {
+    "scanned_local_repos": 65,
+    "registered": 65,
+    "unregistered": 0,
+    "entries_audited": 77,
+    "human_owned_entries": 65,
+    "launch_probe_undetectable": 42,
+    "branch_verdicts": 0,
+    "branch_check_applicable": false,
+    "branch_check_skipped_reason": "远端清单不可得 ⇒ 分支判据未运行（SKIP ≠ 通过，不算全绿）",
+    "drift": 0
+  },
+  "coverage": {
+    "local_machine_fields": "65/65 仓（纯本地，不依赖网络）",
+    "human_owned_inventory": "65 仓的人工字段清单已登记",
+    "branch_verdicts": "未运行：远端清单不可得 ⇒ 分支判据未运行（SKIP ≠ 通过，不算全绿）",
+    "note": "远端不可用时本快照仍可用于本机机器字段核对；分支判据缺失不算通过，待远端恢复后重跑 --snapshot 补齐。"
+  },
+  "human_field_counts": {
+    "category": 65,
+    "manual": 60,
+    "name": 65,
+    "note": 39,
+    "version": 65,
+    "verify": 41,
+    "checkout": 5,
+    "status": 13,
+    "port": 3,
+    "gameplay": 14,
+    "health": 1,
+    "stop": 1
+  },
+  "branch_verdicts": [],
+  "drift": [],
+  "rows": [
+    {
+      "name": "3dworld",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "3dworld"
+        ],
+        "path": [
+          "repos/3dworld"
+        ],
+        "publish.repo": [
+          "siwpan/3dworld"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "version"
+      ],
+      "human_values": {
+        "name": "3dworld · pyglet 三维世界引擎",
+        "category": "engine",
+        "version": "2026.10.13",
+        "manual": true,
+        "note": "三维世界引擎（pyglet）；mcclone3d / mirsolo / backroom 等的上游，allin 的 cordis 副本亦源自其 vendor 目录"
+      },
+      "human_values_source": "platform/registry/projects/3dworld.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:28.392Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/3dworld",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "3dworld-demos",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "3dworld-demos"
+        ],
+        "path": [
+          "repos/3dworld-demos"
+        ],
+        "publish.repo": [
+          "siwpan/3dworld-demos"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "3dworld 演示程序集",
+        "category": "engine",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python selfcheck.py"
+        },
+        "note": "3dworld 引擎的演示程序集（48 秒五幕演出 + 冒烟模式）"
+      },
+      "human_values_source": "platform/registry/projects/3dworld-demos.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:28.511Z",
+      "launch_probe": {
+        "command": "python main.py",
+        "basis": "main.py"
+      },
+      "git_remote": "siwpan/3dworld-demos",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "3dworld-globe",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "3dworld-globe"
+        ],
+        "path": [
+          "repos/3dworld-globe"
+        ],
+        "publish.repo": [
+          "siwpan/3dworld-globe"
+        ],
+        "publish.branch": [
+          "main"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "3dworld 交互地球仪",
+        "category": "engine",
+        "version": "0.1.0",
+        "manual": true,
+        "verify": {
+          "headless": false,
+          "command": "python main.py --smoke 3"
+        },
+        "note": "Natural Earth 大陆轮廓 + 程序化地形/云层/城市灯光，跑在 3dworld（world3d）DemoApp 骨架上；README 提供 --smoke / --shot / --bench"
+      },
+      "human_values_source": "platform/registry/projects/3dworld-globe.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:28.619Z",
+      "launch_probe": {
+        "command": "python main.py",
+        "basis": "main.py"
+      },
+      "git_remote": "siwpan/3dworld-globe",
+      "local_head": "main",
+      "declared": "registered"
+    },
+    {
+      "name": "agent",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "agent"
+        ],
+        "path": [
+          "repos/agent"
+        ],
+        "publish.repo": [
+          "siwpan/agent"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "agent 总控",
+        "category": "automation",
+        "version": "1.3.0",
+        "manual": true,
+        "verify": {
+          "command": "python -m agent verify"
+        },
+        "note": "四仓分工的总控/总入口：按 agent.contract.yml 选路到 allin / allin-governance / govrule；不持有事实、不写人工目录。含 allin-console CDP 本地控制通道（loopback + 白名单 + effect 授权）。"
+      },
+      "human_values_source": "platform/registry/projects/agent.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:28.719Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/agent",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "ai-dacao",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "ai-dacao"
+        ],
+        "path": [
+          "repos/ai-dacao"
+        ],
+        "publish.repo": [
+          "siwpan98/ai-dacao"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "AI大操练 · 三合一整合（write/paixu/peasy-ai 子包）",
+        "category": "tool",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python main.py status"
+        },
+        "note": "2026-12-04 远端迁移落位（交接卷 §259）：write / paixu / peasy-ai 三仓并入本仓为 packages/ 子包——**无共同祖先的包结构重组，非改 URL**；三个旧远端均已 404。 唯一入口 main.py + stack/ Cordis 配置树；三个旧仓的 git 历史以 bundles/ 留痕。 旧三仓本地检出归档于 repos/_archive-ai-dacao/（.git 保留）。"
+      },
+      "human_values_source": "platform/registry/projects/ai-dacao.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:28.827Z",
+      "launch_probe": {
+        "command": "python main.py",
+        "basis": "main.py"
+      },
+      "git_remote": "siwpan98/ai-dacao",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "ai-dacao-write",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "ai-dacao-write"
+        ],
+        "path": [
+          "repos/ai-dacao-write"
+        ],
+        "publish.repo": [
+          "siwpan98/ai-dacao-write"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "checkout",
+        "manual",
+        "name",
+        "note",
+        "status",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "ai-dacao-write · 网文创作工作区（廓者未名夜等连载正文/设定/素材 + 仓级审校工具链）",
+        "category": "content",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "git log --oneline -1"
+        },
+        "note": "2026-12-07 补登记（远端新增项目，各机拉取对齐；scan-snapshot b37114835b98783d 对账列 needs_manual_review——仓内无可判定启动入口，按需人工路径补）：write 自 ai-dacao 三合一仓 拆出为独立仓（2026-12-06 迁移，交接卷 §259 后续；旧远端 siwpan/write 与 ai-dacao/packages/write 均已废弃）。廓者未名夜等连载的正文/设定/素材 + 仓级工具链 （tools/，Cordis 编排审校与校验流水线，npm run check 错误须 0）。 创作工作区 ⇒ category: content；version 1.0.0 取自仓内 package.json，无 git tag。 siwpan 投资组合分级 ①核心推进（领域 小说/网文）。 launch 为打开目录（创作工作区同旧 write 先例）；verify 用 `git log --oneline -1` （仓级 check 依赖 node_modules + junction 与 pkm:build 前置，重且须环境自愈，不宜作 registry verify；git 首词在受控白名单，探仓完好无副作用）。",
+        "status": "active",
+        "checkout": "local"
+      },
+      "human_values_source": "platform/registry/projects/ai-dacao-write.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:28.948Z",
+      "launch_probe": null,
+      "git_remote": "siwpan98/ai-dacao-write",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "allin",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "allin"
+        ],
+        "path": [
+          "repos/allin"
+        ],
+        "publish.repo": [
+          "siwpan/allin"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "status",
+        "version"
+      ],
+      "human_values": {
+        "name": "allin · 工作区治理仓（文档枢纽 + 可执行门禁 + cordis preset）",
+        "category": "automation",
+        "version": "0.1.0",
+        "manual": true,
+        "note": "2026-11-23 补登记：本仓原住在发布区同级（`<工作区>/allin`），registry 里只有 `portal`（path: platform）这类指向仓内子目录的条目，治理仓自身从未登记 —— 因为 搬进发布区之前，g17 的完备性检查**一直静默 SKIP**（默认推导 `<本仓>/../repos` 在 「本仓就在 repos 里」时指向不存在的 `<repos>/repos`），没人发现它漏了自己。 搬迁修好推导后 g17 第一次真正生效，当场判出 `repos/allin` 未登记 ⇒ 按判据补登。 定位：文档枢纽（`docs/`，SPEC-001~107）+ 可执行门禁（`tools/gate/`：20 道 governance、 docs_index、ps1_bom、发布区门禁）+ 离线仓库体检器（`tools/repocheck/` 30 条规则， 已作为 `allin-governance` 的 `repocheck` 子命令发布到 PyPI）+ cordis 治理 preset。 常驻服务只有 portal（见 `portal.yaml`，path: platform，publish.repo 同为本仓）； 本条目 manual=true，人工入口为 `allin.bat <子命令>`（tools / docs / platform / preset / status）。",
+        "status": "active"
+      },
+      "human_values_source": "platform/registry/projects/allin.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:29.072Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/allin",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "allin-governance",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "allin-governance"
+        ],
+        "path": [
+          "repos/allin-governance"
+        ],
+        "publish.repo": [
+          "siwpan/allin-governance"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "status",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "allin-governance · 治理内核仓（判据真身 + 门禁套件 + 离线体检器）",
+        "category": "tool",
+        "version": "2.5.34",
+        "manual": true,
+        "verify": {
+          "commands": [
+            "python -m allin_governance --version"
+          ]
+        },
+        "note": "2026-11-25 补登记：公共核提仓（allin 仓 `2727fb3`）把治理门禁套件、离线体检器、事实采集与 发布工具整体迁到本仓，allin 侧改为按 PyPI 版本消费 ⇒ 本仓成为「**判据真身**」， allin 仓的 `tools/` 下不再有这些源码。搬走后 g17 完备性当场判出 `repos/allin-governance` 未登记，按判据补登 —— 与 2026-11-23 补登 `allin` 自身同型：仓先存在、推导修好后才看得见漏登记。 定位：20 道治理门禁（`g00-meta`–`g20-facts`，编号缺 `g02`，子包 `_gatesuite`）+ 离线仓库体检器（`repocheck` 30 条规则 / 0–10 健康分，子包 `_repocheck`）+ 机器事实采集与判定（`facts measure` 只采集 / `facts verify` 只判定，子包 `_facts`）+ 发布链路（`gitee` / `github` / `publish` 三个子命令，见包根 `PUBLISHING.md`）+ 随包工具（`_toolkit`：发布区扫盘 `scan_repos`、依赖体检 `deps_doctor`）与密钥扫描（`_secret_scan`）。 单一 CLI 入口 `allin-governance <子命令>`（`deps` / `facts` / `gitee` / `github` / `init` / `ml` / `publish` / `repocheck` / `scan` / `secrets-scan` / `verify`），零第三方运行时依赖。 双远端：Gitee `https://gitee.com/siwpan/allin-governance.git`（`origin`）、 GitHub `git@github.com:siwpan95/allin-governance.git`（镜像）。 消费关系：allin 仓用 `scripts/gates.mjs`（薄壳从包内取 `_gatesuite/run.ts`）跑门禁、 用 `python -m allin_governance repocheck` 跑体检、用 `allin-governance facts measure|verify` 采判机器事实 —— **allin 不再持有任何判据副本**；改判据 = 改本仓 + 发版 + 消费仓升 pin。",
+        "status": "active"
+      },
+      "human_values_source": "platform/registry/projects/allin-governance.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:29.218Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/allin-governance",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "allin-pkm",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "allin-pkm"
+        ],
+        "path": [
+          "repos/allin-PKM"
+        ],
+        "publish.repo": [
+          "siwpan98/allin-PKM"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "checkout",
+        "manual",
+        "name",
+        "note",
+        "status",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "allin-PKM · 知识库（非作品知识资产集中地：古籍/日记/语料 + 目录登记 + 离线阅读器）",
+        "category": "content",
+        "version": "0.1.0",
+        "manual": true,
+        "verify": {
+          "command": "python -m json.tool MANIFEST.json"
+        },
+        "note": "2026-12-07 补登记（远端新增项目，各机拉取对齐；scan-snapshot b37114835b98783d 对账列 needs_manual_review——仓内无可判定启动入口，按需人工路径补）：allin 体系「非作品」知识资产 集中地——corpora/hushi-diary（胡适日记 1910–1962，4603 篇/237 万字，公有领域）、catalog （目录索引 + 未入库语料元数据登记）、scripts/readers（抓取清洗脚本与单文件离线阅读器，MIT）、 docs（复盘与治理文档，CC BY 4.0）；许可细则见仓内 DATASHEET.md / LICENSE-DATA.md。 内容资产 ⇒ category: content。version 0.1.0 取自仓内 CITATION.cff，无 git tag。 建仓动机见 docs/RETRO-2026-12-06.md（方法论藏内容里/数据残渣/金标同源/路径两份说法， 四类同构问题同一失败结构：同一件事两个说法就一定有人用错的那个）。 launch 为打开目录（内容仓同 write 先例）；verify 用 `python -m json.tool` 校验仓内 MANIFEST.json（无副作用、无三方依赖）。爬虫仓 guji_puller 的两块重资产因许可问题未入本仓， 见 README §二。",
+        "status": "active",
+        "checkout": "local"
+      },
+      "human_values_source": "platform/registry/projects/allin-pkm.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:29.345Z",
+      "launch_probe": null,
+      "git_remote": "siwpan98/allin-PKM",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "an-engine",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "allin-engine"
+        ],
+        "path": [
+          "repos/an-engine"
+        ],
+        "publish.repo": [
+          "siwpan/an-engine"
+        ],
+        "publish.branch": [
+          ""
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "version"
+      ],
+      "human_values": {
+        "name": "综合引擎（装配视图）",
+        "category": "engine",
+        "version": "1.0.0",
+        "manual": true
+      },
+      "human_values_source": "platform/registry/projects/allin-engine.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:29.481Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/an-engine",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "anatomy3d",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "anatomy3d"
+        ],
+        "path": [
+          "repos/anatomy3d"
+        ],
+        "publish.repo": [
+          "siwpan/anatomy3d"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "checkout",
+        "manual",
+        "name",
+        "note",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "anatomy3d · 开放数据人体解剖 3D 教育查看器",
+        "category": "tool",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python selfcheck.py"
+        },
+        "note": "人体解剖教育查看器（教学用途非临床）：Z-Anatomy/BodyParts3D 开放数据 + Blender 资产管线 + pyglet 查看器；代码 MIT / 数据 CC BY-SA 双轨授权（NOTICE）",
+        "checkout": "local"
+      },
+      "human_values_source": "platform/registry/projects/anatomy3d.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:29.579Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/anatomy3d",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "art_video_gen",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "art-video-gen"
+        ],
+        "path": [
+          "repos/art_video_gen"
+        ],
+        "publish.repo": [
+          "siwpan/art_video_gen"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "艺术视频生成器",
+        "category": "tool",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python selfcheck.py"
+        }
+      },
+      "human_values_source": "platform/registry/projects/art-video-gen.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:29.683Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/art_video_gen",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "audio-pipeline",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "audio-pipeline"
+        ],
+        "path": [
+          "repos/audio-pipeline"
+        ],
+        "publish.repo": [
+          "siwpan/audio-pipeline"
+        ],
+        "publish.branch": [
+          ""
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "version"
+      ],
+      "human_values": {
+        "name": "音乐制作流水线",
+        "category": "tool",
+        "version": "1.0.0",
+        "manual": true
+      },
+      "human_values_source": "platform/registry/projects/audio-pipeline.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:29.779Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/audio-pipeline",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "audio-separator",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "audio-separator"
+        ],
+        "path": [
+          "repos/audio-separator"
+        ],
+        "publish.repo": [
+          "siwpan/audio-separator"
+        ],
+        "publish.branch": [
+          ""
+        ]
+      },
+      "human_owned": [
+        "category",
+        "name",
+        "port",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "音频分离服务",
+        "category": "tool",
+        "version": "1.0.0",
+        "verify": {
+          "command": "python batch_separate_all.py --dry-run"
+        },
+        "port": 8080
+      },
+      "human_values_source": "platform/registry/projects/audio-separator.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:29.871Z",
+      "launch_probe": {
+        "command": "python main.py",
+        "basis": "main.py"
+      },
+      "git_remote": "siwpan/audio-separator",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "backroom",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "backroom"
+        ],
+        "path": [
+          "repos/backroom"
+        ],
+        "publish.repo": [
+          "siwpan/backroom"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "无尽阈室 v2.0（3dworld 引擎重构版）",
+        "category": "game",
+        "version": "2.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python selfcheck.py"
+        },
+        "note": "3dworld 引擎重构版；`main.py auto` 自动驾驶演示、`seed1234` 同种子同地图"
+      },
+      "human_values_source": "platform/registry/projects/backroom.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:29.955Z",
+      "launch_probe": {
+        "command": "python main.py",
+        "basis": "main.py"
+      },
+      "git_remote": "siwpan/backroom",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "bilibili-helper-py",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "bilibili-helper"
+        ],
+        "path": [
+          "repos/bilibili-helper-py"
+        ],
+        "publish.repo": [
+          "siwpan/bilibili-helper-py"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "B 站下载助手",
+        "category": "crawler",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python selfcheck.py"
+        }
+      },
+      "human_values_source": "platform/registry/projects/bilibili-helper.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:30.094Z",
+      "launch_probe": {
+        "command": "python main.py",
+        "basis": "main.py"
+      },
+      "git_remote": "siwpan/bilibili-helper-py",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "bloodmusic",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "bloodmusic"
+        ],
+        "path": [
+          "repos/bloodmusic"
+        ],
+        "publish.repo": [
+          "siwpan/bloodmusic"
+        ],
+        "publish.branch": [
+          ""
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "BloodMusic 音频合成",
+        "category": "tool",
+        "version": "2.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python main.py --demo"
+        }
+      },
+      "human_values_source": "platform/registry/projects/bloodmusic.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:30.219Z",
+      "launch_probe": {
+        "command": "python main.py",
+        "basis": "main.py"
+      },
+      "git_remote": "siwpan/bloodmusic",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "board-replay",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "board-replay"
+        ],
+        "path": [
+          "repos/board-replay"
+        ],
+        "publish.repo": [
+          "siwpan/board-replay"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "version"
+      ],
+      "human_values": {
+        "name": "棋谱回放",
+        "category": "tool",
+        "version": "0.1.0",
+        "manual": true,
+        "note": "棋谱回放工具；`npm run smoke` / `npm run verify` 为自检入口"
+      },
+      "human_values_source": "platform/registry/projects/board-replay.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:30.343Z",
+      "launch_probe": {
+        "command": "npm start",
+        "basis": "package.json scripts.start"
+      },
+      "git_remote": "siwpan/board-replay",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "cordis-browser",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "cordis-browser"
+        ],
+        "path": [
+          "repos/cordis-browser"
+        ],
+        "publish.repo": [
+          "siwpan/cordis-browser"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "version"
+      ],
+      "human_values": {
+        "name": "Cordis 浏览器骨架",
+        "category": "tool",
+        "version": "0.0.1",
+        "manual": true,
+        "note": "轻量级 Chromium 浏览器骨架（Electron 内核 + Cordis 治理外壳）：多标签 / 请求拦截 / 插件热卸载 / 用户脚本宿主（GM_* 子集）+ 插件市场；npm start 启动，npm run check 自检"
+      },
+      "human_values_source": "platform/registry/projects/cordis-browser.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:30.442Z",
+      "launch_probe": {
+        "command": "npm start",
+        "basis": "package.json scripts.start"
+      },
+      "git_remote": "siwpan/cordis-browser",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "cordis-py",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "cordis-py"
+        ],
+        "path": [
+          "repos/cordis-py"
+        ],
+        "publish.repo": [
+          "siwpan/cordis-py"
+        ],
+        "publish.branch": [
+          "p1-core-engine"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "dse-core（Python 版）· 字典场景引擎",
+        "category": "engine",
+        "version": "0.6.0",
+        "manual": true,
+        "verify": {
+          "command": "python selfcheck.py"
+        },
+        "note": "字典场景引擎的 Python 原生实现（发行名 dse-core / 导入名 dse_core / CLI dse）；Node/Cordis 版见姊妹仓 siwpan/dse-core —— 两者勿混"
+      },
+      "human_values_source": "platform/registry/projects/cordis-py.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:30.544Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/cordis-py",
+      "local_head": "p1-core-engine",
+      "declared": "registered"
+    },
+    {
+      "name": "cordis-snake",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "cordis-snake"
+        ],
+        "path": [
+          "repos/cordis-snake"
+        ],
+        "publish.repo": [
+          "siwpan/cordis-snake"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "gameplay",
+        "manual",
+        "name",
+        "version"
+      ],
+      "human_values": {
+        "name": "Cordis 贪吃蛇（一切皆插件）",
+        "category": "engine",
+        "version": "1.0.0",
+        "manual": true,
+        "gameplay": [
+          "snake"
+        ]
+      },
+      "human_values_source": "platform/registry/projects/cordis-snake.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:30.650Z",
+      "launch_probe": {
+        "command": "npm start",
+        "basis": "package.json scripts.start"
+      },
+      "git_remote": "siwpan/cordis-snake",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "cordis-table-app",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "cordis-table-app"
+        ],
+        "path": [
+          "repos/cordis-table-app"
+        ],
+        "publish.repo": [
+          "siwpan/cordis-table-app"
+        ],
+        "publish.branch": [
+          "main"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "Cordis 表格小应用",
+        "category": "tool",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "npm run test"
+        },
+        "note": "Cordis 内核 + Python/OpenPyXL 经 JSON-RPC stdio 桥；需 Node 与 Python(openpyxl)，首次 npm install"
+      },
+      "human_values_source": "platform/registry/projects/cordis-table-app.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:30.803Z",
+      "launch_probe": {
+        "command": "npm start",
+        "basis": "package.json scripts.start"
+      },
+      "git_remote": "siwpan/cordis-table-app",
+      "local_head": "main",
+      "declared": "registered"
+    },
+    {
+      "name": "cordis-text-game",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "cordis-text-game"
+        ],
+        "path": [
+          "repos/cordis-text-game"
+        ],
+        "publish.repo": [
+          "siwpan/cordis-text-game"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "version"
+      ],
+      "human_values": {
+        "name": "Cordis 文字冒险（迷雾地窖）",
+        "category": "engine",
+        "version": "0.1.0",
+        "manual": true
+      },
+      "human_values_source": "platform/registry/projects/cordis-text-game.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:30.949Z",
+      "launch_probe": {
+        "command": "npm start",
+        "basis": "package.json scripts.start"
+      },
+      "git_remote": "siwpan/cordis-text-game",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "csmusic",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "csmusic"
+        ],
+        "path": [
+          "repos/csmusic"
+        ],
+        "publish.repo": [
+          "siwpan/csmusic"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "CS 音乐盒成品库",
+        "category": "music",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python selfcheck.py"
+        },
+        "note": "94 个 CS 音乐盒 / 1138 首 MP3 成品 + 批量下载脚本；MP3 资源本地保留，不入库"
+      },
+      "human_values_source": "platform/registry/projects/csmusic.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:31.095Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/csmusic",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "d20-table-link",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "d20-table-link"
+        ],
+        "path": [
+          "repos/d20-table-link"
+        ],
+        "publish.repo": [
+          "siwpan/d20-table-link"
+        ],
+        "publish.branch": [
+          "main"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "version"
+      ],
+      "human_values": {
+        "name": "d20 表格联动（TRPG 规则 × Cordis 表格）",
+        "category": "tool",
+        "version": "0.1.0",
+        "manual": true,
+        "note": "d20（薄 shim → allin_engine.trpg）× cordis-table-app（Cordis + OpenPyXL）联动：载体给房间、规则侧填遭遇；需 Python 3.13.x（3.14.x 有 CPython gh-134100 缺陷）+ openpyxl + Pillow + allin-engine"
+      },
+      "human_values_source": "platform/registry/projects/d20-table-link.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:31.231Z",
+      "launch_probe": {
+        "command": "npm start",
+        "basis": "package.json scripts.start"
+      },
+      "git_remote": "siwpan/d20-table-link",
+      "local_head": "main",
+      "declared": "registered"
+    },
+    {
+      "name": "dev-toolkit",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "dev-toolkit"
+        ],
+        "path": [
+          "repos/dev-toolkit"
+        ],
+        "publish.repo": [
+          "siwpan/dev-toolkit"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "status",
+        "version"
+      ],
+      "human_values": {
+        "name": "开发工具归档仓 · ③收敛合并落点",
+        "category": "tool",
+        "version": "1.0.0",
+        "manual": true,
+        "note": "2026-10-29 分级索引「③ 收敛合并」的四个归档落点之一（原 private 仓，当日转 public 并补 MIT LICENSE / README）。实测：13 个子项 / 13 条 `archive/<仓>` 分支（一一对应）/ 默认分支 master / HEAD `bb4afe8`（2026-10-30 去符盘提交）。**2026-10-30 补登记**：本地有克隆但 registry 无条目，g17 判 `unregistered-repo`；按门禁首选「add an entry」补条目而非声明缺口 —— 它是本工作区的归档资产（自建、有远端、承载 68 条归档分支中的 13 条），不是外来快照",
+        "status": "archived"
+      },
+      "human_values_source": "platform/registry/projects/dev-toolkit.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:31.361Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/dev-toolkit",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "dict-scene-engine",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "dict-scene-engine"
+        ],
+        "path": [
+          "repos/dict-scene-engine"
+        ],
+        "publish.repo": [
+          "siwpan/dict-scene-engine"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "gameplay",
+        "name",
+        "version"
+      ],
+      "human_values": {
+        "name": "字典场景引擎（文字冒险）",
+        "category": "engine",
+        "version": "0.2.0",
+        "gameplay": [
+          "text"
+        ]
+      },
+      "human_values_source": "platform/registry/projects/dict-scene-engine.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:31.484Z",
+      "launch_probe": {
+        "command": "npm start",
+        "basis": "package.json scripts.start"
+      },
+      "git_remote": "siwpan/dict-scene-engine",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "docx-converter",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "docx-converter"
+        ],
+        "path": [
+          "repos/docx-converter"
+        ],
+        "publish.repo": [
+          "siwpan/docx-converter"
+        ],
+        "publish.branch": [
+          "main"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "docx 文档互转程序",
+        "category": "tool",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python 转换.py --list-engines"
+        },
+        "note": "PDF / Word / PPT / HTML / MD / TXT 之间的批量互转。input/ 进、output/ 出，一一对应；\n以能力矩阵求解 (源, 目标) 路线并按保真度分级，跨格式有损的部分显式标注而非假装等价。\n"
+      },
+      "human_values_source": "platform/registry/projects/docx-converter.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:31.629Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/docx-converter",
+      "local_head": "main",
+      "declared": "registered"
+    },
+    {
+      "name": "dsh-release-archiver",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "dsh-release-archiver"
+        ],
+        "path": [
+          "repos/dsh-release-archiver"
+        ],
+        "publish.repo": [
+          ""
+        ],
+        "publish.branch": [
+          ""
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "status",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "DSH 发布源码归档流水线",
+        "category": "automation",
+        "version": "1.1.1",
+        "manual": true,
+        "verify": {
+          "commands": [
+            "bash -n scripts/run.sh",
+            "bash -n scripts/archive_one.sh",
+            "bash -n scripts/check_new.sh",
+            "bash -n scripts/verify_tag.sh"
+          ]
+        },
+        "note": "2026-11-02 建项：把「检测 deepseek-ai/deepseek-harness 的 releases → 双格式源码归档 → 完整性校验 → 解压复核」固化为可版本化脚本与判据。**入口只有一个 `scripts/run.sh`，它不承载任何判断**： 人工触发 = Windows 双击 run.cmd 或 `bash scripts/run.sh`；平台定时任务（每周一 00:00，2026-11-02 恢复） **只做一件事** —— `cd` 到本仓执行 `bash scripts/run.sh --yes`，提示词与仓内 automation/prompt.md 同源。 每次运行固定五步（检测 → 下载 → 校验 → 解压 → 复核 → 汇总），输出汇总表与每条 RESULT，并写日志到 $DSH_ARCHIVE_ROOT/logs/。 判断全部下沉进脚本：check_new.sh 只读差集（API 失败 exit 3，不冒充「无新增」）、 dl_one.sh（逐字沿用本工作区技能 github-release-source-archive-download）、archive_one.sh 串行编排、verify_tag.sh 硬指标唯一实现（文件数+符号链接数 == zip 条目数、失效链接 0）。 归档本体不入库，落点由 DSH_ARCHIVE_ROOT 指定（可写在被忽略的 config/local.env，不写死盘符）。 远端 `gitee.com/siwpan/dsh-release-archiver`（public）；tag `v1.1.0` = 手动触发改造，`v1.1.1` 修 `dl_one` 临时目录未归一化 （Windows 盘符形式 TMPDIR 下新 tag 下载必失败，负向用例发现）；`v1.0.0` 为建项首发； master `68d1900` 为提示词改「只调 run.sh」的纯文档提交（未打新 tag）。 远端仓描述已于 2026-11-02 PATCH 订正为「人工一键触发 run.sh … 平台定时任务仅调用本仓 run.sh」， 消除「每周检测」旧措辞（描述取自远端元数据，改描述须 PATCH 远端而非只改本地文档）； PORTFOLIO 简介列随之由 `build_portfolio.py --apply` 刷新。",
+        "status": "active"
+      },
+      "human_values_source": "platform/registry/projects/dsh-release-archiver.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:31.770Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/dsh-release-archiver",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "dungeon",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "dungeon"
+        ],
+        "path": [
+          "repos/dungeon"
+        ],
+        "publish.repo": [
+          "siwpan/dungeon"
+        ],
+        "publish.branch": [
+          ""
+        ]
+      },
+      "human_owned": [
+        "category",
+        "gameplay",
+        "manual",
+        "name",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "Savage Dungeon 地下城",
+        "category": "game",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python selfcheck.py"
+        },
+        "gameplay": [
+          "rpg"
+        ]
+      },
+      "human_values_source": "platform/registry/projects/dungeon.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:31.898Z",
+      "launch_probe": {
+        "command": "python main.py",
+        "basis": "main.py"
+      },
+      "git_remote": "siwpan/dungeon",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "dwarf-scrolls",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "dwarf-scrolls"
+        ],
+        "path": [
+          "repos/dwarf-scrolls"
+        ],
+        "publish.repo": [
+          "siwpan/dwarf-scrolls"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "gameplay",
+        "manual",
+        "name",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "矮人卷轴",
+        "category": "game",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python selfcheck.py"
+        },
+        "gameplay": [
+          "rpg"
+        ]
+      },
+      "human_values_source": "platform/registry/projects/dwarf-scrolls.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:32.028Z",
+      "launch_probe": {
+        "command": "python main.py",
+        "basis": "main.py"
+      },
+      "git_remote": "siwpan/dwarf-scrolls",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "four-repo-env",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "four-repo-env"
+        ],
+        "path": [
+          "repos/four-repo-env"
+        ],
+        "publish.repo": [
+          "siwpan/four-repo-env"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "checkout",
+        "manual",
+        "name",
+        "note",
+        "status",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "four-repo-env · 四仓协同开发虚拟机环境配置（Hyper-V/Windows 主力 + Multipass/Ubuntu 辅助）",
+        "category": "automation",
+        "version": "0.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python -m json.tool manifests/repos.json"
+        },
+        "note": "2026-12-01 补登记（跨机代登记，用户放行；登记者归属见该机分区文件，不写进公共核）：四仓（allin / agent / govrule / allin-governance，版本契约见 SPEC-007）协同开发用的 VM 环境仓 —— 黄金父盘构建、差异盘重置、 guest 内按 `manifests/repos.json` 拉四仓建 venv、无人值守安装模板与首启配置，属环境供给/引导自动化 ⇒ category: automation。骨架期无版本管理（version 0.0.0，同 piano 先例），无 tag。 launch 为打开目录（配置仓同 write 先例）；verify 用 `python -m json.tool` 校验仓内 单一事实源 `manifests/repos.json`（无副作用、无三方依赖）。仓自带 `gates/smoke.ps1` 宿主实测 exit 0，但须 `-ExecutionPolicy Bypass` 才能跑且 platform 审计禁解释器内联 flag，故不进 registry verify（判据见 platform/packages/core/src/registry.js S-1）。 ⚠ 仓内 README 两处口径过期（2026-11-29 自述）：「未 git init，未推送」——实测已有提交并挂 `origin https://gitee.com/siwpan/four-repo-env.git`；「没有运行时 Python 依赖」—— `hyper-v/make_unattend_iso.py` 实际 import 三方 `pycdlib`。待该仓自修。",
+        "status": "active",
+        "checkout": "local"
+      },
+      "human_values_source": "platform/registry/projects/four-repo-env.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:32.145Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/four-repo-env",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "game-prototypes",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "game-prototypes"
+        ],
+        "path": [
+          "repos/game-prototypes"
+        ],
+        "publish.repo": [
+          "siwpan/game-prototypes"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "status",
+        "version"
+      ],
+      "human_values": {
+        "name": "游戏原型归档仓 · ③收敛合并落点",
+        "category": "game",
+        "version": "1.0.0",
+        "manual": true,
+        "note": "2026-10-29 分级索引「③ 收敛合并」的主归档落点（原 private 仓，当日转 public 并补 MIT LICENSE / README）。实测：34 个子项 / 34 条 `archive/<仓>` 分支（一一对应）/ 默认分支 master / HEAD `d9c5857`（2026-10-30 去符盘提交）。**2026-10-30 补登记**：本地有克隆但 registry 无条目，g17 判 `unregistered-repo`；按门禁首选「add an entry」补条目。⚠ 2026-10-29 曾因匿名 API 得 404 被误判「不存在」（实为 private 仓），已订正 —— 判存在性必须带令牌查一次",
+        "status": "archived"
+      },
+      "human_values_source": "platform/registry/projects/game-prototypes.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:32.297Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/game-prototypes",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "govrule",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "govrule"
+        ],
+        "path": [
+          "repos/govrule"
+        ],
+        "publish.repo": [
+          "siwpan/govrule"
+        ],
+        "publish.branch": [
+          "main"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "status",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "govrule · 治理规则 DSL（四值判据 + 证据 + 基线棘轮）",
+        "category": "tool",
+        "version": "1.33.0",
+        "manual": true,
+        "verify": {
+          "commands": [
+            "python -m unittest discover -s tests",
+            "python -m govrule list --rules rules"
+          ]
+        },
+        "note": "2026-11-26 新登记：本仓由「基于 allin 治理体系自制编程语言」的 P0 预演落地而来， 是把 20 道 Python 门禁的判据写成声明式规则的最小实现。 定位：九子句规则语言（scope / select / extract / where / assert / evidence / severity / applies / exempt）+ 四值判据 `Pass | Fail | Skip | Unknown` + 闭集诊断码与 span/expected/found + 基线棘轮（纯增长拒绝 / stale 判红 / CI 守卫） + 双跑对照器（与 Python 门禁比 `(path, line)` 集合与退出码）。 运行期仅 cryptography 一个第三方依赖；状态机已内嵌（内嵌自 zhuangtaiji 1.1.1）。 MIT-0，单一 CLI 入口 `govrule`。 与现有体系的关系：**不替代** allin-governance 的 20 道门禁，而是其判据的可移植表达； 迁移期以双跑一致性为唯一验收判据。当前为 M0 预演（非 M0 完成）： 无 CST/Resolver/Typeck/join/LSP，`same_shape` 的配对语义未闭合。 已登记理由与 `allin-governance` 同型：仓先存在，g17 完备性才看得见它。",
+        "status": "active"
+      },
+      "human_values_source": "platform/registry/projects/govrule.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:32.430Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/govrule",
+      "local_head": "main",
+      "declared": "registered"
+    },
+    {
+      "name": "guji_puller",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "guji-puller"
+        ],
+        "path": [
+          "repos/guji_puller"
+        ],
+        "publish.repo": [
+          "siwpan/guji_puller"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "古籍拉取器",
+        "category": "crawler",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python selfcheck.py"
+        },
+        "note": "古籍拉取器（原 hushi_twrj 胡适日记全档，2026-12-01 转型）：胡适日记归档 + 殆知阁/Kanripo/维基文库多来源拉取（纯标准库，零第三方依赖）"
+      },
+      "human_values_source": "platform/registry/projects/guji-puller.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:32.550Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/guji_puller",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "lab",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "lab"
+        ],
+        "path": [
+          "repos/lab"
+        ],
+        "publish.repo": [
+          "siwpan/lab"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "gameplay",
+        "manual",
+        "name",
+        "note",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "国际象棋多语言移植实验场",
+        "category": "prototype",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "node selfcheck.mjs"
+        },
+        "gameplay": [
+          "chess"
+        ],
+        "note": "10 语言（Py/Js/Rust/C++/C#/Go/Java/F#/TS/VB）功能对等国际象棋引擎 + perft 黄金值一致性 + 跨语言循环赛；weiqi_lab 的母仓"
+      },
+      "human_values_source": "platform/registry/projects/lab.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:32.686Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/lab",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "magic-tower",
+      "entries": 2,
+      "machine": {
+        "id": [
+          "magic-tower",
+          "magictowel"
+        ],
+        "path": [
+          "repos/magic-tower",
+          "repos/magic-tower"
+        ],
+        "publish.repo": [
+          "siwpan/magic-tower",
+          "siwpan/magic-tower"
+        ],
+        "publish.branch": [
+          "master",
+          ""
+        ]
+      },
+      "human_owned": [
+        "category",
+        "gameplay",
+        "manual",
+        "name",
+        "note",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "魔塔 · Python ECS 版",
+        "category": "game",
+        "version": "0.1.0",
+        "manual": true,
+        "verify": {
+          "command": "python selfcheck.py"
+        },
+        "gameplay": [
+          "puzzle",
+          "rpg"
+        ],
+        "note": "Python + Tkinter 的魔塔类爬塔 Roguelike；地图程序化无限生成，战斗/捡取/下楼走 ECS 架构。2026-10-28 由 g17 完备性门禁发现并补登记（此前本地有克隆、远端 siwpan/magic-tower 已发布，但 registry 无条目）"
+      },
+      "human_values_source": "platform/registry/projects/magic-tower.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:32.819Z",
+      "launch_probe": {
+        "command": "python main.py",
+        "basis": "main.py"
+      },
+      "git_remote": "siwpan/magic-tower",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "markdown",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "markdown"
+        ],
+        "path": [
+          "repos/markdown"
+        ],
+        "publish.repo": [
+          "siwpan/markdown"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "version"
+      ],
+      "human_values": {
+        "name": "Markdown 查看器",
+        "category": "tool",
+        "version": "1.0.0",
+        "manual": true
+      },
+      "human_values_source": "platform/registry/projects/markdown.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:32.930Z",
+      "launch_probe": {
+        "command": "python main.py",
+        "basis": "main.py"
+      },
+      "git_remote": "siwpan/markdown",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "media-prototypes",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "media-prototypes"
+        ],
+        "path": [
+          "repos/media-prototypes"
+        ],
+        "publish.repo": [
+          "siwpan/media-prototypes"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "status",
+        "version"
+      ],
+      "human_values": {
+        "name": "媒体原型归档仓 · ③收敛合并落点",
+        "category": "media",
+        "version": "1.0.0",
+        "manual": true,
+        "note": "2026-10-29 分级索引「③ 收敛合并」的四个归档落点之一（原 private 仓，当日转 public 并补 MIT LICENSE / README）。实测：13 个子项 / 13 条 `archive/<仓>` 分支（一一对应）/ 默认分支 master / HEAD `1d5053e`（2026-10-30 去符盘提交）。**2026-10-30 补登记**：本地有克隆但 registry 无条目，g17 判 `unregistered-repo`；按门禁首选「add an entry」补条目而非声明缺口",
+        "status": "archived"
+      },
+      "human_values_source": "platform/registry/projects/media-prototypes.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:33.073Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/media-prototypes",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "mirsolo",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "mirsolo"
+        ],
+        "path": [
+          "repos/mirsolo"
+        ],
+        "publish.repo": [
+          "siwpan/mirsolo"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "gameplay",
+        "manual",
+        "name",
+        "note",
+        "version"
+      ],
+      "human_values": {
+        "name": "热血传奇单机复刻（致敬，非官方）",
+        "category": "game",
+        "version": "0.1.0",
+        "manual": true,
+        "gameplay": [
+          "rpg"
+        ],
+        "note": "三职业 / 地牢打宝 / 攻城复刻，但对手全是 AI；零外部素材、确定性种子；技术底座 3dworld + allin-engine + dse-core + bloodmusic"
+      },
+      "human_values_source": "platform/registry/projects/mirsolo.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:33.195Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/mirsolo",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "moba_battle_platform",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "moba-battle"
+        ],
+        "path": [
+          "repos/moba_battle_platform"
+        ],
+        "publish.repo": [
+          "siwpan/moba_battle_platform"
+        ],
+        "publish.branch": [
+          "main"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "gameplay",
+        "manual",
+        "name",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "MOBA 英雄大乱斗",
+        "category": "game",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python selfcheck.py"
+        },
+        "gameplay": [
+          "moba"
+        ]
+      },
+      "human_values_source": "platform/registry/projects/moba-battle.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:33.357Z",
+      "launch_probe": {
+        "command": "python main.py",
+        "basis": "main.py"
+      },
+      "git_remote": "siwpan/moba_battle_platform",
+      "local_head": "main",
+      "declared": "registered"
+    },
+    {
+      "name": "music-prototypes",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "music-prototypes"
+        ],
+        "path": [
+          "repos/music-prototypes"
+        ],
+        "publish.repo": [
+          "siwpan/music-prototypes"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "status",
+        "version"
+      ],
+      "human_values": {
+        "name": "音乐原型归档仓 · ③收敛合并落点",
+        "category": "music",
+        "version": "1.0.0",
+        "manual": true,
+        "note": "2026-10-29 分级索引「③ 收敛合并」的四个归档落点之一（原 private 仓，当日转 public 并补 MIT LICENSE / README）。实测：3 个子项（`audiotool` / `midi` / `ncmturnmp3`）/ 3 条 `archive/<仓>` 分支（一一对应）/ 默认分支 master / HEAD `5132fe4`。**2026-10-30 补登记**：本地有克隆但 registry 无条目，g17 判 `unregistered-repo`；按门禁首选「add an entry」补条目而非声明缺口",
+        "status": "archived"
+      },
+      "human_values_source": "platform/registry/projects/music-prototypes.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:33.477Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/music-prototypes",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "musickit",
+      "entries": 3,
+      "machine": {
+        "id": [
+          "mixer",
+          "musickit",
+          "remix"
+        ],
+        "path": [
+          "repos/musickit/remix",
+          "repos/musickit",
+          "repos/musickit/remix"
+        ],
+        "publish.repo": [
+          "siwpan/musickit",
+          "siwpan/musickit",
+          "siwpan/musickit"
+        ],
+        "publish.branch": [
+          "master",
+          "master",
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "port",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "Mixer 流服务",
+        "category": "music",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python pool_plugin.py --check"
+        },
+        "port": 8010
+      },
+      "human_values_source": "platform/registry/projects/mixer.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:33.604Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/musickit",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "niulai",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "niulai"
+        ],
+        "path": [
+          "repos/niulai"
+        ],
+        "publish.repo": [
+          "siwpan/niulai"
+        ],
+        "publish.branch": [
+          "main"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "version"
+      ],
+      "human_values": {
+        "name": "《牛来》双引擎复刻工程",
+        "category": "game",
+        "version": "1.0.0",
+        "manual": true,
+        "note": "双引擎复刻工程；`scripts/bootstrap.py` 负责解释器与 ffmpeg 引导"
+      },
+      "human_values_source": "platform/registry/projects/niulai.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:33.748Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/niulai",
+      "local_head": "main",
+      "declared": "registered"
+    },
+    {
+      "name": "novel-reader",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "novel-reader"
+        ],
+        "path": [
+          "repos/novel-reader"
+        ],
+        "publish.repo": [
+          "siwpan/novel-reader"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "gameplay",
+        "manual",
+        "name",
+        "note",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "综网终端 · 地狱之下平台（视觉小说版）",
+        "category": "content",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python selfcheck.py"
+        },
+        "gameplay": [
+          "visual-novel"
+        ],
+        "note": "综网系列视觉小说"
+      },
+      "human_values_source": "platform/registry/projects/novel-reader.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:33.881Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/novel-reader",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "particlefx",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "particle"
+        ],
+        "path": [
+          "repos/particlefx"
+        ],
+        "publish.repo": [
+          "siwpan/particlefx"
+        ],
+        "publish.branch": [
+          ""
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "粒子系统库（示例）",
+        "category": "tool",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python selfcheck.py"
+        }
+      },
+      "human_values_source": "platform/registry/projects/particle.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:34.031Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/particlefx",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "peasy-ai",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "peasy-ai"
+        ],
+        "path": [
+          "repos/peasy-ai"
+        ],
+        "publish.repo": [
+          "siwpan98/peasy-ai"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "Peasy AI（原 easy-ai）",
+        "category": "tool",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python selfcheck.py"
+        }
+      },
+      "human_values_source": "platform/registry/projects/peasy-ai.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:34.161Z",
+      "launch_probe": null,
+      "git_remote": "siwpan98/peasy-ai",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "piano",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "piano"
+        ],
+        "path": [
+          "repos/piano"
+        ],
+        "publish.repo": [
+          "siwpan/piano"
+        ],
+        "publish.branch": [
+          "main"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "checkout",
+        "name",
+        "note",
+        "version"
+      ],
+      "human_values": {
+        "name": "web-audio-synth · 单文件合成器 + 四轨音游",
+        "category": "unclassified",
+        "version": "0.0.0",
+        "note": "scan-generated by discover_repos.mjs; launch 来自 package.json scripts.start 探测；publish 来自 git remote",
+        "checkout": "local"
+      },
+      "human_values_source": "platform/registry/projects/piano.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:34.322Z",
+      "launch_probe": {
+        "command": "npm start",
+        "basis": "package.json scripts.start"
+      },
+      "git_remote": "siwpan/piano",
+      "local_head": "main",
+      "declared": "registered"
+    },
+    {
+      "name": "players-unified",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "players-unified"
+        ],
+        "path": [
+          "repos/players-unified"
+        ],
+        "publish.repo": [
+          "siwpan/players-unified"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "name",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "播放器统一宿主（三端合并）",
+        "category": "player",
+        "version": "0.8.0",
+        "verify": {
+          "command": "node selfcheck.mjs"
+        }
+      },
+      "human_values_source": "platform/registry/projects/players-unified.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:34.450Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/players-unified",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "pluginplayer",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "pluginplayer"
+        ],
+        "path": [
+          "repos/pluginplayer"
+        ],
+        "publish.repo": [
+          "siwpan/pluginplayer"
+        ],
+        "publish.branch": [
+          "main"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "PluginPlayer（插件版播放器）",
+        "category": "player",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python build.py --smoke"
+        }
+      },
+      "human_values_source": "platform/registry/projects/pluginplayer.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:34.577Z",
+      "launch_probe": {
+        "command": "run.bat",
+        "basis": "run.bat"
+      },
+      "git_remote": "siwpan/pluginplayer",
+      "local_head": "main",
+      "declared": "registered"
+    },
+    {
+      "name": "private-radio-stations",
+      "entries": 2,
+      "machine": {
+        "id": [
+          "radio",
+          "video"
+        ],
+        "path": [
+          "repos/private-radio-stations",
+          "repos/private-radio-stations"
+        ],
+        "publish.repo": [
+          "siwpan/private-radio-stations",
+          "siwpan/private-radio-stations"
+        ],
+        "publish.branch": [
+          "3.0",
+          "archived-video"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "health",
+        "name",
+        "port",
+        "stop",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "电台",
+        "category": "music",
+        "version": "4.0.0",
+        "verify": {
+          "command": "npm run test"
+        },
+        "port": 8000,
+        "stop": {
+          "command": "stop-radio.bat"
+        },
+        "health": {
+          "url": "http://localhost:8000/api/status"
+        }
+      },
+      "human_values_source": "platform/registry/projects/radio.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:34.715Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/private-radio-stations",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "pywallpaper",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "pywallpaper"
+        ],
+        "path": [
+          "repos/pywallpaper"
+        ],
+        "publish.repo": [
+          "siwpan/pywallpaper"
+        ],
+        "publish.branch": [
+          ""
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "效果器壁纸",
+        "category": "media",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python selfcheck.py"
+        }
+      },
+      "human_values_source": "platform/registry/projects/pywallpaper.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:34.861Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/pywallpaper",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "radio_special_instruments",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "radio-special-instruments"
+        ],
+        "path": [
+          "repos/radio_special_instruments"
+        ],
+        "publish.repo": [
+          "siwpan/radio_special_instruments"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "version"
+      ],
+      "human_values": {
+        "name": "特殊乐器采样包库",
+        "category": "music",
+        "version": "1.0.0",
+        "manual": true,
+        "note": "CC0 特殊乐器采样包（钢琴/管弦/世界打击乐，4100+ 音频文件）+ 下载与乐器池生成脚本；采样资源本地保留，不入库"
+      },
+      "human_values_source": "platform/registry/projects/radio-special-instruments.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:35.004Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/radio_special_instruments",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "remix",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "remixaudio"
+        ],
+        "path": [
+          "repos/remix"
+        ],
+        "publish.repo": [
+          "siwpan/remix"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "Remix · 音频混音 & 视频合成（独立仓）",
+        "category": "music",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python selfcheck.py"
+        },
+        "note": "音频混音与视频合成（pydub，内置 ffmpeg/ffprobe）；注：registry 里的 id「remix」已属 musickit 单仓内的 remix/ 子目录，本独立仓用 id「remixaudio」"
+      },
+      "human_values_source": "platform/registry/projects/remixaudio.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:35.148Z",
+      "launch_probe": {
+        "command": "python main.py",
+        "basis": "main.py"
+      },
+      "git_remote": "siwpan/remix",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "roleplayer",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "roleplayer"
+        ],
+        "path": [
+          "repos/RolePlayer"
+        ],
+        "publish.repo": [
+          "siwpan/roleplayer"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "gameplay",
+        "manual",
+        "name",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "Role Player 跑团模拟器（原 D20）",
+        "category": "game",
+        "version": "3.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python sim_cli.py --demo"
+        },
+        "gameplay": [
+          "rpg"
+        ]
+      },
+      "human_values_source": "platform/registry/projects/roleplayer.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:35.284Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/roleplayer",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "running-group-simulator",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "paotuan"
+        ],
+        "path": [
+          "repos/running-group-simulator"
+        ],
+        "publish.repo": [
+          "siwpan/running-group-simulator"
+        ],
+        "publish.branch": [
+          ""
+        ]
+      },
+      "human_owned": [
+        "category",
+        "gameplay",
+        "manual",
+        "name",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "跑团模拟器（镜中之失）",
+        "category": "game",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python selfcheck.py"
+        },
+        "gameplay": [
+          "rpg"
+        ]
+      },
+      "human_values_source": "platform/registry/projects/paotuan.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:35.436Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/running-group-simulator",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "sin-virtue-cordis-host",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "sin-virtue-cordis-host"
+        ],
+        "path": [
+          "repos/sin-virtue-cordis-host"
+        ],
+        "publish.repo": [
+          "siwpan/sin-virtue-cordis-host"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "gameplay",
+        "manual",
+        "name",
+        "note",
+        "version"
+      ],
+      "human_values": {
+        "name": "七宗罪VS七美德·Cordis 宿主原型",
+        "category": "prototype",
+        "version": "0.1.0",
+        "manual": true,
+        "gameplay": [
+          "visual-novel"
+        ],
+        "note": "用 Cordis（@deepseek-ai/cordis@4.x）实现的「一切皆插件」架构验证原型，对应《如果从原创的角度出发，这样的测试可以如何设计》第三章；附 cordis-primer.zh.md"
+      },
+      "human_values_source": "platform/registry/projects/sin-virtue-cordis-host.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:35.575Z",
+      "launch_probe": {
+        "command": "npm start",
+        "basis": "package.json scripts.start"
+      },
+      "git_remote": "siwpan/sin-virtue-cordis-host",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "skyrim-lifeline",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "skyrim-lifeline"
+        ],
+        "path": [
+          "repos/skyrim-lifeline"
+        ],
+        "publish.repo": [
+          "siwpan/skyrim-lifeline"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "status",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "霜语 · Frostwords（上古卷轴同人纯文字生存叙事）",
+        "category": "game",
+        "version": "0.1.0",
+        "manual": true,
+        "verify": {
+          "command": "python -m dse_core.cli check --root ."
+        },
+        "note": "2026-11-15 建项：基于 PyPI `dse-core` 0.6.0 的纯 YAML 内容包游戏， Lifeline 式「远端建议 / 主角可能不听 / 等待与回退」机制映射到 dse-core 原生五种 mode（normal / battle / dialogue / trade / diary）。 109 场景 / 8 结局；四层门禁 = 静态 check + 真实引擎 fuzz 采样 + e2e 回放 + 结局覆盖门；另有 `frostwords export-run` 完整流程导出 CLI 与 Windows .cmd 垫片。本仓同时是 allin `tools/repocheck` 的实战校验样本： 由它暴露了发现层假阴性（`enumerate(os.walk())` 误当目录层级）与规则 6 「已声明依赖被静态白名单误报」两处缺陷，修复均已回写 allin。 远端 `gitee.com/siwpan/skyrim-lifeline`（public，MIT）。 剧情数值仍属骨架阶段，未做平衡；完整可玩入口是 `dse play`， `dse export-html` 只支持 normal 模式。",
+        "status": "active"
+      },
+      "human_values_source": "platform/registry/projects/skyrim-lifeline.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:35.717Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/skyrim-lifeline",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "superengine",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "superengine"
+        ],
+        "path": [
+          "repos/superengine"
+        ],
+        "publish.repo": [
+          "siwpan/superengine"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "superengine · 基于 cordis 的三仓「超级引擎」组合仓",
+        "category": "engine",
+        "version": "0.1.0",
+        "manual": true,
+        "verify": {
+          "command": "python selfcheck.py"
+        },
+        "note": "把 worldbuilder / an-engine / 3dworld 组合成一条流水线（契约 + 桥接 + 装配 + 门禁），不吞并三者"
+      },
+      "human_values_source": "platform/registry/projects/superengine.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:35.838Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/superengine",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "tavern-rogue",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "tavern-rogue"
+        ],
+        "path": [
+          "repos/tavern-rogue"
+        ],
+        "publish.repo": [
+          ""
+        ],
+        "publish.branch": [
+          ""
+        ]
+      },
+      "human_owned": [
+        "category",
+        "gameplay",
+        "manual",
+        "name",
+        "version"
+      ],
+      "human_values": {
+        "name": "酒馆异闻录",
+        "category": "game",
+        "version": "1.0.0",
+        "manual": true,
+        "gameplay": [
+          "rpg"
+        ]
+      },
+      "human_values_source": "platform/registry/projects/tavern-rogue.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:35.974Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/tavern-rogue",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "video-generator",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "video-generator"
+        ],
+        "path": [
+          "repos/video-generator"
+        ],
+        "publish.repo": [
+          "siwpan/video-generator"
+        ],
+        "publish.branch": [
+          ""
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "随机视频生成器",
+        "category": "media",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python selfcheck.py"
+        }
+      },
+      "human_values_source": "platform/registry/projects/video-generator.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:36.083Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/video-generator",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "webcopier",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "webcopier"
+        ],
+        "path": [
+          "repos/webcopier"
+        ],
+        "publish.repo": [
+          "siwpan/webcopier"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "verify",
+        "version"
+      ],
+      "human_values": {
+        "name": "网站复制器",
+        "category": "crawler",
+        "version": "1.0.0",
+        "manual": true,
+        "verify": {
+          "command": "python selfcheck.py"
+        }
+      },
+      "human_values_source": "platform/registry/projects/webcopier.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:36.193Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/webcopier",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "weiqi_lab",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "weiqi-lab"
+        ],
+        "path": [
+          "repos/weiqi_lab"
+        ],
+        "publish.repo": [
+          "siwpan/weiqi_lab"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "gameplay",
+        "manual",
+        "name",
+        "note",
+        "version"
+      ],
+      "human_values": {
+        "name": "围棋多语言引擎实验场",
+        "category": "prototype",
+        "version": "1.0.0",
+        "manual": true,
+        "gameplay": [
+          "go"
+        ],
+        "note": "6 语言（Py/Js/Rust/C++/C#/Go）功能对等围棋引擎 + 独立裁判层 + 9 路跨语言循环赛；母仓为 repos/lab（国际象棋版）"
+      },
+      "human_values_source": "platform/registry/projects/weiqi-lab.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:36.340Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/weiqi_lab",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "worldbuilder",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "worldbuilder"
+        ],
+        "path": [
+          "repos/worldbuilder"
+        ],
+        "publish.repo": [
+          "siwpan/worldbuilder"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "version"
+      ],
+      "human_values": {
+        "name": "程序化生成器",
+        "category": "tool",
+        "version": "1.0.0",
+        "manual": true
+      },
+      "human_values_source": "platform/registry/projects/worldbuilder.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:36.487Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/worldbuilder",
+      "local_head": "master",
+      "declared": "registered"
+    },
+    {
+      "name": "worldwright",
+      "entries": 1,
+      "machine": {
+        "id": [
+          "worldwright"
+        ],
+        "path": [
+          "repos/worldwright"
+        ],
+        "publish.repo": [
+          "siwpan/worldwright"
+        ],
+        "publish.branch": [
+          "master"
+        ]
+      },
+      "human_owned": [
+        "category",
+        "manual",
+        "name",
+        "note",
+        "status",
+        "version"
+      ],
+      "human_values": {
+        "name": "worldwright《造界》· 3dworld 世界建模",
+        "category": "engine",
+        "version": "0.1.0",
+        "manual": true,
+        "note": "2026-11-23 登记：本仓 HEAD `206ec7b`（2026-11-23）首发 `0.1.0`，此前在本机检出、 有 origin（`gitee.com/siwpan/worldwright`）、52 个跟踪文件，但 registry 无条目， 长期未被 g17 发现。根因不在本仓：治理仓搬进发布区之前，g17 的完备性检查一直 **SKIP**（详见 `allin.yaml` 的 note），所以「本地有仓、registry 没有」这整类 漏洞都没人判。搬迁修好推导后当场判红，按判据补登记。 定位：《造界》—— 用 3dworld 搭的世界建模工程（12 个 globe 级区域 + 94 模块能力 调度层），依赖 `3dworld`（PyPI 名，导入名 `world3d`）与 numpy；视频是副产品不是目标。 为什么独立成仓：挂 `3dworld-demos`（67 个最小示例的集合）下会被当成附属品 — 见仓内 README。 category 取 `engine`，与 `3dworld-globe` 同口径：同为 3dworld 之上的世界构建工程，非可玩成品。",
+        "status": "active"
+      },
+      "human_values_source": "platform/registry/projects/worldwright.yaml",
+      "human_values_captured_at": "2026-12-07T02:04:36.625Z",
+      "launch_probe": null,
+      "git_remote": "siwpan/worldwright",
+      "local_head": "master",
+      "declared": "registered"
+    }
+  ],
+  "policy": {
+    "machine": "机器字段与扫描值不一致 ⇒ 记 drift（--strict 可判红）",
+    "human": "人工语义字段只登记清单，绝不比对 / 覆盖 / 重新生成",
+    "branch": "publish.branch 判据 = 远端是否存在该分支；非默认但存在 ⇒ 有意发布分支，不算漂移",
+    "implicit": "未登记 branch 时 workshop.js 隐式回退 master，按隐式值对账"
+  },
+  "fingerprint": "e1e086306d57413e988fbd8c769926dc4cff76d0df5cf41f27ae370a46d4bbe7"
+}

@@ -1,0 +1,27 @@
+id: allin-pkm
+name: allin-PKM · 知识库（非作品知识资产集中地：古籍/日记/语料 + 目录登记 + 离线阅读器）
+category: content
+version: 0.1.0
+path: repos/allin-PKM
+checkout: local
+status: active
+manual: true
+note: >-
+  2026-12-07 补登记（远端新增项目，各机拉取对齐；scan-snapshot b37114835b98783d 对账列
+  needs_manual_review——仓内无可判定启动入口，按需人工路径补）：allin 体系「非作品」知识资产
+  集中地——corpora/hushi-diary（胡适日记 1910–1962，4603 篇/237 万字，公有领域）、catalog
+  （目录索引 + 未入库语料元数据登记）、scripts/readers（抓取清洗脚本与单文件离线阅读器，MIT）、
+  docs（复盘与治理文档，CC BY 4.0）；许可细则见仓内 DATASHEET.md / LICENSE-DATA.md。
+  内容资产 ⇒ category: content。version 0.1.0 取自仓内 CITATION.cff，无 git tag。
+  建仓动机见 docs/RETRO-2026-12-06.md（方法论藏内容里/数据残渣/金标同源/路径两份说法，
+  四类同构问题同一失败结构：同一件事两个说法就一定有人用错的那个）。
+  launch 为打开目录（内容仓同 write 先例）；verify 用 `python -m json.tool` 校验仓内
+  MANIFEST.json（无副作用、无三方依赖）。爬虫仓 guji_puller 的两块重资产因许可问题未入本仓，
+  见 README §二。
+launch:
+  command: explorer .
+publish:
+  repo: siwpan98/allin-PKM
+  branch: master
+verify:
+  command: python -m json.tool MANIFEST.json
