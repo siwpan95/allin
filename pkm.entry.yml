@@ -17,6 +17,10 @@ assets:
     kind: spec
     freshness: never
     expires: never
+  - path: docs/记录/交接/**
+    kind: record
+    freshness: never            # 交接项只增不改；按机索引为生成物（tools/build_handoff_index.py）
+    expires: on:状态变化（open→closed）或新增交接节，须重跑 build_handoff_index.py --write
 knowledge:
   refs:
     - repo: allin-governance
