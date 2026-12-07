@@ -66,7 +66,7 @@ def dispatch(args) -> object:
         svc = ctx.tools
         parts = [a for a in args.args if a != '--']
         if not parts:
-            print('用法: allin tools <gitee-release|github-release|github-sync|credential|venv-audit|skills> ...')
+            print('用法: allin tools <gitee-release|github-release|github-sync|credential|venv-audit|shared-env|skills> ...')
             return 1
         tool = parts[0]
         rest = parts[1:]
@@ -82,6 +82,8 @@ def dispatch(args) -> object:
             return svc.credential(name, action)
         if tool == 'venv-audit':
             return svc.venv_audit(rest)
+        if tool == 'shared-env':
+            return svc.shared_env(rest)
         if tool == 'auto-flow':
             return svc.auto_flow(rest)
         if tool == 'skills':
@@ -142,7 +144,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_tools = sub.add_parser('tools', help='工具调度（gitee_release.py / 凭据脚本 / venv 安全巡检 / 全流程推进 / 技能）')
     p_tools.add_argument('args', nargs=argparse.REMAINDER,
                          help='工具名 + 透传参数，如 gitee-release --name X status / credential gitee get '
-                              '/ venv-audit scan <目录> / auto-flow [--quick] / skills')
+                              '/ venv-audit scan <目录> / shared-env plan --env X / auto-flow [--quick] / skills')
 
     p_docs = sub.add_parser('docs', help='文档构建/索引')
     ds = p_docs.add_subparsers(dest='action', required=True)

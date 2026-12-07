@@ -9,6 +9,7 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
+from pathlib import Path
 
 from kernel.cordis import Service
 
@@ -101,6 +102,58 @@ class ToolService(Service):
             raise FileNotFoundError(f'巡检工具不存在: {tool}')
         cmd = [sys.executable, tool] + list(args)
         return _run(cmd, cwd=ROOT)
+
+    # ---- 共享环境：公共核出计划，allin 执行刷新 ----
+    def shared_env(self, args):
+        """调度 allin-governance 的 `venv shared`。
+
+        用法：allin tools shared-env plan --env <共享venv> [--root <repos>] [--only a,b]
+        默认只出计划；`--apply` 才执行计划里的 pip install（高风险，需人在场）。
+        """
+        import json
+        action = args[0] if args else 'plan'
+        if action not in ('plan', 'apply'):
+            print('用法: allin tools shared-env <plan|apply> --env <共享venv> [--root <repos>] [--only a,b]',
+                  file=sys.stderr)
+            return 2
+        rest = args[1:]
+        env_path = None
+        root = os.environ.get('ALLIN_REPOS_ROOT') or str(Path(ROOT).parent / 'repos')
+        only = ''
+        i = 0
+        while i < len(rest):
+            if rest[i] == '--env' and i + 1 < len(rest):
+                env_path = rest[i + 1]; i += 2; continue
+            if rest[i] == '--root' and i + 1 < len(rest):
+                root = rest[i + 1]; i += 2; continue
+            if rest[i] == '--only' and i + 1 < len(rest):
+                only = rest[i + 1]; i += 2; continue
+            i += 1
+        if not env_path:
+            print('shared-env 需要 --env <共享venv>', file=sys.stderr)
+            return 2
+        cmd = [sys.executable, '-m', 'allin_governance', 'venv', 'shared',
+               '--root', root, '--env', env_path]
+        if only:
+            cmd += ['--only', only]
+        proc = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace')
+        out = proc.stdout.strip()
+        if proc.returncode != 0:
+            print(out or proc.stderr[-500:], file=sys.stderr)
+            return proc.returncode
+        try:
+            plan = json.loads(out)
+        except json.JSONDecodeError:
+            print(out)
+            return 0
+        print(json.dumps(plan, ensure_ascii=False, indent=2))
+        if action == 'plan':
+            return 0
+        failed = 0
+        for command in plan.get('install', []):
+            r = subprocess.run(command, shell=True, cwd=ROOT)
+            failed += 0 if r.returncode == 0 else 1
+        return 0 if not failed else 1
 
     # ---- GitHub 建仓 / 转公开 / 增量推送 / 独立复核 ----
     def github_release(self, args):
