@@ -2,7 +2,7 @@
 # 本地检出已移出发布区至 repos-backup/_archive-ai-dacao/。交接卷 §259。
 # 2026-12-04 迁移：本仓已并入 siwpan98/ai-dacao 为 packages/peasy-ai 子包（无共同祖先，非改 URL）；
 # 旧远端均已 404；本地检出归档 repos/_archive-ai-dacao/peasy-ai（.git 保留）。交接卷 §259。
-# 2026-12-07 订正（用户指正，@DESKTOP-KQABATS）：peasy-ai 与 ai-dacao 是两个独立项目、各有独立
+# 2026-12-07 订正（用户指正，留痕见交接卷 2026-12 机器分区）：peasy-ai 与 ai-dacao 是两个独立项目、各有独立
 # 远端——上两条「并入」注释口径废止（仅作历史留痕）；本仓现状 = 独立活跃仓
 # origin=https://gitee.com/siwpan98/peasy-ai.git，publish.repo 随之订正。
 id: peasy-ai

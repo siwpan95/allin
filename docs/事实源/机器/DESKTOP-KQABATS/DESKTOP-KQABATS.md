@@ -1,5 +1,40 @@
 # 机器事实 · `DESKTOP-KQABATS`
 
+> **时点** 2026-12-07 19:20（**@`DESKTOP-KQABATS` weor 回归发布区 + gitee 远端重建 + 全量治理批次** ——
+>   用户指令「从 agent 入手跑一遍管理治理」，前序指令链「dse-engine 重构 weor → 转入发布区 → 建仓推送转公开」：
+>   ① weor 自 `repos-backup/_archive-ai-dacao` 迁回发布区 `repos/weor`（本地 git 历史未断，HEAD `a6f992d`）；
+>   ② gitee 远端重建：命名空间真相 = 登录空间 `siwpan98`（旧 URL `siwpan/weor` 失效 404），
+>   凭据管理器 siwpan98 凭据实测可作 API access_token；发布链 = API 建私仓 → 历史强推（仅覆盖建仓参数
+>   自动生成的 LICENSE 初始提交）→ PATCH 转公开（`private=false` 须带 `name` 字段）→ 匿名核对
+>   （页面 200 / 匿名克隆 / 树一致）；匿名核对抓到 README 本机路径残留（`D:/projects/repos，共 133 仓`）
+>   与分级索引死链（gitee siwpan/allin → github siwpan95/allin），已整改推送；
+>   ③ weor 内核化重构 1.1.0：PyPI 引入 `dse-engine 0.1.0`，五子系统 Service 化（`weor/kernel.py`），
+>   测试 7 项全过；registry `weor.yaml` 恢复登记（publish.repo `siwpan98/weor`），
+>   `facts.json.projects` 投影重生成 `--write`（79=79 对齐）；
+>   ④ 治理批次修复 7 项红：facts_drift / facts_drift --selftest / build_projects --check
+>   （投影 `--write` 重生成 79=79）、`core.hooksPath` 未设（`git config core.hooksPath
+>   tools/gate/hooks`）、agent_regression 0.96→1.0（allin venv 的 allin-governance 元数据
+>   2.5.34 → PyPI 官方 2.5.35 wheel 安装，其 sha256 `d9278724…` 与 BOM 1.0.29 逐字符相符，
+>   同件落位 allin-governance `dist_wheel/` 完成远端在途落地 + README 当前版本字样同步）、
+>   product_version 30 BOM 0 红（官方 wheel 落位后哈希对账过；此前手搓 wheel 哈希不符，
+>   已被官方件替换）、check_arch_assets 全绿（system-architecture.svg 内
+>   packages/allin-governance 版本字样 2.5.34→2.5.35）；peasy-ai.yaml 公共文件机器名泛化
+>   （machine_content_audit 26→25 处，余项存量见下）；
+>   ⑤ **可机检断言**（现场复测 2026-12-07 19:20）：仓根 `E:\projects\repos\allin` 现存；
+>   发布区 `E:\projects\repos` **67 个目录**（实测 `ls | wc -l`；含 weor 回归 +1；
+>   12-01 时点 62 与本值差为 ai-dacao/write 系回归检出等后续变动，非计数错误）；
+>   `core.hooksPath`=`tools/gate/hooks`（实测 `git config core.hooksPath`）；
+>   allin venv 元数据 = 2.5.35（实测 `importlib.metadata`）。
+>   **存量红待裁决**（非本轮引入，台账见交接卷 2026-12）：check_tags 13 笔轻量 tag
+>   （release-v1.0.17…29，改写须推 tag 高风险）、publish_area_gate 6 阻断（ai-dacao/allin-PKM/
+>   cordis-browser/peasy-ai/superengine 各仓内容问题）、repo_hygiene 基线外新增 65 条（多仓），
+>   machine_content_audit 余 25 处（.govrule-baseline.json 24 处为门禁基线对历史月账草稿的
+>   记录性引用，改写须基线放行流程；pkm.entry.yml L6 SIWPAN 属他机分区，跨机不动），
+>   check_machine_trailer 3 笔历史红（666564aa 跨机越权属 SIWPAN 机；629f7a3e/ba0041bc
+>   trailer `@DESKTOP-KQABATS` 格式错——已推不可改写，后续提交 trailer 一律 `Machine: DESKTOP-KQABATS`
+>   不带 @）。
+> **留痕**：[交接卷 2026-12 按机索引 @`DESKTOP-KQABATS`](../../../记录/交接/2026-12.md)。
+
 > **时点** 2026-12-07 09:06（**@`DESKTOP-KQABATS` 月账定时任务提示词并入交接卷 §262.2 同步护栏** ——
 >   @`DESKTOP-KQABATS` 月账任务实名「KQABATS 月账草稿周更」（WorkBuddy automation `88562d94`，周一 09:30；
 >   @`DESKTOP-KQABATS` 无独立 T+1 tick 任务，月账落账由该任务与人工会话承担）：五步护栏

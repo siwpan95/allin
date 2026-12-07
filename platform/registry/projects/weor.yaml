@@ -1,0 +1,27 @@
+# 2026-12-04 曾随归档迁移移出发布区并从 registry 墓碑移除（交接卷 §259）；
+# 2026-12-07 远端恢复：命名空间变更后旧 URL 失效，按发布链重建 gitee siwpan98/weor
+# （建私仓 → 本地历史推送 → 转公开 → 匿名核对），本地仓迁回发布区 repos/weor（历史未断）。
+# 2026-12-07 内核化重构 1.1.0：从 PyPI 引入 dse-engine，五子系统 Service 化（weor/kernel.py）。
+id: weor
+name: weor · AI 小说生成系统（dse-engine 内核 + 离线4策略/LLM 双引擎 + 统一流水线与存储）
+category: ai
+version: 1.1.0
+path: repos/weor
+checkout: local
+status: active
+manual: true
+note: >-
+  2026-12-07 恢复登记（旧条目 2026-12-04 随归档迁移移除，历史见 git；本次按现状重建条目）。
+  AI 小说生成系统：dse-engine 插件内核（PyPI dse-engine>=0.1.0）装配 config/store/llm/engines/
+  pipeline 五 Service，OpenAI 兼容 LLM 适配 + 4 种离线策略 + 统一 SQLite 存储 + CLI/GUI 双入口；
+  测试 7 项全过（unittest discover tests）。创作/AI 双属性，沿用旧条目 category: ai。
+  version 1.1.0 取自仓内 CHANGELOG（2026-12-07 内核化重构条目），无 git tag。
+  siwpan 投资组合分级 ①核心推进（领域 小说/网文，本地AI叙事枢纽）。
+  verify 用 `git log --oneline -1`（仓级全量生成须外部 LLM 端点，不宜作 registry verify）。
+launch:
+  command: python main.py
+publish:
+  repo: siwpan98/weor
+  branch: master
+verify:
+  command: git log --oneline -1

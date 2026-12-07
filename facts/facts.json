@@ -349,10 +349,28 @@
       "project_id": "agent",
       "name": "agent 总控",
       "category": "automation",
-      "version": "1.0.0",
+      "version": "1.3.0",
       "path": "repos/agent",
       "publish_repo": "siwpan/agent",
       "source_file": "platform/registry/projects/agent.yaml"
+    },
+    {
+      "project_id": "ai-dacao-write",
+      "name": "ai-dacao-write · 网文创作工作区（廓者未名夜等连载正文/设定/素材 + 仓级审校工具链）",
+      "category": "content",
+      "version": "1.0.0",
+      "path": "repos/ai-dacao-write",
+      "publish_repo": "siwpan98/ai-dacao-write",
+      "source_file": "platform/registry/projects/ai-dacao-write.yaml"
+    },
+    {
+      "project_id": "ai-dacao",
+      "name": "AI大操练 · 三合一整合（write/paixu/peasy-ai 子包）",
+      "category": "tool",
+      "version": "1.0.0",
+      "path": "repos/ai-dacao",
+      "publish_repo": "siwpan98/ai-dacao",
+      "source_file": "platform/registry/projects/ai-dacao.yaml"
     },
     {
       "project_id": "allin-engine",
@@ -367,10 +385,19 @@
       "project_id": "allin-governance",
       "name": "allin-governance · 治理内核仓（判据真身 + 门禁套件 + 离线体检器）",
       "category": "tool",
-      "version": "2.3.0",
+      "version": "2.5.34",
       "path": "repos/allin-governance",
       "publish_repo": "siwpan/allin-governance",
       "source_file": "platform/registry/projects/allin-governance.yaml"
+    },
+    {
+      "project_id": "allin-pkm",
+      "name": "allin-PKM · 知识库（非作品知识资产集中地：古籍/日记/语料 + 目录登记 + 离线阅读器）",
+      "category": "content",
+      "version": "0.1.0",
+      "path": "repos/allin-PKM",
+      "publish_repo": "siwpan98/allin-PKM",
+      "source_file": "platform/registry/projects/allin-pkm.yaml"
     },
     {
       "project_id": "allin",
@@ -454,6 +481,15 @@
       "source_file": "platform/registry/projects/board-replay.yaml"
     },
     {
+      "project_id": "cordis-browser",
+      "name": "Cordis 浏览器骨架",
+      "category": "tool",
+      "version": "0.0.1",
+      "path": "repos/cordis-browser",
+      "publish_repo": "siwpan/cordis-browser",
+      "source_file": "platform/registry/projects/cordis-browser.yaml"
+    },
+    {
       "project_id": "cordis-py",
       "name": "dse-core（Python 版）· 字典场景引擎",
       "category": "engine",
@@ -495,7 +531,7 @@
       "category": "crawler",
       "version": "1.0.0",
       "path": "repos/crawl-hub",
-      "publish_repo": "siwpan/crawl-hub",
+      "publish_repo": "siwpan98/ai-dacao",
       "source_file": "platform/registry/projects/crawl-hub.yaml"
     },
     {
@@ -549,7 +585,7 @@
       "category": "engine",
       "version": "0.1.0",
       "path": "repos/dse-core",
-      "publish_repo": "siwpan/dse-core",
+      "publish_repo": "siwpan98/ai-dacao",
       "source_file": "platform/registry/projects/dse-core.yaml"
     },
     {
@@ -601,7 +637,7 @@
       "project_id": "govrule",
       "name": "govrule · 治理规则 DSL（四值判据 + 证据 + 基线棘轮）",
       "category": "tool",
-      "version": "1.0.2",
+      "version": "1.33.0",
       "path": "repos/govrule",
       "publish_repo": "siwpan/govrule",
       "source_file": "platform/registry/projects/govrule.yaml"
@@ -611,7 +647,7 @@
       "name": "古籍拉取器",
       "category": "crawler",
       "version": "1.0.0",
-      "path": "repos/hushi_twrj",
+      "path": "repos/guji_puller",
       "publish_repo": "siwpan/guji_puller",
       "source_file": "platform/registry/projects/guji-puller.yaml"
     },
@@ -621,7 +657,7 @@
       "category": "crawler",
       "version": "1.0.0",
       "path": "repos/image-scraper",
-      "publish_repo": "siwpan/image-scraper",
+      "publish_repo": "siwpan98/ai-dacao",
       "source_file": "platform/registry/projects/image-scraper.yaml"
     },
     {
@@ -675,7 +711,7 @@
       "category": "crawler",
       "version": "1.0.0",
       "path": "repos/midjourney_video",
-      "publish_repo": "siwpan/midjourney_video",
+      "publish_repo": "siwpan98/ai-dacao",
       "source_file": "platform/registry/projects/midjourney-video.yaml"
     },
     {
@@ -711,17 +747,8 @@
       "category": "music",
       "version": "1.0.0",
       "path": "repos/mp",
-      "publish_repo": "siwpan/mp",
+      "publish_repo": "siwpan98/ai-dacao",
       "source_file": "platform/registry/projects/mp.yaml"
-    },
-    {
-      "project_id": "music-prompt",
-      "name": "纯音乐提示词生成器",
-      "category": "music",
-      "version": "1.0.0",
-      "path": "repos/music-prompt-generator",
-      "publish_repo": "siwpan/music-prompt-generator",
-      "source_file": "platform/registry/projects/music-prompt.yaml"
     },
     {
       "project_id": "music-prototypes",
@@ -756,17 +783,8 @@
       "category": "crawler",
       "version": "0.8.40",
       "path": "repos/novel-down",
-      "publish_repo": "siwpan/novel-down",
+      "publish_repo": "siwpan98/ai-dacao",
       "source_file": "platform/registry/projects/novel-down.yaml"
-    },
-    {
-      "project_id": "novel-generator",
-      "name": "小说生成器",
-      "category": "ai",
-      "version": "1.0.0",
-      "path": "repos/novel-generator",
-      "publish_repo": "siwpan/novel-generator",
-      "source_file": "platform/registry/projects/novel-generator.yaml"
     },
     {
       "project_id": "novel-reader",
@@ -776,42 +794,6 @@
       "path": "repos/novel-reader",
       "publish_repo": "siwpan/novel-reader",
       "source_file": "platform/registry/projects/novel-reader.yaml"
-    },
-    {
-      "project_id": "novel-run",
-      "name": "novel-run · 集成路线独立验证项目",
-      "category": "tool",
-      "version": "0.1.0",
-      "path": "repos/novel-run",
-      "publish_repo": "siwpan/novel-run",
-      "source_file": "platform/registry/projects/novel-run.yaml"
-    },
-    {
-      "project_id": "novel",
-      "name": "万界归墟生成器",
-      "category": "ai",
-      "version": "1.0.0",
-      "path": "repos/novel",
-      "publish_repo": "siwpan/novel",
-      "source_file": "platform/registry/projects/novel.yaml"
-    },
-    {
-      "project_id": "ollama-generator",
-      "name": "Ollama 文本生成库",
-      "category": "tool",
-      "version": "1.0.0",
-      "path": "repos/ollama_generator",
-      "publish_repo": "siwpan/ollama_generator",
-      "source_file": "platform/registry/projects/ollama-generator.yaml"
-    },
-    {
-      "project_id": "paixu",
-      "name": "paixu · 按拼音排序文本行",
-      "category": "tool",
-      "version": "0.1.0",
-      "path": "repos/paixu",
-      "publish_repo": "siwpan/paixu",
-      "source_file": "platform/registry/projects/paixu.yaml"
     },
     {
       "project_id": "paotuan",
@@ -837,7 +819,7 @@
       "category": "tool",
       "version": "1.0.0",
       "path": "repos/peasy-ai",
-      "publish_repo": "siwpan/peasy-ai",
+      "publish_repo": "siwpan98/peasy-ai",
       "source_file": "platform/registry/projects/peasy-ai.yaml"
     },
     {
@@ -846,7 +828,7 @@
       "category": "media",
       "version": "1.0.0",
       "path": "repos/photo",
-      "publish_repo": "siwpan/photo",
+      "publish_repo": "siwpan98/ai-dacao",
       "source_file": "platform/registry/projects/photo.yaml"
     },
     {
@@ -940,15 +922,6 @@
       "source_file": "platform/registry/projects/roleplayer.yaml"
     },
     {
-      "project_id": "sfx",
-      "name": "音效下载器",
-      "category": "tool",
-      "version": "1.0.0",
-      "path": "repos/sfx-download",
-      "publish_repo": "siwpan/sfx-download",
-      "source_file": "platform/registry/projects/sfx.yaml"
-    },
-    {
       "project_id": "sin-virtue-cordis-host",
       "name": "七宗罪VS七美德·Cordis 宿主原型",
       "category": "prototype",
@@ -1003,15 +976,6 @@
       "source_file": "platform/registry/projects/video.yaml"
     },
     {
-      "project_id": "wav-music-gen",
-      "name": "波形音乐生成",
-      "category": "tool",
-      "version": "1.0.0",
-      "path": "repos/wav_music_gen",
-      "publish_repo": "siwpan/wav_music_gen",
-      "source_file": "platform/registry/projects/wav-music-gen.yaml"
-    },
-    {
       "project_id": "webcopier",
       "name": "网站复制器",
       "category": "crawler",
@@ -1031,11 +995,11 @@
     },
     {
       "project_id": "weor",
-      "name": "Weor",
+      "name": "weor · AI 小说生成系统（dse-engine 内核 + 离线4策略/LLM 双引擎 + 统一流水线与存储）",
       "category": "ai",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "repos/weor",
-      "publish_repo": "siwpan/weor",
+      "publish_repo": "siwpan98/weor",
       "source_file": "platform/registry/projects/weor.yaml"
     },
     {
@@ -1062,17 +1026,8 @@
       "category": "ai",
       "version": "1.0.0",
       "path": "repos/write-agent",
-      "publish_repo": "siwpan/write-agent",
+      "publish_repo": "siwpan98/ai-dacao",
       "source_file": "platform/registry/projects/write-agent.yaml"
-    },
-    {
-      "project_id": "write",
-      "name": "网文创作与素材工作区",
-      "category": "content",
-      "version": "1.0.0",
-      "path": "repos/write",
-      "publish_repo": "siwpan/write",
-      "source_file": "platform/registry/projects/write.yaml"
     }
   ],
   "tiering": [
