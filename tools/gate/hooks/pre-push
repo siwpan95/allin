@@ -59,6 +59,8 @@ if [ -n "${py:-}" ]; then
     "$py" tools/gate/product_version.py || rc=1
     echo "[pre-push] docs_index（文档索引契约）…"
     "$py" tools/gate/docs_index.py || rc=1
+    echo "[pre-push] handoff_index（交接按机索引是否最新）…"
+    "$py" tools/build_handoff_index.py --check || rc=1
 fi
 
 # ---- ② g04 推送就绪（远端同步状态，ls-remote）----
