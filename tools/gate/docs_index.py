@@ -323,6 +323,15 @@ def check_d6(docs: str, rep: Report, enabled: bool) -> None:
             same = os.path.samefile(ap, rp)
         except OSError:
             same = False
+        if not same and os.path.isfile(ap) and not os.path.islink(ap):
+            # symlinks=false 材料化形态（Windows 本机等）：别名被还原为内容=目标名的
+            # 普通文本文件，samefile 穿不透——按内容判同指。
+            # 同族已知问题：g13 把符号链接当普通文件判扩展名（allin-PKM 全量待办 2026-12-06）。
+            try:
+                with io.open(ap, "r", encoding="utf-8") as fh:
+                    same = fh.read().strip() == real
+            except OSError:
+                same = False
         if not same:
             rep.block("D6", "别名指向错误：docs/%s 未指向 docs/%s" % (alias, real))
         else:
