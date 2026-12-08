@@ -76,7 +76,7 @@ pip-audit>=2.7
 #   部署/新机/CI —— 用下面这条已发布版本（索引上的基线，可复现）；
 #   本机开发    —— `pip install -e ../allin-governance`，源码领先时**不要**改这一行；
 #                  发版后把基线抬到新版本号。两边都是 2.x 同一套判据，不存在两份实现。
-allin-governance==2.5.36
+allin-governance==2.6.0
 # 判据的声明式表达（govrule）：与本仓 20 道 Python 门禁同源，日常由 `agent check` 统一调用。
 # 只服务本体系（同 allin-governance），不对外分发。
 govrule==2.2.2
