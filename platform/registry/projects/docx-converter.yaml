@@ -2,7 +2,9 @@ id: docx-converter
 name: docx 文档互转程序
 category: tool
 version: 1.0.0
-path: repos/docx-converter
+# 2026-12-08 功能整合：源码已 subtree 并入 cordis-browser/tools/docx-converter
+# 浏览器内入口见 plugins/light-tools.mjs + apps/shell/light-tools-service.mjs
+path: repos/cordis-browser/tools/docx-converter
 manual: true
 note: |
   PDF / Word / PPT / HTML / MD / TXT 之间的批量互转。input/ 进、output/ 出，一一对应；

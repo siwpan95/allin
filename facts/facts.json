@@ -575,7 +575,7 @@
       "name": "docx 文档互转程序",
       "category": "tool",
       "version": "1.0.0",
-      "path": "repos/docx-converter",
+      "path": "repos/cordis-browser/tools/docx-converter",
       "publish_repo": "siwpan/docx-converter",
       "source_file": "platform/registry/projects/docx-converter.yaml"
     },
@@ -769,6 +769,15 @@
       "source_file": "platform/registry/projects/musickit.yaml"
     },
     {
+      "project_id": "ncmturnmp3",
+      "name": "NCM 加密音乐转换器",
+      "category": "music",
+      "version": "1.0.0",
+      "path": "repos/cordis-browser/tools/ncmturnmp3",
+      "publish_repo": null,
+      "source_file": "platform/registry/projects/ncmturnmp3.yaml"
+    },
+    {
       "project_id": "niulai",
       "name": "《牛来》双引擎复刻工程",
       "category": "game",
@@ -920,6 +929,15 @@
       "path": "repos/RolePlayer",
       "publish_repo": "siwpan/roleplayer",
       "source_file": "platform/registry/projects/roleplayer.yaml"
+    },
+    {
+      "project_id": "sfx-download",
+      "name": "公版音频爬取器",
+      "category": "audio",
+      "version": "1.0.0",
+      "path": "repos/cordis-browser/tools/sfx-download",
+      "publish_repo": null,
+      "source_file": "platform/registry/projects/sfx-download.yaml"
     },
     {
       "project_id": "sin-virtue-cordis-host",

@@ -35,3 +35,7 @@ effects:
   # `--write-baseline` 写基线文件：显式、可审计、由人触发。
   # 除这条路径外，g15 在读路径上只读。
   g15-docs-contract: "write"
+
+  # g23 的 selfcheck 在临时 fixture 目录里 mkdir/unlink/rmdir；读路径只读。
+  # 2026-12-08 补登记：判据套件已含 g23，gate-effects 未同步会触发 C5。
+  g23-skill-routing: "write"

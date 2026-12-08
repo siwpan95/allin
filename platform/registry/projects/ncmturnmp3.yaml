@@ -1,0 +1,13 @@
+id: ncmturnmp3
+name: NCM 加密音乐转换器
+category: music
+version: 1.0.0
+path: repos/cordis-browser/tools/ncmturnmp3
+status: archived
+manual: true
+note: 原 music-prototypes 归档分支 archive/ncmturnmp3；2026-12-08 取回并整合进浏览器轻工具面板
+launch:
+  command: python ncm_batch.py
+verify:
+  # 归档项目：完整自检需要 ffmpeg 与本地 NCM 样本；用 py_compile 做无依赖语法闸门
+  command: python -m py_compile ncm_batch.py
