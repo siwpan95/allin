@@ -2,13 +2,14 @@ id: bilibili-helper
 name: B 站下载助手
 category: crawler
 version: 1.0.0
-path: repos/bilibili-helper-py
+# 2026-12-08 功能整合：源码已 subtree 并入 cordis-browser/tools/bilibili-helper-py
+# 浏览器内能力入口见 plugins/bilibili-helper.mjs + apps/shell/bilibili-service.mjs
+path: repos/cordis-browser/tools/bilibili-helper-py
 manual: true
+note: B站视频/封面下载；Playwright 引擎，登录态与原仓 output/ 保留在原仓原地
 launch:
   command: python main.py
-publish:
-  repo: siwpan/bilibili-helper-py
-  branch: master
+# 不再独立发布：远端删除后 publish.repo 会变成失效事实
 verify:
   # 2026-10-26 补：无头 selfcheck.py（子代理编写，verify_projects.py 复核退出 0）
   command: python selfcheck.py

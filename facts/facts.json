@@ -458,8 +458,8 @@
       "name": "B 站下载助手",
       "category": "crawler",
       "version": "1.0.0",
-      "path": "repos/bilibili-helper-py",
-      "publish_repo": "siwpan/bilibili-helper-py",
+      "path": "repos/cordis-browser/tools/bilibili-helper-py",
+      "publish_repo": null,
       "source_file": "platform/registry/projects/bilibili-helper.yaml"
     },
     {
