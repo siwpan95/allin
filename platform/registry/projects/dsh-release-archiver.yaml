@@ -2,7 +2,9 @@ id: dsh-release-archiver
 name: DSH 发布源码归档流水线
 category: automation
 version: 1.1.1
-path: repos/dsh-release-archiver
+# 2026-12-08 功能整合：源码已 subtree 并入 cordis-browser/tools/dsh-release-archiver
+# 浏览器内能力入口见 plugins/dsh-release-archiver.mjs + apps/shell/dsh-archiver-service.mjs
+path: repos/cordis-browser/tools/dsh-release-archiver
 status: active
 manual: true
 note: >-
@@ -16,7 +18,7 @@ note: >-
   dl_one.sh（逐字沿用本工作区技能 github-release-source-archive-download）、archive_one.sh
   串行编排、verify_tag.sh 硬指标唯一实现（文件数+符号链接数 == zip 条目数、失效链接 0）。
   归档本体不入库，落点由 DSH_ARCHIVE_ROOT 指定（可写在被忽略的 config/local.env，不写死盘符）。
-  远端 `gitee.com/siwpan/dsh-release-archiver`（public）；tag `v1.1.0` = 手动触发改造，`v1.1.1` 修 `dl_one` 临时目录未归一化
+  Gitee 远端已于 2026-12-08 删除（源码子树并入 cordis-browser，GitHub 镜像保留）；tag `v1.1.0` = 手动触发改造，`v1.1.1` 修 `dl_one` 临时目录未归一化
   （Windows 盘符形式 TMPDIR 下新 tag 下载必失败，负向用例发现）；`v1.0.0` 为建项首发；
   master `68d1900` 为提示词改「只调 run.sh」的纯文档提交（未打新 tag）。
   远端仓描述已于 2026-11-02 PATCH 订正为「人工一键触发 run.sh … 平台定时任务仅调用本仓 run.sh」，

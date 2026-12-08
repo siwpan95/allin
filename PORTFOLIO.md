@@ -5,7 +5,7 @@
 > 不预先克隆全量仓库。本索引随远端变化而过期，需刷新时重跑：`python tools/build_portfolio.py --apply`。
 > 简介列里的多段盘符路径已按铁律 5 机械去符盘（远端原文可能仍含盘符）。
 
-**共 70 个仓库**（公开 70 · 私有 0）。
+**共 69 个仓库**（公开 69 · 私有 0）。
 
 ## 全量清单（按仓库名排序）
 
@@ -43,7 +43,6 @@
 | [siwpan/dev-toolkit](https://gitee.com/siwpan/dev-toolkit.git) | — | 0 | 公开 | Tier③ 收敛归档仓：收纳薄原型/薄工具/薄游戏，保留 git 历史（archive/<repo> 分支） |
 | [siwpan/dict-scene-engine](https://gitee.com/siwpan/dict-scene-engine.git) | — | 0 | 公开 | 字典场景引擎 —— 基于 Cordis 4.0 插件架构的文字冒险游戏引擎（场景即字典，能力即插件） |
 | [siwpan/docx-converter](https://gitee.com/siwpan/docx-converter.git) | — | 0 | 公开 | 文档互转程序：能力矩阵 + IR 中间层 + 保真度分级 |
-| [siwpan/dsh-release-archiver](https://gitee.com/siwpan/dsh-release-archiver.git) | — | 0 | 公开 | DeepSeek Harness 发布归档流水线：人工一键触发 run.sh（检测→双格式下载→完整性校验→解压复核）；平台定时任务仅调用本仓 run.sh；判据唯一实现，无 AI 依赖 |
 | [siwpan/dungeon](https://gitee.com/siwpan/dungeon.git) | Python | 0 | 公开 | 地下城小游戏 |
 | [siwpan/dwarf-scrolls](https://gitee.com/siwpan/dwarf-scrolls.git) | — | 0 | 公开 | dwarf_scrolls（自 game-collection 拆分） |
 | [siwpan/four-repo-env](https://gitee.com/siwpan/four-repo-env.git) | — | 0 | 公开 | 四仓协同开发虚拟机环境配置：Hyper-V Windows DevVM + Multipass Ubuntu parity |
