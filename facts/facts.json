@@ -539,8 +539,8 @@
       "name": "CS 音乐盒成品库",
       "category": "music",
       "version": "1.0.0",
-      "path": "repos/csmusic",
-      "publish_repo": "siwpan/csmusic",
+      "path": "repos/cordis-browser/tools/csmusic",
+      "publish_repo": null,
       "source_file": "platform/registry/projects/csmusic.yaml"
     },
     {

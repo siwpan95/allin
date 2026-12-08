@@ -2,16 +2,14 @@ id: csmusic
 name: CS 音乐盒成品库
 category: music
 version: 1.0.0
-path: repos/csmusic
+# 2026-12-08 功能整合：源码已 subtree 并入 cordis-browser/tools/csmusic
+# 浏览器内能力入口见 plugins/csmusic.mjs + apps/shell/csmusic-service.mjs
+path: repos/cordis-browser/tools/csmusic
 manual: true
-note: 94 个 CS 音乐盒 / 1138 首 MP3 成品 + 批量下载脚本；MP3 资源本地保留，不入库
+note: 94 个 CS 音乐盒 / 1138 首 MP3 成品 + 批量下载脚本；MP3 产物留在原地，不入库、不随插件分发
 launch:
   command: python download_mp3.py
-publish:
-  # 2026-10-26 建仓归位：assets/（资源池，盘符随机器） 整体是资源池，其中带脚本的项照 fonts / radio_special_instruments
-  # 的路子建仓入 repos/（仓库区，盘符随机器）；曲目清单 _all_music_urls.txt 已入库，可据此复现全部曲目
-  repo: siwpan/csmusic
-  branch: master
+# 不再独立发布：Gitee 远端删除后 publish.repo 会变成失效事实
 verify:
   # 2026-10-26 补：无头自检（子代理编写，verify_projects.py 复核退出 0）
   command: python selfcheck.py

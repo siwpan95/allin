@@ -43,7 +43,15 @@ except ImportError:  # pragma: no cover - zero-dependency path
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "platform" / "registry" / "projects"
-REPOS = ROOT.parent / "repos"
+# 仓群布局有两种：G:/repos/allin（本仓现状）与 G:/allin（旧布局）。
+# 旧写法 ROOT.parent / "repos" 在前一种下会拼成 G:/repos/repos，误判全部条目不存在。
+_env_repos = os.environ.get("PLATFORM_REPOS_ROOT")
+if _env_repos:
+    REPOS = Path(_env_repos)
+elif ROOT.parent.name.lower() == "repos":
+    REPOS = ROOT.parent
+else:
+    REPOS = ROOT.parent / "repos"
 # g01 铁律 5：绝不写死机器盘符解释器。优先级：ALLIN_PYTHON 环境变量 > 当前解释器。
 _env_python = os.environ.get("ALLIN_PYTHON")
 SYSTEM_PYTHON = Path(_env_python) if _env_python else Path(sys.executable)
