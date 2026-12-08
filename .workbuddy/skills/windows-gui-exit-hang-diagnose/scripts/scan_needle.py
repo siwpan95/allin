@@ -4,7 +4,8 @@ import os
 import sys
 
 NEEDLE = b"can't open file for write"
-ROOT = sys.argv[1] if len(sys.argv) > 1 else r"G:\repos\3dworld\.venv"
+# 默认扫当前目录；G 盘等机器特定路径一律由调用方显式传入。
+ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 MAXSZ = 80 * 1024 * 1024
 
 hits = []

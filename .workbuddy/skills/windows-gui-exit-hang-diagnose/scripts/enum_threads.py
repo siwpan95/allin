@@ -1,9 +1,13 @@
 # -*- coding: utf-8 -*-
 """枚举探针进程的线程数（Toolhelp32Snapshot），对比 hang vs 正常。"""
 import ctypes
+import os
+import sys
 from ctypes import wintypes
 
-TMP = r"C:\Users\psw\WorkBuddy\2026-10-08-19-12-15\.workbuddy\tmp"
+# PID 文件目录：参数 > 环境变量 > 当前目录。不写死任何机器路径——
+# 2026-12-08 清 g01.dead-root：原默认为旧机 C:\Users\psw\...，换机即失效。
+TMP = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("WORKBUDDY_TMP", ".")
 TH32CS_SNAPTHREAD = 0x00000004
 
 
