@@ -22,7 +22,8 @@
 >   hygiene 通过（豁免 241/47 行）；发布区 67 目录不变；修复外推 4 仓均 HEAD=ls-remote
 >   （superengine 2130e2d / ai-dacao affa5cd→7d52e1d / llm-dialogue-history 69f2018 /
 >   allin 本批）。
-> **留痕**：[交接卷 2026-12 按机索引 @`DESKTOP-KQABATS`](../../../记录/交接/2026-12.md)。
+> **收口补记（2026-12-08 08:37）**：全量门禁终测 fail 10→7→2→**1**。rebase 远端遣返批次带入的 7 项新红已逐项处置：mcp memory.promotable（记忆卷解散态如实降级 + 自检 id 偏移纠正，SELFTEST OK）、复评台账 E1（清卷悬空行号改描述式，audit-check 通过）、docs_index D14（裸 §263 改描述式，blocking=0）、pytest 三文件合跑与 relative_refs 首轮（改树窗口污染，复跑绿）。relative_refs 15 条新死链中本机 KQABATS 分区 4 条已修（遣返相对层级 + 记忆卷解散描述式），他机分区 11 条棘轮冻结 + 交接 §264 跟进（new=0）。**唯一存留红**：check_machine_ledger 29 条 = DESKTOP-8RSV60V 机月账引用清卷后悬空节号（他机分区跨机不动），交接卷 §264 已发请求，待该机收敛后闭合。本机提交链已全部推双端（HEAD b55f184）。
+> **留痕**：[交接卷 2026-12 按机索引 @`DESKTOP-KQABATS`](../../../记录/交接/2026-12.md)（§264 交接项）。
 
 > **时点** 2026-12-07 19:20（**@`DESKTOP-KQABATS` weor 回归发布区 + gitee 远端重建 + 全量治理批次** ——
 >   用户指令「从 agent 入手跑一遍管理治理」，前序指令链「dse-engine 重构 weor → 转入发布区 → 建仓推送转公开」：
