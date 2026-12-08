@@ -265,6 +265,47 @@ def _has_python(repo: Path) -> bool:
     return False
 
 
+def _registry_paths() -> dict[str, str]:
+    """读本仓 registry 的 `id → path`，用于识别「源码已并入别处」的仓。
+
+    为什么需要（2026-12-09 实测）：本工具按 `--repos-root` 扫一级目录，只看有没有 `.git`，
+    不看 registry 登记的 path。于是 `repos/docx-converter`（旧独立工作树）也被当成待补仓，
+    给它补了 cli.py 还试图推送 —— 而 registry 早在 2026-12-08 就把 path 改指
+    `repos/cordis-browser/tools/docx-converter`，并明确「已删除 Gitee 独立远端，
+    源码只随 cordis-browser 子树发布」。**给已迁走的副本补 CLI 是白做。**
+
+    只解析受控子集（id / path 两个标量），不引 yaml 库。
+    """
+    base = Path(__file__).resolve().parents[1] / "platform" / "registry" / "projects"
+    out: dict[str, str] = {}
+    if not base.is_dir():
+        return out
+    for f in sorted(base.glob("*.yaml")):
+        rid = rpath = ""
+        for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
+            if line.startswith("#") or not line.strip():
+                continue
+            if line.startswith("id:"):
+                rid = line.split(":", 1)[1].strip()
+            elif line.startswith("path:"):
+                rpath = line.split(":", 1)[1].strip()
+        if rid and rpath:
+            out[rid] = rpath
+    return out
+
+
+def _moved_away(name: str, registry: dict[str, str]) -> str:
+    """该仓的源码是否已并入别处；返回去向（空串=没迁走）。"""
+    declared = (registry.get(name) or "").rstrip("/")
+    if not declared:
+        return ""
+    # 大小写不敏感比较：registry 写 `repos/RolePlayer`，目录名是 `roleplayer` ——
+    # 同一仓的两种写法，判成「已迁走」会把它错误跳过（2026-12-09 实测误报）。
+    if declared.lower() == f"repos/{name}".lower():
+        return ""
+    return declared
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="发布区统一 CLI 入口铺设")
     ap.add_argument("--repos-root", default=os.environ.get("PROJECTS_ROOT", ""))
@@ -281,12 +322,18 @@ def main(argv: list[str] | None = None) -> int:
     rp = Path(root)
     only = {s.strip() for s in args.only.split(",") if s.strip()}
 
+    registry = _registry_paths()
     todo: list[dict] = []
     skipped: list[dict] = []
     for repo in sorted(rp.iterdir()):
         if not repo.is_dir() or not (repo / ".git").exists():
             continue
         if only and repo.name not in only:
+            continue
+        moved = _moved_away(repo.name, registry)
+        if moved:
+            # 已并入别处：给这个副本补 CLI 不会进发布链，反而制造第二份真相。
+            skipped.append({"repo": repo.name, "why": f"已并入 {moved}（registry 口径）"})
             continue
         if (repo / CLI_NAME).exists():
             skipped.append({"repo": repo.name, "why": "already-has-cli.py"})
