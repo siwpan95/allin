@@ -4,6 +4,7 @@ category: player
 version: 1.0.0
 path: repos/pluginplayer
 manual: true
+note: 2026-12-08 播放器二选一未选它：原生 Qt/FFmpeg 构建体量大，浏览器整合选 localplayer；本仓保留不删。
 launch:
   command: run.bat
 publish:

@@ -4,8 +4,11 @@ category: tool
 version: 1.0.0
 path: repos/markdown
 manual: true
+note: 2026-12-08 整合：浏览器轻工具提供 README 无头导出 HTML 并打开；Tkinter GUI 保留原仓。
 launch:
   command: python main.py
+verify:
+  command: python -m py_compile main.py
 publish:
   # 2026-10-26 建仓并纳入治理：原发布区 local/write 一类的本地区项目，
   # 迁至 repos/（仓库区，盘符随机器） 后统一在 allin registry 登记（去符盘纪律：只写 repos/<仓名>）

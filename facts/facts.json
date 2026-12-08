@@ -697,6 +697,15 @@
       "source_file": "platform/registry/projects/lab.yaml"
     },
     {
+      "project_id": "localplayer",
+      "name": "轻量本地媒体播放器",
+      "category": "player",
+      "version": "1.3.2",
+      "path": "repos/localplayer",
+      "publish_repo": null,
+      "source_file": "platform/registry/projects/localplayer.yaml"
+    },
+    {
       "project_id": "magic-tower",
       "name": "魔塔 · Python ECS 版",
       "category": "game",
@@ -870,8 +879,8 @@
     {
       "project_id": "piano",
       "name": "web-audio-synth · 单文件合成器 + 四轨音游",
-      "category": "unclassified",
-      "version": "0.0.0",
+      "category": "media",
+      "version": "1.0.0",
       "path": "repos/piano",
       "publish_repo": "siwpan/piano",
       "source_file": "platform/registry/projects/piano.yaml"
