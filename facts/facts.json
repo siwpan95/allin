@@ -665,8 +665,8 @@
       "name": "古籍拉取器",
       "category": "crawler",
       "version": "1.0.0",
-      "path": "repos/guji_puller",
-      "publish_repo": "siwpan/guji_puller",
+      "path": "repos/cordis-browser/tools/guji_puller",
+      "publish_repo": null,
       "source_file": "platform/registry/projects/guji-puller.yaml"
     },
     {

@@ -2,17 +2,11 @@ id: guji-puller
 name: 古籍拉取器
 category: crawler
 version: 1.0.0
-path: repos/guji_puller
 manual: true
-note: 古籍拉取器（原 hushi_twrj 胡适日记全档，2026-12-01 转型）：胡适日记归档 + 殆知阁/Kanripo/维基文库多来源拉取（纯标准库，零第三方依赖）
+path: repos/cordis-browser/tools/guji_puller
+note: 2026-12-08 源码 subtree 并入 cordis-browser/tools/guji_puller；新增 runoob 源；轻工具提供刷新索引/自检。
 launch:
-  command: python crawl/build_all.py
-publish:
-  # 2026-10-26 建仓并纳入治理；id 用连字符（登记 id 受 ^[a-z0-9][a-z0-9-]*$ 约束，
-  # 下划线非法），publish.repo 用远端权威仓名。2026-12-01 仓更名 hushi_twrj → guji_puller；
-  # path 记本地检出目录名（g17 明确允许 path 与远端名不同），本地改名落地后再同步此字段。
-  repo: siwpan/guji_puller
-  branch: master
+  command: python cli.py launch
 verify:
   # 2026-10-26 补：无头 selfcheck.py（子代理编写，逐项实测退出 0；见 tools/gate/audit/projects_verify.json）
   command: python selfcheck.py
