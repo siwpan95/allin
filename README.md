@@ -23,7 +23,7 @@
 2. **治理载体与执行器**：
    - [`platform/`](platform/README.md) —— Node 零依赖集成平台（门户 + 注册表 + 门禁）。
    - [`console/`](console/README.md) —— 治理控制台（Electron 45）把 151 条登记变成可点操作面：
-     项目启停走 `@allin/core` 共享 pid 表，插件经 cordis-js 加命令/面板（[`SPEC-205`](docs/规范/SPEC-205-allin-console契约.md)）。
+     项目启停走 `@allin/core` 共享 pid 表；治理控制台已于 2026-12-09 迁出本仓、在 cordis-browser 内代码级整合（[迁移记录](docs/记录/迁移-门户迁出-2026-12-09.md)）。
    - `allin-governance repocheck` —— 离线仓库体检器（30 条仓体规则 + 20 条可选治理门禁规则，零第三方依赖）。
    - `allin-governance scan` —— 发布区扫盘：项目指纹、重复检出、迁移残留（只报告不处置）。**随包分发**为 `allin-governance scan`。
    - `allin-governance deps` —— 依赖体检：`requirements` 声明 · 解释器实装 · 仓内 import 三者对账。**随包分发**为 `allin-governance deps`。

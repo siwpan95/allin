@@ -4,7 +4,7 @@
 > **怎么用**：想找东西先在这里搜；**不要**靠翻目录。找"规矩"看 `规范/`，找"现在的值"看 `事实源/`，找"当时怎么发生的"看 `记录/`。
 > **谁保证它不过期**：`python tools/gate/docs_index.py`（判据 D1–D19）——文件没登记、登记没文件、规范缺头部、规范名带日期、分类错位、ASCII 别名缺失、交接卷断号、计划闭环、事实源留痕、**本行自述份数与实际不符**，任一条都报红。
 > **分类判据与命名规则**：见 [`规范/SPEC-005-文档枢纽契约.md`](规范/SPEC-005-文档枢纽契约.md)。
-> **时点** 2026-12-07 ｜ **覆盖** 根 4 + 规范 23 + 事实源 76 + 记录 98 = **201 份**（不含 `历史/`（别名 `md/`）历史树 232 篇）
+> **时点** 2026-12-07 ｜ **覆盖** 根 4 + 规范 22 + 事实源 76 + 记录 99 = **201 份**（不含 `历史/`（别名 `md/`）历史树 232 篇）
 > ⚠ **本行份数由门禁 D8 逐次核对**：改完文档忘了改这里的数字会直接报红（2026-09-28 曾出现「头部写 51 / 实际 49」）。
 
 | 类别 | 目录 | ASCII 别名 | 是什么 | 可变性 |
@@ -27,7 +27,7 @@
 | HUB-05 | [`事实源/README.md`](事实源/README.md) · [`记录/README.md`](记录/README.md) · [`记录/交接/README.md`](记录/交接/README.md) | 各类准入判据与卷宗规则 |
 | HUB-06 | [`新人开发上手指南.md`](新人开发上手指南.md) | **已退役（2026-11-29）**：迁移页，指向 `agent/docs/guide/` 的两册 HTML（使用册=三仓 / 开发册=四仓）。旧七步教程定位模糊、版本写死，改由 `agent guide build/check/run` 维护 |
 
-## 二、规范（`规范/`，23 份）
+## 二、规范（`规范/`，22 份）
 
 **头部契约字段**：编号 / 效力 / 状态 / 生效 / 最后修订 / 适用面 / 承载体 / 引用格式（`SPEC-005` §5，门禁 D3 校验）。
 
@@ -63,7 +63,6 @@
 | SPEC-202 | [foolproof-operation 契约](规范/SPEC-202-foolproof-operation契约.md) | 准则 | 生效 | 2026-09-23 | Cordis 式内核 + USN 索引的黄金值与两条只读纪律 | 271/271 测试 |
 | SPEC-203 | [allin-platform 契约](规范/SPEC-203-allin-platform契约.md) | 准则 | 生效 | 2026-10-26 | 平台架构地图 + 文档税表 + platform.yaml 清单规范 + **发行仓可替换性契约**（2026-11-13：模式层 / 实例层分离、发现参数、换仓 SOP、借鉴来源记账） | `platform/scripts/check.mjs` · `platform/scripts/discover_repos.mjs` · `platform/harness/` |
 | SPEC-204 | [系统架构](规范/SPEC-204-系统架构.md) | 准则 | 生效 | 2026-11-04 | 「制度+枢纽+执行器」三位一体分层架构、安全边界汇总、依赖与可移植性（ADR-0007 自 `architecture/` 迁入） | `architecture/*.svg` · `architecture/adr/` |
-| SPEC-205 | [allin-console 契约（治理控制台）](规范/SPEC-205-allin-console契约.md) | 准则 | 生效 | 2026-11-22 | Electron 外壳 + CLI 总线 + JS cordis 插件宿主；83 项目统一 CLI 对接（2026-11-25 复测）；**不做 Chromium 内核分支**（定位为开发者治理控制台） | `console/scripts/check.mjs` · `console/packages/cli-bus`· `console/packages/cordis-js` |
 | SPEC-206 | [公共核边界](规范/SPEC-206-公共核边界.md) | 准则 | 生效 | 2026-11-25 | 「什么东西该进公共核」的四问判据（复用面/爆炸半径/变化频率/谁 maintain）+ 该进的七类（判定器/采集器/骨架执行器/只读模板/通用工具/通用文档/接口契约）+ 不进的五类（实例台账/机器特化/项目集成/记录/产物）+ 上提流程与体检命令；借鉴 IDP 的 golden path 与 setuptools 只读铁律 | `packages/allin-governance/pyproject.toml` · `pyproject.toml`（toolkit）· `docs/规范/` · `工具/machine_content_audit.py` |
 | SPEC-207 | [门禁三层分工与防漂移](规范/SPEC-207-门禁三层分工与防漂移.md) | 铁律 | 生效 | 2026-12-01 | pre-commit（秒级离线）/ pre-push（可联网，推前一次）/ CI（全量不可绕）三层分工与归属判据；网络不可达时 pre-push 输出 UNVERIFIED 放行而底线留 CI（--strict）；§3 防漂移四判据 C1–C4 双向校验（声明↔脚本，漏登与多登都判红）；**已知缺口如实登记**：check:precommit 现指向全量脚本，故 pre-commit 实际跑的是全量而非快速子集 | `tools/gate/hooks/{commit-msg,pre-commit,pre-push}` · `tools/gate/gate-layers.yml` · `tools/gate/check_hook_layers.py` |
 | SPEC-901 | [治理 persona 段存档](规范/SPEC-901-治理persona段存档.md) | 存档 | 生效 | 2026-09-24 | 出厂 preset 内联治理段的逐字节存档 + 双 SHA256 | `g14-preset` |
@@ -154,7 +153,7 @@
 | FACT-75 | [产品版本-1.0.30.yml](事实源/产品版本-1.0.30.yml) | 2026-12-08 | **四仓整体打包第三十一个 BOM**（产品版本 1.0.30）：组件版本 allin 0.1.0 / agent 1.3.2 / govrule 2.2.2 / allin-governance 2.5.36；**首次带上 tag 的组件**：allin-governance（`v2.5.36`）；三 pip 组件 wheel 与 wheel_sha256 齐备；现场生成于 11:43；机器生成、只增不改 | [`SPEC-007`](规范/SPEC-007-四仓产品版本与BOM契约.md) · `tools/gate/product_version.py` |
 | FACT-76 | [产品版本-1.0.31.yml](事实源/产品版本-1.0.31.yml) | 2026-12-08 | **四仓整体打包第三十二个 BOM**（产品版本 1.0.31）：组件版本 allin 0.1.0 / agent 1.3.2 / govrule 2.2.2 / allin-governance 2.6.0；三 pip 组件 wheel 与 wheel_sha256 齐备；现场生成于 14:26；机器生成、只增不改 | [`SPEC-007`](规范/SPEC-007-四仓产品版本与BOM契约.md) · `tools/gate/product_version.py` |
 
-## 四、记录（`记录/`，98 份，**只增不改，不作为约束**）
+## 四、记录（`记录/`，99 份，**只增不改，不作为约束**）
 
 ### 4.1 交接（逐轮事实流水，按月分卷）
 
@@ -246,11 +245,13 @@
 
 | REC-TO-14 | [RadixAttention 适用性评估](记录/专题/RadixAttention适用性评估_2026-11-19.md) | 2026-11-19 | 判定 **本体不适用**（两仓无推理服务：`write` 零 LLM、本仓仅 GraphRAG 调外部 `gpt-4o-mini`；3060 12 GB 撑不起可比质量）；API 侧前缀缓存虽 50× 差价，但全库 730 万 token 单遍上限仅约 US$1.1，不做；**唯一真发现**是 `/repos/write` 约 42.2% 汉字重复存放（废土旅法师 81.0%），据此落地「派生整档不进检索」+ 审校豁免扩族（提交 `dc9d096`） |
 | REC-TO-15 | [发布区治理闭环落地](记录/专题/发布区治理闭环落地_2026-11-21.md) | 2026-11-21 | 全哥定调「allin 服务对象应是 `repos/`」后的落地：20 道门禁此前对 139 个被管仓**零覆盖**，本轮把 repocheck 接入发布区并建逐项豁免台账。error **285→9**、健康分 9.2→9.5、0 阻断（7 项版本/许可业务决策登记待裁决、2 项实证豁免）。修正 9 处判据过严（license 三处齐全/PEP621 file 形态/中文标题 `\b`/README 模板占位/版本取 vendor 与日期 tag/二进制资产误报/URL 当密钥/治理留痕当死路径）+ 修复约 60 仓真实数据缺口（README/requirements/去符盘/许可证声明），新建 4 个补写工具与 `publish_area_gate.py`，判据改动均连带自检（repocheck 83/83、platform 75/75）。两处新坑：`git ls-files` 中文 quotepath 转义、路径替换形态优先级。未做：CI 覆盖仍 13/139（`.gitee/` 多为 issue 模板非 workflow）、另两机未复核、待裁决项未擅改 |
-| REC-TO-16 | [基于开源内核二次开发桌面端自研浏览器深度调研](记录/专题/自研浏览器_开源内核二次开发_桌面端深度调研_2026-11-22.md) | 2026-11-22 | 桌面同名调研稿原样收录（此前仅在 `SPEC-205` §10 留有 Downloads 外部指针）：桌面端自研的唯一务实路线是 Chromium 下游分支跟随；POC 3～5 人/4～6 周、正式版 12～18 人/6～9 月、首年 1,500万～3,000万元（**均为估算**）；真正成本是长期跟版（Chrome 已改双周发布）而非首版。四大多低估风险＝上游同步落点/签名与更新链/国密信创/扩展生态壁垒；给「治理控制台**不做内核分支**」的 `SPEC-205` 提供技术对照，非实施要求 |
+| REC-TO-16 | [基于开源内核二次开发桌面端自研浏览器深度调研](记录/专题/自研浏览器_开源内核二次开发_桌面端深度调研_2026-11-22.md) | 2026-11-22 | 桌面同名调研稿原样收录（此前仅在已移除的 `SPEC-205` §10 留有 Downloads 外部指针（该规范 2026-12-09 实体移除））：桌面端自研的唯一务实路线是 Chromium 下游分支跟随；POC 3～5 人/4～6 周、正式版 12～18 人/6～9 月、首年 1,500万～3,000万元（**均为估算**）；真正成本是长期跟版（Chrome 已改双周发布）而非首版。四大多低估风险＝上游同步落点/签名与更新链/国密信创/扩展生态壁垒；给「治理控制台**不做内核分支**」的 `SPEC-205` 提供技术对照，非实施要求 |
 | REC-TO-17 | [仓根迁入发布区与门禁纳入 repocheck](记录/专题/仓根迁入发布区与门禁纳入repocheck_2026-11-23.md) | 2026-11-23 | 全哥指令「将 `/allin` 转入 `/repos`，将门禁纳入 repocheck」。① **搬迁**：junction 自引用使目录不可 rename（`docs/` 4 个 + `node_modules/@allin` 6 个），摘链后逐项 rename，`docs` 因瞬时句柄走 `robocopy`（385 文件/5,295,997 字节逐数一致）；`.venv` launcher 内嵌旧绝对路径 ⇒ uv 重建 3.12.13。② **五处发布区推导修正**（Python 4 + JS 3 个落点），统一判据「父目录名是 `repos` 则取父目录」——修好前 `g17` 完备性**长期 `SKIPPED`（not a pass）**、`repo_hygiene`/`publish_area_gate` 静默报 `no-publish-area`，143 仓一个没扫；修好后**当场判出 2 个未登记仓**（`allin`、`worldwright`）。③ **门禁纳入 repocheck**：新增 `rules_gate.py`（规则 31–50，20 条），只复用每道门的 `--root` + 退出码契约、不 import 内部函数 ⇒ 判据仍只有一份；`profileProbe` 按 `registry.json` 补传 `--no-profile`；**按项目裁剪而非逐条 SKIP**（否则 20 条 SKIP 把发布区健康分 9.5 压到 9.0）；默认关（实测 90 s/仓），`--gates` 启用，`--dump-profile` 新增 `gate_rules`。④ **台账**：registry 148→150、`facts.json` 重生成、`PORTFOLIO` 139→143 三处（svg/SPEC-204）联动、`SIWPAN.md` 仓根与仓数（143 目录/142 `.git`/142 origin）订正。⑤ 顺带修 `3dworld` 源码版本 0.7.6→0.9.6（声明 < tag 属真缺陷）、补本仓 README「许可」章节。验收：`status=clean fail=0`、20/20、`publish_area_gate verdict=PASS blocking=0`、repocheck 门禁族 20/20、自检 83/83。未做：未把 `run_all_gates.sh` 切到单一入口（权威仍是 `npm run check:governance`）、另两机未真机验证、移动期句柄持有者未定位 |
 | REC-TO-18 | [四仓整体打包项目书](记录/专题/四仓整体打包_项目书_2026-12-01.md) | 2026-12-01 | **只出计划不实施**：superengine 家族整体打包打通（见交接卷 2026-12 卷二百五十四节）后按同型路线为 allin 四仓（agent/allin/allin-governance/govrule）出项目书。调研结论：uv workspace 违四仓独立性、PEP 508 git 直连属供应链风险、PyPI+Trusted Publishing ✓（allin-governance 发版线已同构）、pipx/uv tool 消费形态 ✓（P2）。四仓现状盘点（wheel 化视角）：allin-governance 最高（发版线母版）、govrule/agent 未验证、allin 混合仓（Node 面不能进 wheel）是最大未知项。分期 P0 净室装配验证（判据用今日实测的 agent check 全绿/wiring 0 fail/capabilities 61/61）→ P1 发行自动化（发版线模板化 + BOM 接 wheel sha256 + CI 代发）→ P2 uv tool 消费形态。验收判据 G-P0~P2 五条能红能绿；**四项决策请求待主理人放行**（allin wheel 化面 / PyPI 范围 / uv vs pipx / 节奏） |
 | REC-TO-18 | [PKM 增强可行性评估](记录/专题/PKM增强可行性评估_2026-11-23.md) | 2026-11-23 | 全哥「增强现有相关技术（而非引入），按性价比推进」。**先量数据再设计**：排除 junction 别名后实测 122 份真身文档 / 301 条图内引用 / **零入链 0 份** —— 后者直接否掉「孤儿文档检测」（D1 已强制全量登记）。联网调研三条硬结论：① Karpathy LLM Wiki Pattern（2026-04）：几百页语料靠 markdown 链接路由即可，向量/图检索要到百万级文档才赢，其实测 token 比向量 RAG 低 95%；② 专名密集语料纯语义检索会失效（实测搜 `twscrape` 只返回同类工具），本仓满地 `g17`/`D12`/`SPEC-204`，字面匹配才是主力；③ SQLite FTS5 trigram 中文可零分词但**两字词搜不到**、索引膨胀 3–5 倍，且与现有 MCP BM25 功能重叠。**落地唯一高性价比项**：`tools/docs_backlinks.py` + CLI `allin docs backlinks`（纯标准库 150 行，零依赖，不写盘），给「改这份文档会波及谁」提供带行号的反向清单（实测 SPEC-001 被 11 处正文引用）。**明确不做**：GraphRAG 全量（骨架保留，触发条件写死）、本地 embedding、图谱可视化、孤儿检测、FTS5 暂缓。判据：不引入重依赖、派生数据不进仓。另：规则 22 `.npmrc` 只看文件名误伤镜像配置 → 改内容门；规则 23 把交接卷「扫描哪些密钥模式」的文档陈述当泄密 → 改「文档后缀 + 同行说明语境」才放行，均配正反例（repocheck 87/87） |
 | REC-TO-19 | [非 Python 项目分发缺口](记录/专题/非Python项目分发缺口_2026-11-24.md) | 2026-11-24 | 全哥「多副本是因没上传 PyPI 才复制，应改引用方式；而非 Python 项目的对应内容缺失」。**先量底数再谈方案**：73 个子项目里只有 **1 个**真在 PyPI 上（music-player），其余 6 个有 pyproject 的全 404，63 个无打包标识（56 纯 Python 源码）。第二个硬阻碍：`calculator`/`print`/`pdf`/`fonts` 等 12 个通用名 **11 个已被 PyPI 占用**，原名发布不可行。**落地**：九个纯 Python 工具合并为 `allin-toolkit`（单一入口 `toolkit <子命令>`，不注册九个 console_script 以免 PATH 塞满与重名），已发 0.1.0；源码一份、package-dir 映射不复制。两个只能实测发现的坑：① calculator 的嵌套子包 `calculator/calculator/` 不逐个声明就不进 wheel；② 脚本式工具靠「脚本目录在 sys.path[0]」import 同级包，装进包后必须补 sys.path（9 个里至少 2 个立刻报错）。**能力边界**：九个工具全部 tkinter GUI，无头环境能装能 --list 但起不来 —— 本包解决分发与更新，不解决 GUI 无头可跑。**非 Python 缺口**：不是漏文件而是**能力不对等** —— Python 有 pip 这条路（虽需先打包改名），JS 有 npm 但全未发布，C++ 根本没有。故「复制大于删除」在非 Python 侧仍成立，不是保守而是无替代物。决策：应用类保留源码 + archive 引用；非 Python 只记账不强行统一 |
+
+| REC-TO-20 | [门户迁出 allin：代码级整合与治理能力聚拢](记录/迁移-门户迁出-2026-12-09.md) | 2026-12-09 | **SPEC-205 实体移除**（仅月账留痕）；`console/` 整体迁出（30 受控文件），UI 源码入 `cordis-browser/apps/allin-portal/`（`cordis://portal` 直供、非快照），`scripts/sync-portal.mjs` 门禁校验产物；治理判断聚拢 `allin-governance`（新增 `ports check`，`repocheck --only-gates` 覆盖门禁红项），浏览器侧三个自带判断的插件删除（重复冗余）。架构判据：判断归治理层、展示归浏览器、事实归 allin |
 
 ### 4.4 外部 · 快照
 

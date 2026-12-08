@@ -158,22 +158,18 @@
 - **API 契约**：见同仓 `platform/apps/portal/openapi.yaml`（OpenAPI 3.0.3，13 条路径，
   含请求/响应 schema 与示例；由真实源码生成，非推测）。
 
-#### 2.3.1 治理控制台 —— `console/`（2026-11-22 起，platform 的**客户端**）
+#### 2.3.1 治理控制台（2026-12-09 已迁出本仓）
 
-不是第四条执行面，而是 `platform` 的可视客户端：把 83 条登记从命令行搬到可点操作面。
-契约见 [`SPEC-205`](SPEC-205-allin-console契约.md)。
+不是第四条执行面，而是 `platform` 的可视客户端。**2026-12-09 整体迁出**：
+UI 源码在 `cordis-browser/apps/allin-portal/`（`cordis://portal` 直供），
+治理面板判断能力聚拢在 `allin-governance`（`repocheck --only-gates` / `ports check` / `facts`），
+本仓只保留事实源（`platform/registry/`）。原 `console/` 目录已删除，
+原 SPEC-205 规范**实体移除**，仅在本机月账留痕。
 
-- **复用不复制**：项目清单读 `@allin/core` 的 `loadRegistry`；启停走 `startEntry` / `stopEntry`，
-  **不自建 pid 表 / 端口表 / 项目清单** —— 与门户、CLI 共享 `running.json`，console 重启后状态自动恢复。
-- **CLI 是唯一总线**：`info` / `version` / `selfcheck` / `launch` / `stop` / `logs`，子命令白名单收口在主进程；
-  83 条规则里只有 31 个真实现了 `info`（该覆盖数为 2026-11-22 口径，本轮未复测；其余属 B0′/B3 待补批次）。
-- **插件**：`packages/cordis-js`（`@cordisjs/core` 3.18.1）只开三个扩展点
-  `console.command` / `console.panel` / `console.on`，能力经 `ctx.deps` 注入。
-  ⚠ 与 `kernel/` 的 cordis-py 4.0.0 **不是同一条版本线**，也不共用插件。
-- **边界（SPEC-205 §0 的反向判据）**：删掉所有网页标签页它依然成立。**不做** Chromium 内核分支、扩展商店、
-  DRM、账号同步 —— 那些是浏览器产品的成本，与本仓的治理价值无关。
-- **进程模型**：`BaseWindow` + `WebContentsView`；渲染层 `contextIsolation` + `sandbox` + 无 Node，
-  主进程独占 spawn。P1 的多标签位已预留，尚未接。
+- 迁移记录：[`docs/记录/迁移-门户迁出-2026-12-09.md`](../记录/迁移-门户迁出-2026-12-09.md)
+- 架构判据（2026-12-09 全哥定调）：**判断归治理层、展示归浏览器、事实归本仓**。
+- 反向判据仍成立：删掉所有网页标签页，治理价值不变；**不做** Chromium 内核分支、扩展商店、
+  DRM、账号同步 —— 那些是浏览器产品的成本。
 
 ### 2.4 治理门禁（监工）—— `tools/gate/`
 - **20 道治理门禁** `g00-meta` … `g20-facts`：`node scripts/gates.mjs` 聚合（薄壳从 `allin-governance` 包取 `_gatesuite/run.ts`；套件源码 2026-11-25 已迁出本仓），
