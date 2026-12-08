@@ -5,7 +5,7 @@
 > 不预先克隆全量仓库。本索引随远端变化而过期，需刷新时重跑：`python tools/build_portfolio.py --apply`。
 > 简介列里的多段盘符路径已按铁律 5 机械去符盘（远端原文可能仍含盘符）。
 
-**共 72 个仓库**（公开 72 · 私有 0）。
+**共 70 个仓库**（公开 70 · 私有 0）。
 
 ## 全量清单（按仓库名排序）
 
@@ -39,7 +39,6 @@
 | [siwpan/cordis-snake](https://gitee.com/siwpan/cordis-snake.git) | — | 0 | 公开 | Cordis「一切皆插件」贪吃蛇：可运行的架构样例（真实 HMR、依赖闭包重载、storage 沙箱 fail-closed） |
 | [siwpan/cordis-table-app](https://gitee.com/siwpan/cordis-table-app.git) | — | 0 | 公开 | 基于 Cordis 内核 + OpenPyXL 的表格小应用：Node.js 宿主编排，Python 经 JSON-RPC stdio 桥接 OpenPyXL。 |
 | [siwpan/cordis-text-game](https://gitee.com/siwpan/cordis-text-game.git) | — | 0 | 公开 | Cordis「一切皆插件」文字冒险引擎示例（迷雾地窖）：房间/物品/指令/渲染层/黑暗机制全是可装卸插件 |
-| [siwpan/csmusic](https://gitee.com/siwpan/csmusic.git) | — | 0 | 公开 | CS 音乐盒成品库（94 个音乐盒 / 1138 首 MP3）+ 批量下载脚本｜/repos/csmusic |
 | [siwpan/d20-table-link](https://gitee.com/siwpan/d20-table-link.git) | — | 0 | 公开 | d20（TRPG 规则内核）× Cordis 表格应用（载体）联动适配器：连接 siwpan/d20 与 cordis-table-app，规则/表格双向互通 |
 | [siwpan/dev-toolkit](https://gitee.com/siwpan/dev-toolkit.git) | — | 0 | 公开 | Tier③ 收敛归档仓：收纳薄原型/薄工具/薄游戏，保留 git 历史（archive/<repo> 分支） |
 | [siwpan/dict-scene-engine](https://gitee.com/siwpan/dict-scene-engine.git) | — | 0 | 公开 | 字典场景引擎 —— 基于 Cordis 4.0 插件架构的文字冒险游戏引擎（场景即字典，能力即插件） |
@@ -78,7 +77,6 @@
 | [siwpan/superengine](https://gitee.com/siwpan/superengine.git) | — | 0 | 公开 | 基于 cordis 的三仓组合仓（worldbuilder/an-engine/3dworld）：契约 + 桥接 + 装配 + 门禁 |
 | [siwpan/tavern-rogue](https://gitee.com/siwpan/tavern-rogue.git) | — | 0 | 公开 | 基于 D&D SRD 的 Roguelike 自走棋游戏 |
 | [siwpan/video-generator](https://gitee.com/siwpan/video-generator.git) | — | 0 | 公开 | 程序化 / 生成式视频生成器：9685 效果预设 + 音频驱动视觉 + LLM 语义组合 + 扩散层，CLI 与 Gradio 双入口 |
-| [siwpan/webcopier](https://gitee.com/siwpan/webcopier.git) | — | 0 | 公开 | 网页正文抓取程序：单页 / 批量 / 整站三模式，六种提取方式 + 反爬适配 |
 | [siwpan/weiqi_lab](https://gitee.com/siwpan/weiqi_lab.git) | — | 0 | 公开 | 多语言围棋引擎移植 + 对局多样性研究实验场 |
 | [siwpan98/weor](https://gitee.com/siwpan98/weor.git) | — | 0 | 公开 | AI 小说生成系统：dse-engine 内核 + 双引擎（离线4策略/LLM）+ 统一流水线与存储 |
 | [siwpan/worldbuilder](https://gitee.com/siwpan/worldbuilder.git) | — | 0 | 公开 | 程序化生成工具包：噪声 / 地牢 / 洞穴 / 生物群系 / 城镇 / 命名 / 掉落，纯 Python + numpy，seed 可复现 |
