@@ -5,7 +5,7 @@
 > 不预先克隆全量仓库。本索引随远端变化而过期，需刷新时重跑：`python tools/build_portfolio.py --apply`。
 > 简介列里的多段盘符路径已按铁律 5 机械去符盘（远端原文可能仍含盘符）。
 
-**共 68 个仓库**（公开 68 · 私有 0）。
+**共 67 个仓库**（公开 67 · 私有 0）。
 
 ## 全量清单（按仓库名排序）
 
@@ -31,7 +31,6 @@
 | [siwpan/audio-pipeline](https://gitee.com/siwpan/audio-pipeline.git) | — | 0 | 公开 | 纯音乐制作流水线（编排层）—— 把「拆歌 → 单音源导出 → 混音/分轨保留 → 后期重分离」四阶段串成一条 CLI 流水线。 |
 | [siwpan/audio-separator](https://gitee.com/siwpan/audio-separator.git) | — | 0 | 公开 | 音频分离工具 —— 基于 Demucs（以及 BS-RoFormer）的人声/伴奏分离桌面应用，附批量处理与 Web 服务入口。 |
 | [siwpan/backroom](https://gitee.com/siwpan/backroom.git) | Python | 0 | 公开 | 后室 |
-| [siwpan/bilibili-helper-py](https://gitee.com/siwpan/bilibili-helper-py.git) | — | 0 | 公开 | B 站视频下载桌面版（Playwright 复用浏览器登录态）：合集批量、代理与日志系统 |
 | [siwpan/bloodmusic](https://gitee.com/siwpan/bloodmusic.git) | — | 1 | 公开 | 程序化音频合成引擎（BloodMusic v2）：BGM / SFX 实时生成，6 引擎 12 风格预设，零外部采样 |
 | [siwpan/board-replay](https://gitee.com/siwpan/board-replay.git) | — | 0 | 公开 | Cordis 内核的围棋（SGF）复盘器：棋盘可视化 / 逐步复盘 / PNG 出图。复用 cordis-table-app/pomodmer 骨架。 |
 | [siwpan/cordis-browser](https://gitee.com/siwpan/cordis-browser.git) | — | 0 | 公开 | cordis-browser |

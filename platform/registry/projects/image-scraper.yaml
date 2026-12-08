@@ -1,18 +1,13 @@
-# 远端迁移 2026-12-04：原远端已删，内容并入 ai-dacao（活跃仓=packages/ 子包；冻结仓=bundles/ 合集）；
-# 本地检出已移出发布区至 repos-backup/_archive-ai-dacao/。交接卷 §259。
 id: image-scraper
-status: retired
-retired_at: 2026-12-01
-name: 图片爬取
+status: archived
+name: 多源图片爬虫
 category: crawler
 version: 1.0.0
 path: repos/image-scraper
 manual: true
+note: 原 dev-toolkit 归档分支 archive/image-scraper；2026-12-08 取回本地。config.json 含代理源凭据，暂未并入浏览器子树，需先脱敏再插件化。
 launch:
-  command: python gui_scraper.py
-publish:
-  repo: siwpan98/ai-dacao
-  branch: master
+  command: python mj_scraper.py
 verify:
-  # 2026-10-26 补：无头 selfcheck.py（子代理编写，实测退出 0）
-  command: python selfcheck.py
+  # 归档项目：用 py_compile 做无依赖语法闸门
+  command: python -m py_compile selfcheck.py

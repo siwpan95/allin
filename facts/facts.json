@@ -625,6 +625,15 @@
       "source_file": "platform/registry/projects/dwarf-scrolls.yaml"
     },
     {
+      "project_id": "fonts",
+      "name": "中文字体资源库",
+      "category": "resource",
+      "version": "1.0.0",
+      "path": "repos/fonts",
+      "publish_repo": null,
+      "source_file": "platform/registry/projects/fonts.yaml"
+    },
+    {
       "project_id": "four-repo-env",
       "name": "four-repo-env · 四仓协同开发虚拟机环境配置（Hyper-V/Windows 主力 + Multipass/Ubuntu 辅助）",
       "category": "automation",
@@ -662,11 +671,11 @@
     },
     {
       "project_id": "image-scraper",
-      "name": "图片爬取",
+      "name": "多源图片爬虫",
       "category": "crawler",
       "version": "1.0.0",
       "path": "repos/image-scraper",
-      "publish_repo": "siwpan98/ai-dacao",
+      "publish_repo": null,
       "source_file": "platform/registry/projects/image-scraper.yaml"
     },
     {

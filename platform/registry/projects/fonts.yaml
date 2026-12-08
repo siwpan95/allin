@@ -1,0 +1,13 @@
+id: fonts
+name: 中文字体资源库
+category: resource
+version: 1.0.0
+path: repos/fonts
+status: archived
+manual: true
+note: 原 dev-toolkit 归档分支 archive/fonts；2026-12-08 取回本地。工具为 tkinter GUI，字体本体不入库，暂未做浏览器插件化。
+launch:
+  command: python font_downloader.py
+verify:
+  # 归档项目：两个 GUI 脚本做无依赖语法闸门
+  command: python -m py_compile font_downloader.py font_downloader2.py
