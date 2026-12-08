@@ -6,7 +6,7 @@
 >   遣返批次后重落地）；② **check_tags**：13 笔轻量 tag 核实（轻量+已推无 ^{} 解引用+主线
 >  +BOM ok，与 1.0.4–1.0.9 同构）→ LEGACY_TAGS 豁免登记，fail=0；
 >   ③ **check_machine_trailer**：核实 9 笔窗口内红（3 笔本机 @ 格式错已推不可改写、666564aa
->   SIWPAN 跨机、3 笔 SIWPAN 无 trailer 改 KQABATS 分区、3 笔 §263 授权代机遣返批）→
+>   SIWPAN 跨机、3 笔 SIWPAN 无 trailer 改 KQABATS 分区、3 笔授权代机遣返批（交接卷 2026-12 第 263 节））→
 >   修 judge 顺序缺陷（UNKNOWN-MACHINE 先计 blocking 后豁免的双重重计数）+ 仓内台账
 >   `tools/gate/governance/exceptions.yml`（EX-001..017）+ runner 显式 --exceptions 同源 →
 >   blocking=0，selfcheck+mutation PASS；④ **machine_content_audit**：核实 pkm.entry.yml

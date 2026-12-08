@@ -891,7 +891,7 @@ function callTool(name, args, trace = null) {
     }
     case 'memory.read': {
       const volumes = memoryVolumes()
-      if (!volumes.length) return reject('记忆目录为空：docs/记录/记忆/ 下还没有月卷')
+      if (!volumes.length) return reject('记忆卷已解散（2026-12-07，交接卷第 263 节）：记忆目录为空，docs/记录/记忆/ 下已无月卷可召回')
       const picked = volumes.slice(-Math.min(a.months || 2, 12))
       const raw = picked
         .map((f) => `### 记忆卷 ${f}\n` + fs.readFileSync(path.join(MEMORY_DIR, f), 'utf8'))
@@ -968,7 +968,7 @@ function callTool(name, args, trace = null) {
     }
     case 'memory.promotable': {
       const volumes = memoryVolumes()
-      if (!volumes.length) return reject('记忆目录为空：docs/记录/记忆/ 下还没有月卷')
+      if (!volumes.length) return reject('记忆卷已解散（2026-12-07，交接卷第 263 节）：docs/记录/记忆/ 下已无月卷，晋升看板如实降级不可用')
       const threshold = Math.min(Math.max(a.threshold || 3, 2), 10)
       const byTag = {}
       for (const f of volumes) {
@@ -1477,7 +1477,7 @@ if (argv.includes('--selftest')) {
   check('exceptions.list 返回例外台账', textOf(8).includes('EX-'))
   check('memory.read 召回月卷', textOf(9).includes('volumes') || textOf(9).includes('记忆目录为空'))
   check('memory.append 未确认即拒绝', msgs[10]?.result?.isError === true)
-  check('memory.promotable 返回晋升看板', textOf(11).includes('promotable'))
+  check('memory.promotable 返回晋升看板（记忆卷解散态如实降级）', textOf(11).includes('promotable') || textOf(11).includes('记忆卷已解散'))
   check('memory.append 拒绝非法 layer', msgs[12]?.result?.isError === true)
   check('gate.explain 返回门禁字段', textOf(13).includes('"title"'))
   check('facts.query 返回命中', textOf(14).includes('"total"') && textOf(14).includes('"matched"'))
