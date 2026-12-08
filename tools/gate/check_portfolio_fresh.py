@@ -48,7 +48,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PORTFOLIO = ROOT / "PORTFOLIO.md"
 API = "https://gitee.com/api/v5"
-OWNER = "siwpan"          # 与 build_portfolio.py 默认一致；可用 --owner 覆盖
+OWNER = "siwpan98"        # 与 build_portfolio.py 默认一致；可用 --owner 覆盖
 TIMEOUT = 20
 
 
@@ -77,7 +77,7 @@ def _declared(text: str) -> tuple[int | None, set[str]]:
     """从 PORTFOLIO.md 抽声明数与名单（只取表格第一列的链接，避免描述文字误伤）。"""
     m = re.search(r"共\s*(\d+)\s*个仓库", text)
     declared = int(m.group(1)) if m else None
-    listed = set(re.findall(r"\[siwpan/([A-Za-z0-9_.-]+)\]\(https://gitee\.com/", text))
+    listed = set(re.findall(r"\[[^/\]]+/([A-Za-z0-9_.-]+)\]\(https://gitee\.com/", text))
     return declared, listed
 
 

@@ -30,7 +30,7 @@ import urllib.request
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 API = "https://gitee.com/api/v5"
-DEFAULT_OWNER = "siwpan"
+DEFAULT_OWNER = "siwpan98"
 CTX = ssl.create_default_context()
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT = os.path.join(REPO_ROOT, "PORTFOLIO.md")
@@ -123,14 +123,17 @@ def main():
     L.append("| 仓库 | 语言 | Star | 可见性 | 简介 |")
     L.append("|---|---|---|---|---|")
     for r in repos:
-        name = r["path"]
+        # 用 API 的 full_name 而不是 owner+path 硬拼：本账号的仓分布在两个命名空间
+        # （62 个在组织 siwpan 下、10 个在用户 siwpan98 下），硬拼会把组织仓写成
+        # siwpan98/<name> → 网页 404（2026-12-08 实测：siwpan/3dworld 200、siwpan98/3dworld 404）。
+        full = r.get("full_name") or ("%s/%s" % (owner, r["path"]))
         lang = r.get("language") or "—"
         star = r.get("stargazers_count", 0)
         vis = "私有" if r.get("private") else "公开"
         desc = (r.get("description") or "").replace("|", "\\|").strip()
         desc = de_drive(desc)
-        L.append("| [%s/%s](https://gitee.com/%s/%s.git) | %s | %s | %s | %s |"
-                 % (owner, name, owner, name, lang, star, vis, desc))
+        L.append("| [%s](https://gitee.com/%s.git) | %s | %s | %s | %s |"
+                 % (full, full, lang, star, vis, desc))
     L.append("")
     text = "\n".join(L) + "\n"
 
