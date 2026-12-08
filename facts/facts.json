@@ -670,6 +670,15 @@
       "source_file": "platform/registry/projects/guji-puller.yaml"
     },
     {
+      "project_id": "guji_puller",
+      "name": "古籍拉取器",
+      "category": "crawler",
+      "version": "1.0.0",
+      "path": "repos/guji_puller",
+      "publish_repo": null,
+      "source_file": "platform/registry/projects/guji_puller.yaml"
+    },
+    {
       "project_id": "image-scraper",
       "name": "多源图片爬虫",
       "category": "crawler",
