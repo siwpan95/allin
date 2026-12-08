@@ -1250,6 +1250,44 @@ def selfcheck() -> int:
 
 
 # ---------------------------------------------------------------- CLI
+def render_ledger_section(payload: dict, machine: str) -> str:
+    """生成可**直接粘贴**进该机月账的「未归属提交」节。
+
+    为什么要有这个出口（2026-12-09）：判据 C 认「自洽的分级分解」作为第四种口径，
+    但手工把 B/C/跨机/原型 四桶加对、又把 ledger-counts 三个数写顺，很容易算错。
+    工具现场统计一次即可，避免各机各自手算（也算不出一致）。
+
+    四桶互斥（B 优先于 C，跨机 / 原型各自独立），相加天然等于「可归属」，
+    所以分解与守恒式同时成立，不需要再编一个数字去凑。
+    """
+    totals = payload["totals"]
+    b = totals["attributed_B"]
+    c = totals["attributed_C_only"]
+    proto = totals["prototype_01"]
+    cross = totals["cross_machine_tagged"]
+    own = b + c + proto + cross
+    total = totals["commits_in_month"]
+    un = total - own
+    head = payload.get("repo_head") or ""
+    short = head[:8] if head else "<sha>"
+    return "\n".join([
+        "## 未归属提交（%s，%d 条）" % (payload["month"], un),
+        "",
+        "**三个数（判据核守恒式；口径 = author date、`+08:00`、窗口 %s-01 ~ 次月 01）**："
+        % payload["month"],
+        "<!-- ledger-counts: total=%d attributable=%d unattributed=%d pin=%s -->"
+        % (total, own, un, short),
+        "",
+        "- **总提交：%d 笔**（截至 `%s`）" % (total, short),
+        "- **可归属：%d 笔** = B %d + C %d + @跨机 %d + PROTOTYPE-01 %d = %d"
+        % (own, b, c, cross, proto, own),
+        "- **未归属：%d 笔**" % un,
+        "",
+        "> 四个数由 `python tools/gate/machine_ledger.py --month %s --machine %s "
+        "--emit-ledger-section` 现场生成（四桶互斥，相加即「可归属」；守恒 %d + %d = %d）。"
+        "未归属数不进「做了什么」。" % (payload["month"], machine, own, un, total),
+    ]) + "\n"
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="月账机器归属取证生成器（三源分级）")
     parser.add_argument("--month", default=None, help="YYYY-MM（默认本月）")
@@ -1259,6 +1297,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true", dest="as_json", help="只打 JSON 到 stdout")
     parser.add_argument("--limit", type=int, default=40, help="人读版每个表最多列几行")
     parser.add_argument("--selfcheck", action="store_true")
+    parser.add_argument("--emit-ledger-section", action="store_true", dest="emit_section",
+                        help="打印可直接粘进该机月账的未归属节（自洽分级分解）")
     args = parser.parse_args(argv)
 
     if args.selfcheck:
@@ -1288,6 +1328,22 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{CALIBER_PREFIX} 退出码 {EXIT_CONFLICT}：工具给不出可信数字，"
               f"**不是**「仓里查出问题」，也不要把本条当通过", file=sys.stderr)
         return EXIT_CONFLICT
+
+    if args.emit_section:
+        if not args.machine:
+            print("用法错：--emit-ledger-section 需要 --machine <STEM>（只为一台机生成）",
+                  file=sys.stderr)
+            return EXIT_USAGE
+        print(render_ledger_section(payload, args.machine), end="")
+        return EXIT_OK
+
+    if args.emit_section:
+        if not args.machine:
+            print("用法错：--emit-ledger-section 需要 --machine <STEM>（只为一台机生成）",
+                  file=sys.stderr)
+            return EXIT_USAGE
+        print(render_ledger_section(payload, args.machine), end="")
+        return EXIT_OK
 
     if args.as_json:
         print(json.dumps(payload, ensure_ascii=False, indent=2))
