@@ -36,7 +36,7 @@ jobs:
           fi
       - name: 对齐并开 PR
         if: steps.check.outputs.NEEDS_SYNC == '1'
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: chore/sync-declared-versions
