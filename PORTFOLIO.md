@@ -5,7 +5,7 @@
 > 不预先克隆全量仓库。本索引随远端变化而过期，需刷新时重跑：`python tools/build_portfolio.py --apply`。
 > 简介列里的多段盘符路径已按铁律 5 机械去符盘（远端原文可能仍含盘符）。
 
-**共 67 个仓库**（公开 67 · 私有 0）。
+**共 64 个仓库**（公开 64 · 私有 0）。
 
 ## 全量清单（按仓库名排序）
 
@@ -46,11 +46,9 @@
 | [siwpan/four-repo-env](https://gitee.com/siwpan/four-repo-env.git) | — | 0 | 公开 | 四仓协同开发虚拟机环境配置：Hyper-V Windows DevVM + Multipass Ubuntu parity |
 | [siwpan/game-prototypes](https://gitee.com/siwpan/game-prototypes.git) | — | 0 | 公开 | Tier③ 收敛归档仓：收纳薄原型/薄工具/薄游戏，保留 git 历史（archive/<repo> 分支） |
 | [siwpan/govrule](https://gitee.com/siwpan/govrule.git) | — | 0 | 公开 | 治理规则 DSL：四值判据 + 证据 + 基线棘轮（离线、零依赖） |
-| [siwpan/guji_puller](https://gitee.com/siwpan/guji_puller.git) | — | 0 | 公开 | 古籍拉取器：胡适日记全档 + 殆知阁/Kanripo/维基文库多来源古籍拉取（纯标准库，零第三方依赖） |
 | [siwpan/lab](https://gitee.com/siwpan/lab.git) | — | 0 | 公开 | /projects/lab — 多语言国际象棋引擎移植实验场 |
 | [siwpan/llm-dialogue-history](https://gitee.com/siwpan/llm-dialogue-history.git) | — | 0 | 公开 | 机器优先的 LLM 发展史对话工程：dse-core 静态场景 + 可选 LLM 旁路 |
 | [siwpan/magic-tower](https://gitee.com/siwpan/magic-tower.git) | Python | 0 | 公开 | 手冲味道好 |
-| [siwpan/markdown](https://gitee.com/siwpan/markdown.git) | — | 0 | 公开 | Markdown 查看器（Tkinter + Cordis 重写架构）｜/repos/markdown |
 | [siwpan/media-prototypes](https://gitee.com/siwpan/media-prototypes.git) | — | 0 | 公开 | Tier③ 收敛归档仓：收纳薄原型/薄工具/薄游戏，保留 git 历史（archive/<repo> 分支） |
 | [siwpan/mirsolo](https://gitee.com/siwpan/mirsolo.git) | — | 1 | 公开 | 热血传奇单机复刻（致敬，非官方）—— 基于 3dworld + allin-engine 的确定性 ARPG 逻辑核 |
 | [siwpan/moba_battle_platform](https://gitee.com/siwpan/moba_battle_platform.git) | Python | 0 | 公开 | moba_battle_platform |
@@ -60,7 +58,6 @@
 | [siwpan/novel-reader](https://gitee.com/siwpan/novel-reader.git) | Python | 0 | 公开 | 小说阅读器 |
 | [siwpan/particlefx](https://gitee.com/siwpan/particlefx.git) | — | 0 | 公开 | 纯 Python + NumPy 粒子系统库 — 多渲染器（pygame/PIL/ModernGL）+ 效果工厂 + Taichi 流体后端 + GPU 模拟 |
 | [siwpan98/peasy-ai](https://gitee.com/siwpan98/peasy-ai.git) | — | 0 | 公开 | peasy-ai 自研文本质量路由/模型工具包 |
-| [siwpan/piano](https://gitee.com/siwpan/piano.git) | — | 0 | 公开 | 单文件 Web Audio 合成器 + 四轨下落式音游（构建期 Python 工具链） |
 | [siwpan/players-unified](https://gitee.com/siwpan/players-unified.git) | — | 0 | 公开 | 本地三个播放器(daily_player/localplayer/PluginPlayer)的整合规划 meta 仓库 |
 | [siwpan/pluginplayer](https://gitee.com/siwpan/pluginplayer.git) | — | 0 | 公开 | 插件版 Windows 播放器：FFmpeg 9 + SDL3 重写内核，C ABI 插件宿主（事件总线 / 帧处理链 / JSON-RPC 控制通道 / 完整性清单） |
 | [siwpan/private-radio-stations](https://gitee.com/siwpan/private-radio-stations.git) | Python | 0 | 公开 | 私人电台 + 转播整机方案：音频电台（HLS / ICY）+ 视频转播 + 门户面板，独立进程、按需启停 |

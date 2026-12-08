@@ -720,7 +720,7 @@
       "category": "tool",
       "version": "1.0.0",
       "path": "repos/markdown",
-      "publish_repo": "siwpan/markdown",
+      "publish_repo": null,
       "source_file": "platform/registry/projects/markdown.yaml"
     },
     {
@@ -873,7 +873,7 @@
       "category": "media",
       "version": "1.0.0",
       "path": "repos/piano",
-      "publish_repo": "siwpan/piano",
+      "publish_repo": null,
       "source_file": "platform/registry/projects/piano.yaml"
     },
     {

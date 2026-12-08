@@ -9,6 +9,3 @@ launch:
   command: "node synth-cli.mjs serve"
 verify:
   command: node synth-cli.mjs help
-publish:
-  repo: siwpan/piano
-  branch: main
