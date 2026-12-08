@@ -1,0 +1,11 @@
+{
+  "name": "润泽小馆·知识卡片",
+  "installedAt": 1795179178153,
+  "source": "marketplace",
+  "version": "1.0.0",
+  "skillId": "skill_2098755253776359424",
+  "pay_mode": 0,
+  "description_zh": "把复杂知识点压缩成易于记忆和分享的知识卡片。",
+  "description_en": "Compress complex knowledge points into easy-to-remember and shareable knowledge cards.",
+  "iconSource": "letter:auto"
+}

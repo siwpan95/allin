@@ -43,7 +43,7 @@ agent_created: true
 
 ```bash
 # 托管 Node（示例路径，按实际调整）
-NODE="C:/Users/psw/.workbuddy/binaries/node/versions/<ver>/node.exe"
+NODE="~/.workbuddy/binaries/node/versions/<ver>/node.exe"
 # 在托管 Node workspace 安装 isomorphic-git（bare import 需在此目录运行脚本）
 cd "<node-workspace>" && "$NODE" "<node-workspace>/node_modules/npm/bin/npm-cli.js" install isomorphic-git
 ```
