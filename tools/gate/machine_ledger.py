@@ -259,8 +259,24 @@ def read_commits(repo: Path, month: str) -> list[dict]:
             continue
         sha, _, body = chunk.partition(FS)
         bodies[sha.strip()] = body
+
+    # 机器归属 trailer（Machine: <STEM>）—— 2026-12-09 起并入 B 桶。
+    # 为什么：commit-msg 钩子自 2026-11-26 起就在自动写这个 trailer，但本工具一直
+    # 只读标题里的 @机名，等于把已落地的结构化事实当成不存在（判据写了不跑 = 没写）。
+    # trailer 由提交那一刻的钩子写入，强度等同「作者当场声明」，强于 C 级分区旁证。
+    trailer_raw = git(repo, "log",
+                      f"--format=%x1e%H{FS}%(trailers:key=Machine,valueonly)", "HEAD")
+    trailers = {}
+    for chunk in trailer_raw.split(RS):
+        if not chunk.strip():
+            continue
+        sha, _, values = chunk.partition(FS)
+        stems = [line.strip() for line in values.splitlines() if line.strip()]
+        if stems:
+            trailers[sha.strip()] = stems
     for commit in commits:
         commit["body"] = bodies.get(commit["sha"], "")
+        commit["machine_trailer"] = trailers.get(commit["sha"], [])
     return commits
 
 
@@ -521,7 +537,12 @@ def classify_commits(commits: list[dict], machines: list[str]) -> dict:
     for commit in commits:
         subject = commit["subject"]
         tags = [alias[m.group(1).upper()] for m in TAG_PAT.finditer(subject)]
-        claimed = sorted({t for t in tags if t != "跨机" and t in machines})
+        # 声明来源二选一：标题 @机名 或 trailer Machine: <STEM>（后者是结构化字段）。
+        # trailer 可能写成小写 hostname（siwpan），机器名是 STEM（SIWPAN），故按小写归一。
+        by_lower = {m.lower(): m for m in machines}
+        from_trailer = [by_lower[x.lower()] for x in commit.get("machine_trailer", [])
+                        if x.lower() in by_lower]
+        claimed = sorted({t for t in tags if t != "跨机" and t in machines} | set(from_trailer))
         touched: dict[str, list[str]] = {}
         for path in commit["files"]:
             for stem in machines:
@@ -750,7 +771,7 @@ def render_markdown(payload: dict, limit: int = 40) -> str:
         f" ⇒ 合计 {t['handover_sections']} 节）"
         + (f"；另有 {t['handover_sections_dangling']} 条索引行指向正文不存在的节（索引漂移）"
            if t["handover_sections_dangling"] else "") + " |",
-        f"| B · 标题带 `@机名` 的提交 | {t['attributed_B']} |",
+        f"| B · 提交声明机器（标题 `@机名` 或 `Machine:` trailer） | {t['attributed_B']} |",
         f"| C · 仅凭触及分区（弱旁证） | {t['attributed_C_only']} |",
         f"| **D · 未归属（真缺口）** | **{t['unattributed_after_split']}**"
         f"（判据生效后 {t['gate_covered_missing']} / 生效前 {t['gate_uncovered_missing']}） |",
