@@ -1,5 +1,29 @@
 # 机器事实 · `DESKTOP-KQABATS`
 
+> **时点** 2026-12-08 07:43（**@`DESKTOP-KQABATS` 存量红五项逐一核实处置 + 全量治理收口** ——
+>   承 2026-12-07 19:20 时点块的 5 项存量红，用户指令「存量红逐一核实再动手；推送放行」：
+>   ① allin 治理批次两笔已推送双端核验（bf4e2a3 治理批 + bf4e2a3 后追加月账落账，rebase 远端
+>   遣返批次后重落地）；② **check_tags**：13 笔轻量 tag 核实（轻量+已推无 ^{} 解引用+主线
+>  +BOM ok，与 1.0.4–1.0.9 同构）→ LEGACY_TAGS 豁免登记，fail=0；
+>   ③ **check_machine_trailer**：核实 9 笔窗口内红（3 笔本机 @ 格式错已推不可改写、666564aa
+>   SIWPAN 跨机、3 笔 SIWPAN 无 trailer 改 KQABATS 分区、3 笔 §263 授权代机遣返批）→
+>   修 judge 顺序缺陷（UNKNOWN-MACHINE 先计 blocking 后豁免的双重重计数）+ 仓内台账
+>   `tools/gate/governance/exceptions.yml`（EX-001..017）+ runner 显式 --exceptions 同源 →
+>   blocking=0，selfcheck+mutation PASS；④ **machine_content_audit**：核实 pkm.entry.yml
+>   owner 为联邦 schema 功能字段、.govrule-baseline.json 为棘轮证据键、例外台账为 D2.4-b
+>   证据 → 三处豁免 → clean；⑤ **publish_area_gate**：6 阻断核实 = 4 豁免（cordis-browser
+>   扫描器模式串自指 / peasy-ai 护栏必抓用例 / allin-PKM 知识库仓×2）+ 2 真修另推
+>   （superengine `__init__` 0.1.0→0.1.2 对齐 tag v0.1.2；ai-dacao README 补 MIT-0 许可段）
+>   → PASS blocking=0；⑥ **repo_hygiene**：66 条核实 = 真修 2 仓另推（ai-dacao output 产物
+>   解除跟踪、llm-dialogue-history 补不入仓声明）+ 7 行豁免（57 vendor 同构 / icon 源资产 /
+>   38.6KB zip 误伤 / 双字体阅读器运行资产 / H5×2 URL 路径段与证据文本假阳性）→ 通过
+>   存量 0。**可机检断言**（现场复测 2026-12-08 07:43）：trailer blocking=0（exempt 11→17
+>   含台账新增）；tags fail=0（exempt 25）；内容审计 clean；publish_area PASS（豁免 7）；
+>   hygiene 通过（豁免 241/47 行）；发布区 67 目录不变；修复外推 4 仓均 HEAD=ls-remote
+>   （superengine 2130e2d / ai-dacao affa5cd→7d52e1d / llm-dialogue-history 69f2018 /
+>   allin 本批）。
+> **留痕**：[交接卷 2026-12 按机索引 @`DESKTOP-KQABATS`](../../../记录/交接/2026-12.md)。
+
 > **时点** 2026-12-07 19:20（**@`DESKTOP-KQABATS` weor 回归发布区 + gitee 远端重建 + 全量治理批次** ——
 >   用户指令「从 agent 入手跑一遍管理治理」，前序指令链「dse-engine 重构 weor → 转入发布区 → 建仓推送转公开」：
 >   ① weor 自 `repos-backup/_archive-ai-dacao` 迁回发布区 `repos/weor`（本地 git 历史未断，HEAD `a6f992d`）；
