@@ -40,6 +40,7 @@
 | 2026-12.md | 二百六十、@DESKTOP-8RSV60V 交接提醒：Windows `core.symlinks=false` 的文档别名材料化陷阱（2026-12-07… | — |
 | 2026-12.md | 二百六十一、@DESKTOP-8RSV60V registry 巡检：tavern-rogue.yaml 重复 id 键修复 + 7 条死条目待裁决（202… | — |
 | 2026-12.md | 二百六十二、@DESKTOP-8RSV60V 交接：三机「本机月账日清（agent ledger tick，T+1）」定时任务口径对齐（2026-12-07… | closed |
+| 2026-12.md | 二百六十四、@DESKTOP-8RSV60V 交接：月账 2026-11 的 29 处悬空交接卷节引用待收敛（2026-12-08，发起方 @`DESKTO… | open |
 
 #### `@未标注`
 
