@@ -1,0 +1,12 @@
+id: captcha-demo
+name: 人机验证实验室
+category: security
+version: 2.0.0
+path: repos/cordis-browser/tools/captcha-demo
+status: archived
+manual: true
+note: 原 dev-toolkit 归档分支 archive/captcha-demo；2026-12-08 取回，旧 tkinter 代码保留，浏览器内按风险自适应重做
+launch:
+  command: python main.py
+verify:
+  command: python selfcheck.py

@@ -13,10 +13,7 @@ launch:
   command: python 转换.py
   # 2026-11-21 补登记：本机 repos/ 下有该 git 工作树但 registry 无条目，
   # g17-registry 判 unregistered-repo 红项（远端 dec2217 拉取后首次本机全量跑暴露）。
-publish:
-  repo: siwpan/docx-converter
-  # 远端默认分支是 main（git symbolic-ref 实测），不是 master —— 显式登记避免发布拉取落空。
-  branch: main
+# 2026-12-08 已删除 Gitee 独立远端；源码只随 cordis-browser 子树发布。
 verify:
   # 轻量自检：只探测后端可用性并退出，不依赖 input/ 里的素材，也不需要 LibreOffice 实际转换。
   command: python 转换.py --list-engines

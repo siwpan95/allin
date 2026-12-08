@@ -481,6 +481,15 @@
       "source_file": "platform/registry/projects/board-replay.yaml"
     },
     {
+      "project_id": "captcha-demo",
+      "name": "人机验证实验室",
+      "category": "security",
+      "version": "2.0.0",
+      "path": "repos/cordis-browser/tools/captcha-demo",
+      "publish_repo": null,
+      "source_file": "platform/registry/projects/captcha-demo.yaml"
+    },
+    {
       "project_id": "cordis-browser",
       "name": "Cordis 浏览器骨架",
       "category": "tool",
@@ -576,7 +585,7 @@
       "category": "tool",
       "version": "1.0.0",
       "path": "repos/cordis-browser/tools/docx-converter",
-      "publish_repo": "siwpan/docx-converter",
+      "publish_repo": null,
       "source_file": "platform/registry/projects/docx-converter.yaml"
     },
     {
