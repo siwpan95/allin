@@ -1,11 +1,11 @@
 # Gitee 项目组合索引（siwpan98）
 
-> 本文件由 [`tools/build_portfolio.py`](tools/build_portfolio.py) 从 Gitee API 自动生成（生成于 2026-12-08），是**索引**而非源码镜像。
+> 本文件由 [`tools/build_portfolio.py`](tools/build_portfolio.py) 从 Gitee API 自动生成（生成于 2026-12-09），是**索引**而非源码镜像。
 > **治理原则：源码按需懒拉取**——只有开始具体开发某项目时，才 `git clone` 到本地 `/repos/<仓名>`；
 > 不预先克隆全量仓库。本索引随远端变化而过期，需刷新时重跑：`python tools/build_portfolio.py --apply`。
 > 简介列里的多段盘符路径已按铁律 5 机械去符盘（远端原文可能仍含盘符）。
 
-**共 64 个仓库**（公开 64 · 私有 0）。
+**共 65 个仓库**（公开 65 · 私有 0）。
 
 ## 全量清单（按仓库名排序）
 
@@ -68,6 +68,7 @@
 | [siwpan/running-group-simulator](https://gitee.com/siwpan/running-group-simulator.git) | Python | 0 | 公开 | TRPG 多系统裁决中间件（镜中之失）：GURPS / CoC 7e / D&D 5e / WoD 可插拔规则画像，让 GM 专注叙事 |
 | [siwpan/sin-virtue-cordis-host](https://gitee.com/siwpan/sin-virtue-cordis-host.git) | — | 0 | 公开 | 七宗罪 VS 七美德 · Cordis「一切皆插件」宿主验证原型｜/repos/sin-virtue-cordis-host |
 | [siwpan/skyrim-lifeline](https://gitee.com/siwpan/skyrim-lifeline.git) | — | 0 | 公开 | 霜语 Frostwords：基于 dse-core 的上古卷轴同人纯文字生存叙事（Lifeline 式远端建议） |
+| [siwpan98/SOP](https://gitee.com/siwpan98/SOP.git) | — | 0 | 公开 | 分发自 https://gitee.com/wuxian233/tokenwheel |
 | [siwpan/superengine](https://gitee.com/siwpan/superengine.git) | — | 0 | 公开 | 基于 cordis 的三仓组合仓（worldbuilder/an-engine/3dworld）：契约 + 桥接 + 装配 + 门禁 |
 | [siwpan/tavern-rogue](https://gitee.com/siwpan/tavern-rogue.git) | — | 0 | 公开 | 基于 D&D SRD 的 Roguelike 自走棋游戏 |
 | [siwpan/video-generator](https://gitee.com/siwpan/video-generator.git) | — | 0 | 公开 | 程序化 / 生成式视频生成器：9685 效果预设 + 音频驱动视觉 + LLM 语义组合 + 扩散层，CLI 与 Gradio 双入口 |
