@@ -5,7 +5,7 @@
 > 不预先克隆全量仓库。本索引随远端变化而过期，需刷新时重跑：`python tools/build_portfolio.py --apply`。
 > 简介列里的多段盘符路径已按铁律 5 机械去符盘（远端原文可能仍含盘符）。
 
-**共 65 个仓库**（公开 65 · 私有 0）。
+**共 64 个仓库**（公开 64 · 私有 0）。
 
 ## 全量清单（按仓库名排序）
 
@@ -47,7 +47,6 @@
 | [siwpan/game-prototypes](https://gitee.com/siwpan/game-prototypes.git) | — | 0 | 公开 | Tier③ 收敛归档仓：收纳薄原型/薄工具/薄游戏，保留 git 历史（archive/<repo> 分支） |
 | [siwpan/govrule](https://gitee.com/siwpan/govrule.git) | — | 0 | 公开 | 治理规则 DSL：四值判据 + 证据 + 基线棘轮（离线、零依赖） |
 | [siwpan/lab](https://gitee.com/siwpan/lab.git) | — | 0 | 公开 | /projects/lab — 多语言国际象棋引擎移植实验场 |
-| [siwpan/llm-dialogue-history](https://gitee.com/siwpan/llm-dialogue-history.git) | — | 0 | 公开 | 机器优先的 LLM 发展史对话工程：dse-core 静态场景 + 可选 LLM 旁路 |
 | [siwpan/magic-tower](https://gitee.com/siwpan/magic-tower.git) | Python | 0 | 公开 | 手冲味道好 |
 | [siwpan/media-prototypes](https://gitee.com/siwpan/media-prototypes.git) | — | 0 | 公开 | Tier③ 收敛归档仓：收纳薄原型/薄工具/薄游戏，保留 git 历史（archive/<repo> 分支） |
 | [siwpan/mirsolo](https://gitee.com/siwpan/mirsolo.git) | — | 1 | 公开 | 热血传奇单机复刻（致敬，非官方）—— 基于 3dworld + allin-engine 的确定性 ARPG 逻辑核 |
