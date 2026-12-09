@@ -44,8 +44,8 @@ RULES = [
      "$HOME/.workbuddy/tools/fix-bash-path.py"),
 
     # ---- 收尾兜底：任何漏网的用户目录引用 ----
-    (r"C:\Users\Matebook", "$HOME"),
-    ("C:/Users/Matebook", "$HOME"),
+    (r"C:\Users\Matebook", "$HOME"),  # gov-paths: allow（脱敏映射表，左侧必须写原路径）
+    ("C:/Users/Matebook", "$HOME"),   # gov-paths: allow（同上）
 ]
 
 EXTS = {".md", ".mjs", ".js", ".py", ".json", ".txt", ".template", ".env"}

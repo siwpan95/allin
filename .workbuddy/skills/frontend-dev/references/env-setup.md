@@ -3,7 +3,7 @@
 ## 1. Set API key
 
 ```bash
-export MINIMAX_API_KEY="<paste-your-key-here>"
+export MINIMAX_API_KEY="<YOUR_KEY>"  # gov-credentials: allow（占位示例）
 ```
 
 ## 2. Install dependencies

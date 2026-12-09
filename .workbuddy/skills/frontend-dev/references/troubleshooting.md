@@ -4,7 +4,7 @@
 
 | Error | Cause | Fix |
 |-------|-------|-----|
-| `MINIMAX_API_KEY is not set` | Key not set | `export MINIMAX_API_KEY="key"` |
+| `MINIMAX_API_KEY is not set` | Key not set | `export MINIMAX_API_KEY="<YOUR_KEY>"` |
 | `401 Unauthorized` | Invalid/expired key | Check key validity |
 | `429 Too Many Requests` | Rate limit | Add delays between requests |
 | `TimeoutError` | Network or long text | Use async TTS for long text, check network |
@@ -16,7 +16,7 @@
 ### API key not set
 
 ```bash
-export MINIMAX_API_KEY="<paste-your-key-here>"
+export MINIMAX_API_KEY="<YOUR_KEY>"
 
 # Verify
 echo $MINIMAX_API_KEY
