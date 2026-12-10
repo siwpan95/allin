@@ -1,4 +1,4 @@
-# allin —— 个人项目治理与文档索引仓库
+# 版本 2.6.1 · allin —— 个人项目治理与文档索引仓库
 
 [![governance-gates](https://github.com/siwpan95/allin/actions/workflows/gates.yml/badge.svg)](https://github.com/siwpan95/allin/actions/workflows/gates.yml)
 [![门面站](https://img.shields.io/badge/%E9%97%A8%E9%9D%A2%E7%AB%99-siwpan95.github.io%2Fallin-1f6feb)](https://siwpan95.github.io/allin/)
