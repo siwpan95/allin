@@ -239,3 +239,84 @@ exceptions:
     approver: siwpan
     expires: 2027-01-31
     status: open
+  # 2026-12-10：pre-commit 权威门禁复跑抓到 6 笔跨机越权（均 2026-12-08~10 已推送
+  # 历史提交）。逐笔核实：或为全哥定调的全局批次（占位符化/门户迁出/仓数口径），
+  # 或为本机失误纠正（把错写他机的账搬回本机）；铁律 70 禁改写，按 EX-007 先例
+  # 逐笔登记 known-gap，归属证据仍由 machine_ledger 分区路径承载。
+  - id: EX-018
+    kind: known-gap
+    gate: machine-trailer
+    target: "af170aca"
+    reason: >-
+      2026-12-10 仓数声明同步 66（SVG + SPEC-204），SIWPAN 机声明下改了
+      DESKTOP-8RSV60V 分区纪实一行（编号订正）；全仓口径批次，已推送。
+    compensating: >-
+      改动为全局仓数口径的一行同步，非机器过程新写；分区归属由 machine_ledger
+      路径证据承载。本例外只覆盖这一笔历史。
+    approver: siwpan
+    expires: 2027-01-31
+    status: open
+  - id: EX-019
+    kind: known-gap
+    gate: machine-trailer
+    target: "825bc8dd"
+    reason: >-
+      2026-12-09 全哥指令 SPEC-205 实体移除 + 本机月账归属纠正，SIWPAN 机声明下
+      同时改两机月账（DESKTOP-8RSV60V 删 15 行、SIWPAN 增改）；归属纠正批次，已推送。
+    compensating: >-
+      全哥当日指令载明；月账归属由 machine_ledger 路径证据承载。本例外只覆盖这一笔历史。
+    approver: siwpan
+    expires: 2027-01-31
+    status: open
+  - id: EX-020
+    kind: known-gap
+    gate: machine-trailer
+    target: "eefc5ed6"
+    reason: >-
+      2026-12-09 门户迁出 allin（console 30 受控文件移除），SIWPAN 机声明下
+      在 DESKTOP-8RSV60V 月账补记 15 行；全哥定调的架构迁移，已推送。
+    compensating: >-
+      迁移记录 docs/记录/迁移-门户迁出-2026-12-09.md 为证；月账归属由
+      machine_ledger 路径证据承载。本例外只覆盖这一笔历史。
+    approver: siwpan
+    expires: 2027-01-31
+    status: open
+  - id: EX-021
+    kind: known-gap
+    gate: machine-trailer
+    target: "62c26eaa"
+    reason: >-
+      2026-12-08 本机失误纠正：把此前错写进 SIWPAN 月账的四条错例整段搬回
+      DESKTOP-8RSV60V 本机月账，声明为该机但触及两机分区；已推送。
+    compensating: >-
+      该笔本身就是铁律 6 违规的自纠正（提交正文详述）；纠正后各归其位，
+      归属由 machine_ledger 路径证据承载。本例外只覆盖这一笔历史。
+    approver: siwpan
+    expires: 2027-01-31
+    status: open
+  - id: EX-022
+    kind: known-gap
+    gate: machine-trailer
+    target: "fe51bc68"
+    reason: >-
+      2026-12-08 同批三次失误登记，声明 DESKTOP-8RSV60V 却先误写进 SIWPAN 月账
+      33 行（次笔 62c26eaa 已搬回本机）；已推送，不可改写。
+    compensating: >-
+      失误与搬回动作成对留痕（见 62c26eaa 提交正文）；归属由 machine_ledger
+      路径证据承载。本例外只覆盖这一笔历史。
+    approver: siwpan
+    expires: 2027-01-31
+    status: open
+  - id: EX-023
+    kind: known-gap
+    gate: machine-trailer
+    target: "8310e881"
+    reason: >-
+      2026-12-08 清 14 条 blocking（g03/g15/g19），DESKTOP-8RSV60V 机声明下
+      顺带修 SIWPAN/PROTOTYPE-01 分区纪实死链；全仓门禁批次，已推送。
+    compensating: >-
+      改动为死链订正（不改机器过程事实）；分区归属由 machine_ledger 路径证据
+      承载。本例外只覆盖这一笔历史。
+    approver: siwpan
+    expires: 2027-01-31
+    status: open

@@ -424,12 +424,15 @@ def check_anchors(doc: Path, text: str, findings: list[Finding]) -> None:
         seen.add((rel, start))
         target = ROOT / rel
         if not target.is_file():
+            # 已迁走前缀优先于简称解析（2026-12-10 修真缺陷）：历史审计报告写
+            # `tools/facts/cli.py:373` 这类锚点，文件已随公共核提仓迁走；若先做
+            # 简称解析，会被仓内**无关同名** `pdfkit/.../cli.py` 误命中，再按
+            # 行号越界判红（该文件只 133 行）——用错误的尺子量历史记录。
+            if any(rel.startswith(p) for p in MIGRATED_PREFIXES):
+                continue  # 已迁走：锚点合法，只是文件不在本仓
             # 简称解析：文件名唯一时可定位到真实路径
             resolved, note = _resolve_short_name(rel)
             if resolved is None:
-                if any(rel.startswith(p) for p in MIGRATED_PREFIXES):
-                    # 已迁走：历史记录的锚点合法，只是文件不在本仓了
-                    continue
                 base_name = os.path.basename(rel).split(":")[0]
                 if base_name in RETIRED_FILES:
                     continue   # 已废弃脚本：历史锚点合法

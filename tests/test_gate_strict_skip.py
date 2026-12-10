@@ -47,12 +47,12 @@ def test_exit_code_semantics(monkeypatch):
 
 
 def test_every_gate_routes_through_unified_exit():
-    """20 道门禁：19 道走 Report.exit_code，g15 自有 Report 显式对齐严格口径。"""
+    """23 道门禁：22 道走 Report.exit_code，g15 自有 Report 显式对齐严格口径（2026-12-10 随 g21-g23 入套件同步）。"""
     files = sorted(GATES_DIR.glob("g??_*.py"))
-    assert len(files) == 20, f"门禁文件数变化（{len(files)}），需同步复核统一出口与编号白名单"
+    assert len(files) == 23, f"门禁文件数变化（{len(files)}），需同步复核统一出口与编号白名单"
     unified = [p.name for p in files if "report.exit_code(" in p.read_text(encoding="utf-8")]
     special = [p.name for p in files if p.name not in unified]
-    assert len(unified) == 19
+    assert len(unified) == 22
     assert special == ["g15_docs_contract.py"]
     g15 = (GATES_DIR / "g15_docs_contract.py").read_text(encoding="utf-8")
     assert "ALLIN_GATE_STRICT_SKIP" in g15 and "EXIT_USAGE" in g15

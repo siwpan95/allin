@@ -20,3 +20,16 @@ docs.readme_structure,allin-PKM,README.md,知识库仓 README 按知识资产结
 security.hardcoded_secret,allin-governance,src/allin_governance/_gatesuite/gates/g03_credentials.py,凭据扫描器自身源码的自指命中：命中内容是扫描器模式正则本体（sk-/ghp_/AKIA/AIza 等形状串），非真实密钥。与 govrule 与 cordis-browser 同文件先例（2026-11-26 / 2026-12-07 台账）同构；改扫描器源码等于让门禁失去判据。2026-12-09 治理批次逐一核实登记。,2026-12-09,accepted-exemption
 deps.missing,ai-dacao-guozhe,-,写作项目仓按性质无运行时依赖：README 与 01–13 号 SSOT 文档自述为《廓者：未名夜》独立作品仓（30 章正文/设定卡/台账语料），非代码仓；无 pyproject 与 requirements 是结构正确而非缺口（同 allin-PKM 知识库仓与 calculator 归档仓不补清单先例）。2026-12-09 治理批次核实登记。,2026-12-09,accepted-exemption
 docs.readme_structure,ai-dacao-guozhe,README.md,写作项目 README 按作品资产结构组织（拆仓来源/跨仓索引/体量/来源与许可），非软件仓的安装/用法结构；判据面向软件仓，对内容创作仓不适用。2026-12-09 治理批次核实登记。,2026-12-09,accepted-exemption
+deps.missing,ai-dacao-archive,README.md,纯文档归档仓：README 自述为「其他项目归档 — 只读站点快照与同人资料」，无可执行代码、无运行时依赖，requirements/pyproject 不适用（强加清单反而是假声明）。2026-12-10 核实。,2026-12-10,accepted-exemption
+docs.readme_structure,ai-dacao-archive,README.md,归档资料仓的 README 是内容目录而非安装手册，无「安装/快速开始」是体裁正确；判据按软件仓模板要求，不适用。2026-12-10 核实。,2026-12-10,accepted-exemption
+deps.missing,ai-dacao-dnd,README.md,同人小说创作仓：内容为章节 Markdown + 离线站素材（README 明写 1213 文件/SRD 离线站），无 Python 运行时依赖；cli.py 是标准库单文件工具，无需依赖清单。2026-12-10 核实。,2026-12-10,accepted-exemption
+docs.readme_structure,ai-dacao-dnd,README.md,创作仓 README 讲结构与章序，非软件安装手册；体裁豁免同 archive。2026-12-10 核实。,2026-12-10,accepted-exemption
+deps.missing,ai-dacao-index,README.md,总索引仓：只做多仓索引与指针，无代码无依赖。2026-12-10 核实。,2026-12-10,accepted-exemption
+docs.readme_structure,ai-dacao-index,README.md,索引仓 README 是目录体裁，非安装手册。2026-12-10 核实。,2026-12-10,accepted-exemption
+deps.missing,ai-dacao-shushan,README.md,蜀山同人创作仓：纯章节文本，无运行时依赖。2026-12-10 核实。,2026-12-10,accepted-exemption
+docs.readme_structure,ai-dacao-shushan,README.md,创作仓 README 体裁豁免。2026-12-10 核实。,2026-12-10,accepted-exemption
+release.version_mismatch,ai-dacao-write,package.json,版本线分裂：清单 package.json=1.0.0 与 wanjieworld/wanjie/__init__.py=3.0.0 分属两个子项目（前者 Node 工具、后者 Python 内容包），不是同一产物的清单/源码不一致；内容仓版本以各子目录自述为准。他机仓，不改其内容语义。2026-12-10 核实登记。,2026-12-10,accepted-exemption
+release.version_mismatch,allin,package.json,vendored 工具内部版本：命中源 .workbuddy/skills/pdf/scripts/pdfkit_toolkit/pdfkit/commands/__init__.py=1.0.0 是随 skill vendor 的 pdfkit 工具自身版本，与 allin 根 package.json=0.1.0 非同一产物；allin 版本真源是 README 标题 2.6.1。2026-12-10 核实。,2026-12-10,accepted-exemption
+security.hardcoded_secret,allin,setup.cjs,"验签公钥非私钥：.workbuddy/skills/WeStock Data/scripts/setup.{cjs,ps1,sh} 的 SIGN_PUBKEY_B64 是 base64 编码的 RSA 公钥（setup.cjs:41 crypto.createPublicKey + :46 crypto.verify 验签 manifest），公钥本就可公开，不是凭据。2026-12-10 逐行核实。",2026-12-10,accepted-exemption
+hygiene.stale_path,allin-governance,test_scanner.py,路径存在且为有意保留：src/allin_governance/_repocheck/test_scanner.py 在磁盘存在，conftest.py:5 自述是「老化的 vendored 测试套件（从 repocheck 整目录迁入）」，保留用于逐条覆盖 30 规则；判据按「包内不应有 test_*」的通用口径判 stale，未识别该 vendored 例外。改动会丢失测试资产。2026-12-10 核实。,2026-12-10,accepted-exemption
+license.inconsistent,SOP,LICENSE,判据词表缺 CC 族：SOP LICENSE 是完整的 CC BY-SA 4.0 正文，2026-12-10 已在首行加 SPDX-License-Identifier: CC-BY-SA-4.0、README 补「## 许可」段；但 publish_area_license_fields._LICENSE_TOKENS 只含 MIT/MIT-0/Apache/GPL/BSD/CC0，不含 CC BY-SA，故三处声明仍判「未声明」。SOP 沿用上游 tokenwheel（wuxian233）的 CC BY-SA 选择，不是无许可；改许可会违背上游授权。登记豁免，待判据词表补 CC 族后再复核。,2026-12-10,accepted-exemption

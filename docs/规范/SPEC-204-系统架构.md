@@ -53,7 +53,7 @@
         └───────────────────┘         └──────────────────────────────────┘
                  │ subprocess                      │ 读写共享状态
             ┌───────────────────────────────────────────────────────┐
- 治理门禁   │  tools/gate: g00–g20(20道,缺g02) · docs_index(D1–D19) │
+ 治理门禁   │  tools/gate: g00–g23(23道,缺g02) · docs_index(D1–D19) │
   (监工)    │  repocheck(30规则) · repo_hygiene(H1–H8)              │
             └───────────────────────────────────────────────────────┘
                  │ 校验对象 / 推送目标
@@ -172,7 +172,7 @@ UI 源码在 `cordis-browser/apps/allin-portal/`（`cordis://portal` 直供）�
   DRM、账号同步 —— 那些是浏览器产品的成本。
 
 ### 2.4 治理门禁（监工）—— `tools/gate/`
-- **20 道治理门禁** `g00-meta` … `g20-facts`：`node scripts/gates.mjs` 聚合（薄壳从 `allin-governance` 包取 `_gatesuite/run.ts`；套件源码 2026-11-25 已迁出本仓），
+- **23 道治理门禁** `g00-meta` … `g23-skill-routing`（2026-12-10 随 g21-g23 入套件同步；g00–g20 为原聚合口径）：`node scripts/gates.mjs` 聚合（薄壳从 `allin-governance` 包取 `_gatesuite/run.ts`；套件源码 2026-11-25 已迁出本仓），
   `npm run check:governance` 驱动，全绿 `exit 0`；`check:governance:selfcheck` 自证。
   ⚠ **20 道聚合口径不变**：2026-11-09 起新增的 `facts`/`docs_index` 之外的独立对账门禁
   （`g21` 三方对账、`cli.py validate` / `facts_parity.py` / `relative_refs_gate.py` / `offline-check`）

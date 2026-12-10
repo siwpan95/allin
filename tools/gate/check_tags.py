@@ -91,6 +91,10 @@ LEGACY_TAGS = {
     "release-v1.0.27": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
     "release-v1.0.28": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
     "release-v1.0.29": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
+    # 2026-12-10：v1.0.30（d8efe75 批次的下一个 BOM）同构——本地轻量、两端 ls-remote
+    # 均无 ^{} 解引用、指向 origin/master 主线 commit 3a5830c、BOM 绑定 ok；
+    # 铁律 70 禁删后重建，登记豁免保留，不重打 tag。
+    "release-v1.0.30": "历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated",
 }
 
 #: 迟于这个日期的 tag，其指向的 commit 必须在 origin/master 上。
