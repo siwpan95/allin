@@ -169,3 +169,6 @@ scripts/ai-agent-changelog/out/
 # 未来月份的月账：明文只在本机，仓内只留机器绑定密文（ADR-0012 补充）
 docs/事实源/机器/*/月账/*.md
 !docs/事实源/机器/*/月账/*.md.tntm
+
+# WorkBuddy 个人身份文件（SOUL/USER/MEMORY/IDENTITY）——绝不入公开仓
+docs/事实源/机器/*/user-*-personal/
