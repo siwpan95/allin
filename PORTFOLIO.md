@@ -1,11 +1,11 @@
 # Gitee 项目组合索引（siwpan98）
 
-> 本文件由 [`tools/build_portfolio.py`](tools/build_portfolio.py) 从 Gitee API 自动生成（生成于 2026-12-09），是**索引**而非源码镜像。
+> 本文件由 [`tools/build_portfolio.py`](tools/build_portfolio.py) 从 Gitee API 自动生成（生成于 2026-12-10），是**索引**而非源码镜像。
 > **治理原则：源码按需懒拉取**——只有开始具体开发某项目时，才 `git clone` 到本地 `/repos/<仓名>`；
 > 不预先克隆全量仓库。本索引随远端变化而过期，需刷新时重跑：`python tools/build_portfolio.py --apply`。
 > 简介列里的多段盘符路径已按铁律 5 机械去符盘（远端原文可能仍含盘符）。
 
-**共 64 个仓库**（公开 64 · 私有 0）。
+**共 66 个仓库**（公开 66 · 私有 0）。
 
 ## 全量清单（按仓库名排序）
 
@@ -33,6 +33,7 @@
 | [siwpan/backroom](https://gitee.com/siwpan/backroom.git) | Python | 0 | 公开 | 后室 |
 | [siwpan/bloodmusic](https://gitee.com/siwpan/bloodmusic.git) | — | 1 | 公开 | 程序化音频合成引擎（BloodMusic v2）：BGM / SFX 实时生成，6 引擎 12 风格预设，零外部采样 |
 | [siwpan/board-replay](https://gitee.com/siwpan/board-replay.git) | — | 0 | 公开 | Cordis 内核的围棋（SGF）复盘器：棋盘可视化 / 逐步复盘 / PNG 出图。复用 cordis-table-app/pomodmer 骨架。 |
+| [siwpan98/chengji](https://gitee.com/siwpan98/chengji.git) | — | 0 | 公开 | 城记：tnt-lang 的技术成果样例（与语言本体解耦） |
 | [siwpan/cordis-browser](https://gitee.com/siwpan/cordis-browser.git) | — | 0 | 公开 | cordis-browser |
 | [siwpan/cordis-py](https://gitee.com/siwpan/cordis-py.git) | — | 0 | 公开 | 字典场景引擎 Python 移植版（场景即字典，能力即插件） |
 | [siwpan/cordis-snake](https://gitee.com/siwpan/cordis-snake.git) | — | 0 | 公开 | Cordis「一切皆插件」贪吃蛇：可运行的架构样例（真实 HMR、依赖闭包重载、storage 沙箱 fail-closed） |
@@ -70,6 +71,7 @@
 | [siwpan98/SOP](https://gitee.com/siwpan98/SOP.git) | — | 0 | 公开 | 分发自 https://gitee.com/wuxian233/tokenwheel |
 | [siwpan/superengine](https://gitee.com/siwpan/superengine.git) | — | 0 | 公开 | 基于 cordis 的三仓组合仓（worldbuilder/an-engine/3dworld）：契约 + 桥接 + 装配 + 门禁 |
 | [siwpan/tavern-rogue](https://gitee.com/siwpan/tavern-rogue.git) | — | 0 | 公开 | 基于 D&D SRD 的 Roguelike 自走棋游戏 |
+| [siwpan98/tnt-lang](https://gitee.com/siwpan98/tnt-lang.git) | — | 0 | 公开 | tnt (token and token) language core and REPL |
 | [siwpan/video-generator](https://gitee.com/siwpan/video-generator.git) | — | 0 | 公开 | 程序化 / 生成式视频生成器：9685 效果预设 + 音频驱动视觉 + LLM 语义组合 + 扩散层，CLI 与 Gradio 双入口 |
 | [siwpan/weiqi_lab](https://gitee.com/siwpan/weiqi_lab.git) | — | 0 | 公开 | 多语言围棋引擎移植 + 对局多样性研究实验场 |
 | [siwpan98/weor](https://gitee.com/siwpan98/weor.git) | — | 0 | 公开 | AI 小说生成系统：dse-engine 内核 + 双引擎（离线4策略/LLM）+ 统一流水线与存储 |
