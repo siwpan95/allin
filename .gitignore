@@ -170,5 +170,3 @@ scripts/ai-agent-changelog/out/
 docs/事实源/机器/*/月账/*.md
 !docs/事实源/机器/*/月账/*.md.tntm
 
-# WorkBuddy 个人身份文件（SOUL/USER/MEMORY/IDENTITY）——绝不入公开仓
-docs/事实源/机器/*/user-*-personal/
