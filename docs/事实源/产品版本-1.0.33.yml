@@ -11,14 +11,14 @@ components:
     wheel_sha256: null
   agent:
     commit: "d623f8047ccbcd6f3ace7244611ac76449aa19f8"
-    version: "1.4.1"
+    version: "1.4.3"
     tag: null
     wheel: siwpan_agent-1.4.3-py3-none-any.whl
     wheel_sha256: 27fb15de772d404b458dd643f53b6908cbad2ca627cf9dd640e7ae9fa0380168
   govrule:
     commit: "8b3f8ad40f613fd8e303ac278e46718a2a68a36a"
-    version: "2.2.3"
-    tag: v2.2.3
+    version: "2.2.4"
+    tag: v2.2.4
     wheel: govrule-2.2.4-py3-none-any.whl
     wheel_sha256: bed8236233d5dc762d54c5f1a4060e8adfd37a9a9dc07b7dbbd503e034bff96f
   allin-governance:
