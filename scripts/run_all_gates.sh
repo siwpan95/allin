@@ -489,6 +489,12 @@ run "$PY" tools/gate/docs_index.py
 # docs_index 自检（D1–D17 夹具）：此前只在手工跑（「写了不跑」），且 Windows 无符号链接
 # 权限时干净夹具恒被 D6 误报 ⇒ 修为「探测权限后显式 SKIP」并接入跑批。
 run "$PY" tools/gate/docs_index.py --selfcheck
+# 计数类派生事实（Stage 0，2026-12-11）：INDEX 头部/节标题的份数、SVG 与 SPEC-204 的仓数
+#   都是「改一处、漏三处」的派生事实。2026-12-11 把仓数 65→60 时 SVG 第二处漏改，只能等
+#   别的门禁报红才发现。生成器负责算与写（--apply），这里只跑 --check 与 --selfcheck：
+#   前者卡死漂移，后者证明「篡改一个数字必红、改回必绿、自述行被删也红」（防空集合全过）。
+run "$PY" tools/sync_counts.py --check
+run "$PY" tools/sync_counts.py --selfcheck
 # SPEC-007 产品版本 BOM（2026-11-30）：两条同源——① 实测四仓 BOM 的 commit/版本
 #   与现场一致；② --selfcheck 证明空 BOM / 伪造 commit 仍会判红（护栏自身不失效）。
 #   整体打包要一个产品版本做回滚锚点，BOM 一旦过期就等于没有定位点。

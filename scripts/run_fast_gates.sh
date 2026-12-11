@@ -91,6 +91,10 @@ run_fast "runtime_defaults"         "$PY" tools/gate/runtime_defaults_check.py
 run_fast "check_readme_refs"        "$PY" tools/gate/check_readme_refs.py
 run_fast "check_ps1_bom"            "$PY" tools/gate/check_ps1_bom.py --root .
 run_fast "check_conflict_markers"   "$PY" tools/gate/check_conflict_markers.py
+# 计数类派生事实（Stage 0，2026-12-11）：INDEX 的份数、SVG 与 SPEC-204 的仓数都是
+# **能算出来的**，此前靠人手同步 —— 改一次仓数要同时改四处，漏一处就靠别的门禁兜底
+# 报红。--check 只读（毫秒级）；写回是人工动作（--apply），不进钩子。
+run_fast "sync_counts"              "$PY" tools/sync_counts.py --check
 
 t1=$(date +%s)
 elapsed=$(( t1 - t0 ))

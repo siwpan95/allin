@@ -25,6 +25,7 @@ layers:
     - "tools/gate/check_hook_layers.py"
     - "tools/gate/check_readme_refs.py"
     - "tools/gate/runtime_defaults_check.py"
+    - "tools/sync_counts.py"   # 计数类派生事实核对（--check），工具本体在 tools/ 下
 
   pre-push:
     # P2-3（2026-12-06）：慢判据（9s/2.2s）从 pre-commit 下移
