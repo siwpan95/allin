@@ -562,7 +562,7 @@ run "$PY" tools/gate/check_machine_ledger.py --root "$ROOT"
 # 判据版本钉在 requirements-dev（govrule==1.31.3）；规则目录默认取并列仓。
 # 缺规则/缺包 ⇒ note_skip（真实 SKIP，不算通过）——「没跑」与「跑过且绿」必须分得开。
 if "$PY" -c "import govrule" >/dev/null 2>&1; then
-  GOVRULE_RULES_DIR="${GOVRULE_RULES:-$ROOT/../govrule/rules}"
+  GOVRULE_RULES_DIR="${GOVRULE_RULES:-$ROOT/../tnt-lang/absorbed/govrule/rules}"
   if [ -d "$GOVRULE_RULES_DIR" ]; then
     run "$PY" -m govrule run --rules "$GOVRULE_RULES_DIR" --root "$ROOT" --quiet
   else
@@ -606,6 +606,12 @@ run "$PY" tools/gate/check_machine_trailer.py --selfcheck
 run "$PY" tools/gate/check_conflict_markers.py
 # 判据自身回归：6 例（含"无尾随空格也红""代码块内仍红""`=======` 单独不判"三条负对照）。
 run "$PY" tools/gate/check_conflict_markers.py --selfcheck
+# ADR-0019 基线到期状态机（2026-12-11 全哥拍板）：baseline_registry.yml + 两份豁免 CSV
+# 的六态台账校验——字段齐备 / 日期格式 / 状态闭集 / 到期未清 fail-closed / proposed 超 30 天。
+# failures/expired 的豁免由 repo_hygiene 与 publish_area_gate 的匹配处按 status 过滤（不生效）。
+run "$PY" tools/gate/check_baseline_expiry.py
+# 判据自证：3 注入（过期未清 / 状态越界 / 日期非法）+ 1 干净样本不误报。
+run "$PY" tools/gate/check_baseline_expiry.py --selfcheck
 # P0 S-4 门禁化回归（2026-11-11 P3 季度复跑补线）：MCP 自有工具面的路径穿越回归
 # （docs.cite / repo.health 的 4 条越界载荷必须 isError + CWE-22）。此前 index.js
 # --selftest 只能手工跑（"写了不跑 = 没有回归"），而它是 S-4 严重级唯一护栏 ——
@@ -674,7 +680,7 @@ run "$PY" tools/gate/runtime_defaults_check.py --check
 # 「无 README / 无 LICENSE / 无依赖声明」等必然假阳性（README 已写明此口径）。
 # 2026-11-09 B 期：facts/（数据面真身）与 deploy/（三栈配置）同为 monorepo 中间目录，
 # 不是独立项目；裸跑会必然产生「无 LICENSE / 无依赖声明 / README 结构不完整」假阳性。
-run "$PY" -m allin_governance repocheck . --profile monorepo --exclude tools,vendor,preset,packages,scripts,website,tests,facts,deploy --fail-on error
+run "$PY" -m allin_governance repocheck . --profile monorepo --exclude tools,vendor,preset,packages,scripts,website,tests,facts,deploy,.codebuddy --fail-on error
 # packages/ 与 website/ 都是 monorepo 的中间目录（与 tools/ 同类），故本行一并排除；
 # packages/ 内部的单个包按「子件」口径单独体检（下方一行）；website/ 则另起 CI job
 # 跑 `npm run smoke`（本地 19/19 全绿），其健康度不靠 repocheck 兜底。

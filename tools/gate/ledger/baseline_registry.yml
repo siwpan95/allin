@@ -1,0 +1,110 @@
+version: 1
+files:
+  - file: tools/gate/governance/baseline/g01-paths.txt
+    gate: g01-paths
+    scope: 11 行（存量冻结）
+    owner: DESKTOP-8RSV60V
+    approver: siwpan
+    created: "2026-10-26"
+    expires: "2027-01-31"
+    status: accepted
+    renewal_count: 0
+  - file: tools/gate/governance/baseline/g03-credentials.txt
+    gate: g03-credentials
+    scope: 22 行（存量冻结）
+    owner: DESKTOP-8RSV60V
+    approver: siwpan
+    created: "2026-10-26"
+    expires: "2027-01-31"
+    status: accepted
+    renewal_count: 0
+  - file: tools/gate/governance/baseline/g07-doc-freshness.txt
+    gate: g07-doc-freshness
+    scope: 7 行（存量冻结）
+    owner: DESKTOP-8RSV60V
+    approver: siwpan
+    created: "2026-10-26"
+    expires: "2027-01-31"
+    status: accepted
+    renewal_count: 0
+  - file: tools/gate/governance/baseline/g08-deletion-evidence.txt
+    gate: g08-deletion-evidence
+    scope: 16 行（存量冻结）
+    owner: DESKTOP-8RSV60V
+    approver: siwpan
+    created: "2026-10-26"
+    expires: "2027-01-31"
+    status: accepted
+    renewal_count: 0
+  - file: tools/gate/governance/baseline/g09-python-hygiene.txt
+    gate: g09-python-hygiene
+    scope: 33 行（存量冻结）
+    owner: DESKTOP-8RSV60V
+    approver: siwpan
+    created: "2026-10-26"
+    expires: "2027-01-31"
+    status: accepted
+    renewal_count: 0
+  - file: tools/gate/governance/baseline/g19-docs-refs.txt
+    gate: g19-docs-refs
+    scope: 28 行（存量冻结）
+    owner: DESKTOP-8RSV60V
+    approver: siwpan
+    created: "2026-10-28"
+    expires: "2027-01-31"
+    status: accepted
+    renewal_count: 0
+  - file: tools/gate/governance/baseline/hardcoded_gate_baseline.csv
+    gate: hardcoded-gate
+    scope: 2 行（存量冻结）
+    owner: DESKTOP-8RSV60V
+    approver: siwpan
+    created: "2026-11-10"
+    expires: "2027-01-31"
+    status: accepted
+    renewal_count: 0
+  - file: tools/gate/audit/hygiene_baseline.csv
+    gate: repo-hygiene-baseline
+    scope: 872 行（存量冻结）
+    owner: DESKTOP-8RSV60V
+    approver: siwpan
+    created: "2026-01-01"
+    expires: "2027-01-31"
+    status: accepted
+    renewal_count: 0
+  - file: tools/gate/audit_doc_baseline.json
+    gate: g21-doc-audit
+    scope: 8 行（存量冻结）
+    owner: DESKTOP-8RSV60V
+    approver: siwpan
+    created: "2026-11-10"
+    expires: "2027-01-31"
+    status: accepted
+    renewal_count: 0
+  - file: tools/gate/ledger/agent_regression_baseline.json
+    gate: agent-regression
+    scope: 35 行（存量冻结）
+    owner: DESKTOP-8RSV60V
+    approver: siwpan
+    created: "2026-11-25"
+    expires: "2027-01-31"
+    status: accepted
+    renewal_count: 0
+  - file: tools/gate/ledger/docs_index_baseline.txt
+    gate: docs-index-baseline
+    scope: 1 行（存量冻结）
+    owner: DESKTOP-8RSV60V
+    approver: siwpan
+    created: "2026-11-25"
+    expires: "2027-01-31"
+    status: accepted
+    renewal_count: 0
+  - file: tools/gate/baseline/relative-refs.txt
+    gate: relative-refs
+    scope: 13 行（存量冻结）
+    owner: DESKTOP-8RSV60V
+    approver: siwpan
+    created: "2026-11-09"
+    expires: "2027-01-31"
+    status: accepted
+    renewal_count: 0

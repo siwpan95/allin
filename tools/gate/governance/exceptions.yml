@@ -320,3 +320,18 @@ exceptions:
     approver: siwpan
     expires: 2027-01-31
     status: open
+  - id: EX-024
+    kind: known-gap
+    gate: machine-trailer
+    target: "4d9b63d3"
+    reason: >-
+      2026-12-11 docs_index 存量清理：SIWPAN 记忆副本（仓内
+      user-5baa6024…/MEMORY.md）14 处裸 § 表述改写为「第 N 节」式。
+      全哥当日定调：「能改的直接改，这不属于他机事实，而是错误表达」——
+      该授权即本笔跨机改动的放行依据；已推送，铁律 70 禁改写。
+    compensating: >-
+      格式修复不改语义（原意逐句保留）；SIWPAN 根修待修项已在交接卷 §267
+      登记（该机源侧同法改写），归属由本节留痕。本例外只覆盖这一笔历史。
+    approver: siwpan
+    expires: 2027-01-31
+    status: open

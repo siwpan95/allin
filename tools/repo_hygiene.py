@@ -991,10 +991,13 @@ def load_baseline(path):
 
 
 def load_exemptions(path):
-    """读仓级豁免表：`check,repo,path,reason,recorded_at`。
+    """读仓级豁免表：`check,repo,path,reason,recorded_at[,status,expires,approver]`。
 
     **`reason` 为空的行一律不生效**，并原样返回给调用方报出来 —— 例外也要记账。
     `path` 支持两种写法：精确匹配；或以 `*` 结尾表示**前缀匹配**（如 `vendor/*`）。
+    ADR-0019 fail-closed：行带 `status` 列时，`expired` / `closed` 的条目**不生效**
+    （到期未清或已终止的豁免不再拦截命中）；`expires` 过期且状态仍为生效态的条目，
+    由 check_baseline_expiry 门禁判红逼复核，此处按状态字面放行。
     返回 (生效项, 缺理由项)。
     """
     active, invalid = [], []
@@ -1012,6 +1015,9 @@ def load_exemptions(path):
                 if not reason:
                     invalid.append("{} {} {}".format(chk, os.path.basename(repo.rstrip("/\\")), pth))
                     continue
+                st = (row.get("status") or "").strip().lower()
+                if st in ("expired", "closed"):
+                    continue    # ADR-0019 fail-closed：失效/终止的豁免不生效
                 active.append((chk, os.path.normcase(repo.rstrip("/\\")), pth))
     except Exception as e:  # noqa: BLE001
         print("  ⚠ 豁免表读取失败（{}）：{}".format(path, e))

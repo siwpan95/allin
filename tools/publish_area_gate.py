@@ -181,14 +181,19 @@ def main(argv: list[str] | None = None) -> int:
                 "severity": f.get("severity", ""),
             }
             # 豁免按 (rule, repo) 匹配（path 用 detail 前缀做宽松匹配）
+            # ADR-0019 fail-closed：status 为 expired/closed 的豁免条目不生效，
+            # 对应命中重新落入 blocking（到期未清由 check_baseline_expiry 判红逼复核）。
             matched = None
             for (r, repo, path), row in ex.items():
                 if r == key[0] and repo == key[1]:
+                    st = (row.get("status") or "").strip().lower()
+                    if st in ("expired", "closed"):
+                        continue
                     matched = row
                     break
             if matched is None:
                 blocking.append(item)
-            elif matched.get("status") == "pending-review":
+            elif matched.get("status") in ("pending-review", "proposed"):
                 item["status"] = "pending-review"
                 item["reason"] = matched.get("reason", "")
                 pending.append(item)

@@ -189,25 +189,27 @@ def _f_ml_route_label():
 # ============================================================ C 跨文件语义
 @fact("index_header_counts")
 def _f_index_counts():
-    """INDEX 头部自述份数（`根 N + 规范 N + 事实源 N + 记录 N = N`）。"""
+    """INDEX 头部自述份数（五段：根+规范+事实源+记录+报告，ADR-0018 报告第五类）。"""
     t = FACTS["_read"](Path(FACTS["root"]()) / "docs" / "INDEX.md")
-    m = re.search(r"\*\*覆盖\*\*\s*根\s*(\d+)\s*\+\s*规范\s*(\d+)\s*\+\s*事实源\s*(\d+)\s*\+\s*记录\s*(\d+)\s*=\s*\*\*(\d+)\s*份?\*\*", t)
+    m = re.search(r"\*\*覆盖\*\*\s*根\s*(\d+)\s*\+\s*规范\s*(\d+)\s*\+\s*事实源\s*(\d+)\s*\+\s*记录\s*(\d+)(?:\s*\+\s*报告\s*(\d+))?\s*=\s*\*\*(\d+)\s*份?\*\*", t)
     if not m:
         return "<头部无份数自述>"
-    a, b, c, d, total = (int(x) for x in m.groups())
-    return f"{a + b + c + d}={total}"
+    a, b, c, d, e, total = (int(x or 0) for x in m.groups())
+    return f"{a + b + c + d + e}={total}"
 
 
 @fact("index_actual_files")
 def _f_index_actual():
-    """实际份数（与 INDEX 登记表逐项数）—— 只数登记过的四类目录。"""
+    """实际份数（与 INDEX 登记表逐项数）—— 五类目录（ADR-0018 加报告）。"""
     root = Path(FACTS["root"]())
     docs = root / "docs"
     n_root = len([p for p in docs.glob("*.md")])
     n_spec = len(list((docs / "规范").glob("*.md")))
     n_fact = len(list((docs / "事实源").rglob("*.md")))
     n_rec = len(list((docs / "记录").rglob("*.md"))) - len(list((docs / "记录").glob("*.md")))
-    return f"{n_root + n_spec + n_fact + n_rec}={n_root + n_spec + n_fact + n_rec}"
+    rep_dir = docs / "报告"
+    n_rep = len(list(rep_dir.rglob("*.md"))) if rep_dir.is_dir() else 0
+    return f"{n_root + n_spec + n_fact + n_rec + n_rep}={n_root + n_spec + n_fact + n_rec + n_rep}"
 
 
 @fact("gate_count_registry")
