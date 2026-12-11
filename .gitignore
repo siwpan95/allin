@@ -134,6 +134,10 @@ tools/reposcan/output/
 #   对照：`moba_battle_platform` / `worldbuilder` 可以整目录忽略，它们的 `.workbuddy/` 里没有入库物。
 #   memory/ 则是 WorkBuddy 每次会话的运行记忆（本机私有，无治理意义），按产物处理。
 .workbuddy/memory/
+# 门禁运行留痕（C 层可重生产物，2026-12-12 补：三次误入库后根除——
+# run_all_gates 的日志与临时 JSON 留工作树即可，audit/ 下的 gate-runs.jsonl 才是留痕真身）
+.workbuddy/gates-*.log
+.workbuddy/pub.json
 
 # ===== 个人机器硬件导出件（2026-11-02，P1-9）=====
 # 腾讯电脑管家导出的本机硬件报告：虽已脱敏唯一标识（序列号/MAC/UUID → <已脱敏>），
