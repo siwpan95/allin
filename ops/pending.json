@@ -1,0 +1,32 @@
+{
+  "schema": "allin/pending/v0",
+  "note": "待决队列（机器可读）：每一条都是「已经诊断清楚、但需要人/主理人拍板」的事。读它的入口是 `python tools/brief.py`（pending 字段），不需要人来转述。字段口径：id=稳定标识（用于对话里指名）、opened=登记日、question=要拍板的那句话、options=候选处置（互斥，按代价从低到高）、blocking=true 表示不拍板则后续动作被卡住、ask=该谁拍板、context=诊断结论与出处（含实测命令，便于复核）。本文件**不是文档**（运行态队列），故放 ops/ 而不进 docs/ 索引；增删条目不改变任何门禁判据。",
+  "items": [
+    {
+      "id": "g19-machine-refs",
+      "opened": "2026-12-12",
+      "question": "g19_docs_refs 对 docs/事实源/机器/** 与 docs/记录/** 里的历史路径判红（2026-12-12 实测 counts: scanned=111 baseline=22 stale=0 new=47 keys=36，基线额度 22/30），怎么收口？",
+      "options": [
+        "A 给 g19 加**可见豁免**：象 docs_index 的 D1-machine-fact=35 那样，把 docs/事实源/机器/** 计入 exempted 并打印计数（历史路径不再判红，但豁免数在输出里看得见）",
+        "B 逐条改引用：把 47 条里的历史路径改成现存路径（历史卷正文会被改动——与 SPEC-005 §3.12「记录区只增不改」相抵）",
+        "C 维持红并登记豁免：不动判据、不改正文，在 docs/记录/ 留一条挂账说明这批红的性质与到期复核日"
+      ],
+      "blocking": false,
+      "ask": "全哥",
+      "context": "实测命令：`python -m allin_governance._gatesuite.gates.g19_docs_refs`（末段 note: baseline tools/gate/governance/baseline/g19-docs-refs.txt 仓内 22 key/30 条额度；counts new=47）。红的形态是 path-ref 指向已不存在的仓内路径，例：docs/事实源/机器/SIWPAN/纪实-2026-11.md:621 path does not exist: tools/facts/bootstrap_legacy_yaml.py。注意 g19 已有两处同类豁免先例（out-of-scope tree .workbuddy/=460、record-snapshot=100），但 docs/事实源/机器/** 不在其中——docs_index 侧已有 D1-machine-fact=35，g19 侧没有对应项，这是两条判据对同一批文件的豁免口径不一致。上一轮读数约 19 条，本轮 47 条，说明这个数字随文档增改漂移，别把它当常量。"
+    },
+    {
+      "id": "g06-scope-claim",
+      "opened": "2026-12-12",
+      "question": "g06_numbering 报 scope-claim-expired：它在 registry 里声明的「本仓无适用对象」被一个**仓外**文件证伪，怎么收口？",
+      "options": [
+        "A 调 g06 的扫描根：把 witness 的搜索面收敛到仓内 `git ls-files` 跟踪面（仓外的 .workbuddy/ 不再能证伪仓内声明）",
+        "B 在本地清理该 skill（`.workbuddy/skills/cangjie-skill/docs/releases/v2.5.0.md`）：不动仓、只动本机工具目录",
+        "C 维持：接受这条红，等 registry 侧改声明"
+      ],
+      "blocking": false,
+      "ask": "全哥",
+      "context": "实测命令：`python -m allin_governance._gatesuite.gates.g06_numbering` → `scanned 0 file(s); blocking 1`，BLOCK 原文：`scope-claim-expired: empty_scope 对「ordinal_series」已失效：witness ['v[0-9]*'] 在图索引里命中 1 个文件（.workbuddy/skills/cangjie-skill/docs/releases/v2.5.0.md），而 g06-numbering 这一面仍然 0 个对象`。即：判据本身没错（它抓的正是「声明无适用对象、其实有」这类假绿），问题在 witness 的搜索面跨到了仓外本地目录 .workbuddy/（该目录不属于本仓跟踪面）。它同时说明 g06 在本仓 scanned=0 —— 「跑绿了」与「什么都没量」在这里本来就要分开看（见 check_blind_gates.py 的盲门判据）。"
+    }
+  ]
+}
