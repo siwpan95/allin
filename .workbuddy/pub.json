@@ -1,0 +1,193 @@
+{
+  "schema": "publish-area-gate/v1",
+  "observed_at": "2026-12-10T13:47:57.811989+00:00",
+  "repos_root": "G:\\repos",
+  "summary": {
+    "projects": 71,
+    "errors": 25,
+    "warns": 358,
+    "infos": 173,
+    "score_mean": 9.4,
+    "score_min": 8.4,
+    "pass_rate": 0.787,
+    "skipped_count": 231
+  },
+  "blocking": [
+    {
+      "repo": "ai-dacao-archive",
+      "rule": "deps.missing",
+      "detail": "无 requirements.txt / pyproject.toml / package.json / Cargo.toml",
+      "severity": "error"
+    },
+    {
+      "repo": "ai-dacao-archive",
+      "rule": "docs.readme_structure",
+      "detail": "缺少 安装/快速开始、用法/示例 相关内容",
+      "severity": "error"
+    },
+    {
+      "repo": "ai-dacao-dnd",
+      "rule": "deps.missing",
+      "detail": "无 requirements.txt / pyproject.toml / package.json / Cargo.toml",
+      "severity": "error"
+    },
+    {
+      "repo": "ai-dacao-dnd",
+      "rule": "docs.readme_structure",
+      "detail": "缺少 安装/快速开始 相关内容",
+      "severity": "error"
+    },
+    {
+      "repo": "ai-dacao-index",
+      "rule": "deps.missing",
+      "detail": "无 requirements.txt / pyproject.toml / package.json / Cargo.toml",
+      "severity": "error"
+    },
+    {
+      "repo": "ai-dacao-index",
+      "rule": "docs.readme_structure",
+      "detail": "缺少 安装/快速开始、用法/示例 相关内容",
+      "severity": "error"
+    },
+    {
+      "repo": "ai-dacao-shushan",
+      "rule": "deps.missing",
+      "detail": "无 requirements.txt / pyproject.toml / package.json / Cargo.toml",
+      "severity": "error"
+    },
+    {
+      "repo": "ai-dacao-shushan",
+      "rule": "docs.readme_structure",
+      "detail": "缺少 安装/快速开始、用法/示例 相关内容",
+      "severity": "error"
+    },
+    {
+      "repo": "ai-dacao-write",
+      "rule": "release.version_mismatch",
+      "detail": "代码内版本声明不一致：清单(package.json)=1.0.0 / 源码(wanjieworld/wanjie/__init__.py)=3.0.0",
+      "severity": "error"
+    },
+    {
+      "repo": "allin",
+      "rule": "release.version_mismatch",
+      "detail": "代码内版本声明不一致：清单(package.json)=0.1.0 / 源码(.workbuddy/skills/pdf/scripts/pdfkit_toolkit/pdfkit/commands/__init__.py)=1.0.0",
+      "severity": "error"
+    },
+    {
+      "repo": "allin",
+      "rule": "security.hardcoded_secret",
+      "detail": ".workbuddy/skills/WeStock Data/scripts/setup.cjs(疑似硬编码密钥)；.workbuddy/skills/WeStock Data/scripts/setup.ps1(疑似硬编码密钥)；.workbuddy/skills/WeStock Data/scripts/setup.sh(疑似硬编码密钥)",
+      "severity": "error"
+    },
+    {
+      "repo": "allin-governance",
+      "rule": "hygiene.stale_path",
+      "detail": "src/allin_governance/_repocheck/test_scanner.py",
+      "severity": "error"
+    },
+    {
+      "repo": "SOP",
+      "rule": "deps.missing",
+      "detail": "无 requirements.txt / pyproject.toml / package.json / Cargo.toml",
+      "severity": "error"
+    },
+    {
+      "repo": "SOP",
+      "rule": "license.inconsistent",
+      "detail": "三处均未声明许可证",
+      "severity": "error"
+    }
+  ],
+  "pending": [],
+  "exempted": [
+    {
+      "repo": "ai-dacao-guozhe",
+      "rule": "deps.missing",
+      "detail": "无 requirements.txt / pyproject.toml / package.json / Cargo.toml",
+      "severity": "error",
+      "status": "accepted-exemption",
+      "reason": "写作项目仓按性质无运行时依赖：README 与 01–13 号 SSOT 文档自述为《廓者：未名夜》独立作品仓（30 章正文/设定卡/台账语料），非代码仓；无 pyproject 与 requirements 是结构正确而非缺口（同 allin-PKM 知识库仓与 calculator 归档仓不补清单先例）。2026-12-09 治理批次核实登记。"
+    },
+    {
+      "repo": "ai-dacao-guozhe",
+      "rule": "docs.readme_structure",
+      "detail": "缺少 安装/快速开始 相关内容",
+      "severity": "error",
+      "status": "accepted-exemption",
+      "reason": "写作项目 README 按作品资产结构组织（拆仓来源/跨仓索引/体量/来源与许可），非软件仓的安装/用法结构；判据面向软件仓，对内容创作仓不适用。2026-12-09 治理批次核实登记。"
+    },
+    {
+      "repo": "allin",
+      "rule": "hygiene.stale_path",
+      "detail": "facts/materials.json",
+      "severity": "error",
+      "status": "accepted-exemption",
+      "reason": "派生视图：物料主数据抄录 docs 的标题与路径，历史文档标题本身含旧仓根（旧盘符形态，不在此重写）。清理对象是文档正文，不是索引；改索引等于篡改历史标题。"
+    },
+    {
+      "repo": "allin-governance",
+      "rule": "security.hardcoded_secret",
+      "detail": "src/allin_governance/_gatesuite/gates/g03_credentials.py(疑似硬编码密钥)",
+      "severity": "error",
+      "status": "accepted-exemption",
+      "reason": "凭据扫描器自身源码的自指命中：命中内容是扫描器模式正则本体（sk-/ghp_/AKIA/AIza 等形状串），非真实密钥。与 govrule 与 cordis-browser 同文件先例（2026-11-26 / 2026-12-07 台账）同构；改扫描器源码等于让门禁失去判据。2026-12-09 治理批次逐一核实登记。"
+    },
+    {
+      "repo": "allin-PKM",
+      "rule": "deps.missing",
+      "detail": "无 requirements.txt / pyproject.toml / package.json / Cargo.toml",
+      "severity": "error",
+      "status": "accepted-exemption",
+      "reason": "知识库仓按性质无运行时依赖：README 自述「非作品知识资产集中地——古籍、日记、语料、目录与来源登记」，非代码仓（同 calculator 归档仓不补清单先例）。2026-12-07 治理批次核实登记。"
+    },
+    {
+      "repo": "allin-PKM",
+      "rule": "docs.readme_structure",
+      "detail": "缺少 安装/快速开始、用法/示例 相关内容",
+      "severity": "error",
+      "status": "accepted-exemption",
+      "reason": "知识库仓 README 按知识资产结构组织（装了什么/为什么必须有它/来源登记），非软件仓的安装/用法结构；判据面向软件仓，对知识库仓不适用。2026-12-07 治理批次核实登记。"
+    },
+    {
+      "repo": "cordis-browser",
+      "rule": "security.hardcoded_secret",
+      "detail": "tools/gate/governance/gates/g03_credentials.py(疑似硬编码密钥)",
+      "severity": "error",
+      "status": "accepted-exemption",
+      "reason": "凭据扫描器自身源码的自指命中：命中内容是扫描器的模式正则本体（PREFILTER/compiled regex 里的 sk-|ghp_|AKIA|AIza 等形状串），非真实密钥。与 govrule 仓同文件先例（2026-11-26 EX 台账）同构：改扫描器源码等于让门禁失去判据。2026-12-07 治理批次逐一核实登记。"
+    },
+    {
+      "repo": "govrule",
+      "rule": "security.hardcoded_secret",
+      "detail": "tests/test_owasp.py(GitHub token)；tools/gate/governance/gates/g03_credentials.py(疑似硬编码密钥)",
+      "severity": "error",
+      "status": "accepted-exemption",
+      "reason": "凭据扫描器 g03 的自检夹具（合成 token，行尾已有 # gov-credentials: allow），随 allin-governance init 出厂分发。改夹具等于让门禁失去必抓用例；仓内 scripts/secret-scan-allowlist.txt 已登记该文件，外部扫描器不读该白名单，故在此登记。"
+    },
+    {
+      "repo": "peasy-ai",
+      "rule": "release.version_mismatch",
+      "detail": "已发布 tag v2.2.0 高于代码声明 1.16.0（pyproject.toml 过时，须升到已发布版本）",
+      "severity": "error",
+      "status": "accepted-exemption",
+      "reason": "版本线重置（非缺陷）：CHANGELOG 明文——「PyPI 首发（peasy-ai 1.0.0）不继承仓库内部版本号，仓库此前同时存在 3.2.0 与 2.2.0 两套值，首发时统一重置为 1.0.0，以 PyPI 发布序列为准」。tag v2.2.0（2026-10-15）属重置前旧线，当前声明 1.0.1（清单+源码一致）是新线权威。判据按版本号大小比较，无法识别版本线重置，故登记豁免。"
+    },
+    {
+      "repo": "peasy-ai",
+      "rule": "security.hardcoded_secret",
+      "detail": "tests/test_guardrails.py(AWS 密钥)",
+      "severity": "error",
+      "status": "accepted-exemption",
+      "reason": "护栏 redact_text 的必抓用例（L115-117）：AWS 文档标准示例格式的 AKIA 前缀 key（此处打码，不落字面值），测试断言该类 key 被识别为 aws_key 并脱敏。改夹具等于让护栏失去必抓用例（同 govrule g03 夹具先例）。2026-12-07 治理批次逐一核实登记。"
+    },
+    {
+      "repo": "private-radio-stations",
+      "rule": "security.hardcoded_secret",
+      "detail": "apps/video/src/live/defunct/ppsport.py(疑似硬编码密钥)；apps/video/src/live/yangshipin.py(疑似硬编码密钥)",
+      "severity": "error",
+      "status": "accepted-exemption",
+      "reason": "第三方平台公开静态常量（CKEY_KEY/CKEY_IV/VDNX_SECRET/VSECRET），源码注释自述源自客户端 JS，非持有者本人密钥；ppsport.py 的 48 位 hex 同类。改动会破坏逆向对接且偏离上游。登记保留，不视为待修密钥。"
+    }
+  ],
+  "verdict": "FAIL"
+}

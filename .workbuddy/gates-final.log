@@ -1,0 +1,1018 @@
+  环境性 SKIP 声明：tools/gate/not-applicable.yml（7 条）
+allin 治理门禁跑齐 @ /g/repos/allin
+----------------------------------------
+==> /g/repos/allin/.venv/Scripts/python.exe -m allin_governance repocheck . --self --only-gates --exclude tools,vendor,preset,packages,scripts,website,tests,facts,deploy,console,kernel,platform --fail-on error
+根目录：.
+发现项目数：1
+健康分：均值 9.4 / 最低 9.4　通过率 78%
+
+== allin  (.)  健康分 9.4
+   [warn] 无测试：无 tests/ 或 test/ 目录，也无 test_*.py / *_test.py / *.test.* / *.spec.*
+   [warn] 疑似 import 断裂风险：kernel, pptx, skimage
+   [warn] 无 CONTRIBUTING：根 / .github / docs 均无 CONTRIBUTING*
+   [warn] CHANGELOG 结构不合格：CHANGELOG.md 未采用 Keep a Changelog 结构（缺 Unreleased 段或“## [x.y.z] - YYYY-MM-DD”条目）
+   [warn] 二进制/大文件签入：1 个超过 1MB 的文件入库：site/assets/allin-ops.mp4(1988KB)
+   [warn] 依赖未固定：未按 SHA 固定的 action：actions/checkout@v4, actions/setup-python@v5, peter-evans/create-pull-request@v6
+   [warn] 目录命名不合规：1 个目录名不是合法标识符：image-to-editable-pptx（如 .workbuddy/skills/image-to-editable-pptx/references/build_editable_pptx.py）
+   [info] Token 权限过宽：.github/workflows/deploy-pages.yml(顶层写权限且无 job 级收窄)
+   (跳过 1 项：no-version-tag)
+    [ok]
+==> npm run check:governance:selfcheck
+
+> allin@0.1.0 check:governance:selfcheck
+> node scripts/gates.mjs --selfcheck-all
+
+governance: python 3.13 via G:\repos\allin\.venv\Scripts\python.exe; 23 gate(s) in self-check mode
+SELFCHECK {"caught":17,"clean":7,"misreports":0}
+selfcheck ok for g00-meta: caught 17, quiet on 7, misreports 0
+governance: g00-meta -> exit 0
+SELFCHECK {"caught":7,"clean":11,"misreports":0}
+selfcheck ok for g01-paths: caught 7, quiet on 11, misreports 0
+governance: g01-paths -> exit 0
+SELFCHECK {"caught":19,"clean":11,"misreports":0}
+selfcheck ok for g03-credentials: caught 19, quiet on 11, misreports 0
+governance: g03-credentials -> exit 0
+SELFCHECK {"caught":12,"clean":3,"misreports":0}
+selfcheck ok for g04-push-evidence: caught 12, quiet on 3, misreports 0
+governance: g04-push-evidence -> exit 0
+SELFCHECK {"caught":9,"clean":6,"misreports":0}
+selfcheck ok for g05-hygiene: caught 9, quiet on 6, misreports 0
+governance: g05-hygiene -> exit 0
+SELFCHECK {"caught":5,"clean":3,"misreports":0}
+selfcheck ok for g06-numbering: caught 5, quiet on 3, misreports 0
+governance: g06-numbering -> exit 0
+SELFCHECK {"caught":2,"clean":3,"misreports":0}
+selfcheck ok for g07-doc-freshness: caught 2, quiet on 3, misreports 0
+governance: g07-doc-freshness -> exit 0
+SELFCHECK {"caught":2,"clean":3,"misreports":0}
+selfcheck ok for g08-deletion-evidence: caught 2, quiet on 3, misreports 0
+governance: g08-deletion-evidence -> exit 0
+<unknown>:1: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\d'
+SELFCHECK {"caught":6,"clean":4,"misreports":0}
+selfcheck ok for g09-python-hygiene: caught 6, quiet on 4, misreports 0
+governance: g09-python-hygiene -> exit 0
+SELFCHECK {"caught":2,"clean":1,"misreports":0}
+selfcheck ok for g10-failloud-probe: caught 2, quiet on 1, misreports 0
+governance: g10-failloud-probe -> exit 0
+SELFCHECK {"caught":3,"clean":1,"misreports":0}
+selfcheck ok for g11-undef-names: caught 3, quiet on 1, misreports 0
+governance: g11-undef-names -> exit 0
+SELFCHECK {"caught":2,"clean":1,"misreports":0}
+selfcheck ok for g12-integrity: caught 2, quiet on 1, misreports 0
+governance: g12-integrity -> exit 0
+SELFCHECK {"caught":4,"clean":1,"misreports":0}
+selfcheck ok for g13-docs-only: caught 4, quiet on 1, misreports 0
+governance: g13-docs-only -> exit 0
+SELFCHECK {"caught":10,"clean":2,"misreports":0}
+selfcheck ok for g14-preset: caught 10, quiet on 2, misreports 0
+governance: g14-preset -> exit 0
+MISREPORT clean-case failed: clean -- ['真身目录缺失：docs/历史']
+SELFCHECK {"caught":25,"clean":1,"misreports":1}
+governance: g15-docs-contract -> exit 1
+SELFCHECK {"caught":8,"clean":1,"misreports":0}
+selfcheck ok for g16-skill-preset-parity: caught 8, quiet on 1, misreports 0
+governance: g16-skill-preset-parity -> exit 0
+SELFCHECK {"caught":5,"clean":1,"misreports":0}
+selfcheck ok for g17-registry: caught 5, quiet on 1, misreports 0
+governance: g17-registry -> exit 0
+SELFCHECK {"caught":7,"clean":2,"misreports":0}
+selfcheck ok for g18-exceptions: caught 7, quiet on 2, misreports 0
+governance: g18-exceptions -> exit 0
+SELFCHECK {"caught":19,"clean":5,"misreports":0}
+selfcheck ok for g19-docs-refs: caught 19, quiet on 5, misreports 0
+governance: g19-docs-refs -> exit 0
+selfcheck: caught=4 clean=3 misreports=0 layout_misreports=0
+SELFCHECK {"caught":4,"clean":3,"misreports":0}
+governance: g20-facts -> exit 0
+SELFCHECK {"caught":7,"clean":1,"misreports":0}
+selfcheck ok for g21-doc-audit: caught 7, quiet on 1, misreports 0
+governance: g21-doc-audit -> exit 0
+SELFCHECK {"caught":6,"clean":1,"misreports":0}
+selfcheck ok for g22-review-evidence: caught 6, quiet on 1, misreports 0
+governance: g22-review-evidence -> exit 0
+SELFCHECK {"caught":6,"clean":1,"misreports":0}
+selfcheck ok for g23-skill-routing: caught 6, quiet on 1, misreports 0
+governance: g23-skill-routing -> exit 0
+governance: 22/23 gate(s) clean; failed: g15-docs-contract
+governance: remediation g15-docs-contract: 按 docs_index.py --list-all 的阻断码（D1–D7）逐条修：登记索引/补头部字段/修 ASCII 别名/补卷号覆盖区间。docs 缺 INDEX.md 时是 SKIP 不是通过——先建索引。
+    [FAIL] exit=1
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/check_blind_gates.py --root /g/repos/allin --coverage-delta --record tools/gate/audit/blind-gates.jsonl
+[blind-gates] 判据：scanned 0 + exit 0 + 无 SKIP 标记 ⇒ 判红（23 道）
+[blind-gates] registry G:\repos\allin-governance\src\allin_governance\_gatesuite\registry.json
+[blind-gates] root G:\repos\allin；解释器 G:/repos/allin/.venv/Scripts/python.exe
+
+GATE                     SCANNED  EXIT  VERDICT           EVIDENCE
+---------------------------------------------------------------------
+g00-meta                      23     1  failed            exit 1（门禁自己报错/阻断，非盲门）
+g01-paths                   1941     1  failed            exit 1（门禁自己报错/阻断，非盲门）
+g03-credentials              853     1  failed            exit 1（门禁自己报错/阻断，非盲门）
+g04-push-evidence              2     0  measured          scanned 2 个对象，blocking 0
+g05-hygiene                    3     0  measured          scanned 3 个对象，blocking 0
+g06-numbering                  0     1  failed            exit 1（门禁自己报错/阻断，非盲门）
+g07-doc-freshness              1     0  measured          scanned 1 个对象，blocking 0
+g08-deletion-evidence          0     0  skipped           scanned 0 但显式 SKIP（range origin/master..HEAD contains no commit=1）—— not a pass，非盲门
+g09-python-hygiene           378     1  failed            exit 1（门禁自己报错/阻断，非盲门）
+g10-failloud-probe            23     0  measured          scanned 23 个对象，blocking 0
+g11-undef-names              378     0  measured          scanned 378 个对象，blocking 0
+g12-integrity                  1     0  measured          scanned 1 个对象，blocking 0
+g13-docs-only                458     0  measured          scanned 458 个对象，blocking 0
+g14-preset                     1     0  measured          scanned 1 个对象，blocking 0
+g15-docs-contract            205     0  measured          scanned 205 个对象，blocking 0
+g16-skill-preset-parity        3     0  measured          scanned 3 个对象，blocking 0
+g17-registry                  84     1  failed            exit 1（门禁自己报错/阻断，非盲门）
+g18-exceptions                23     0  measured          scanned 23 个对象，blocking 0
+g19-docs-refs                103     1  failed            exit 1（门禁自己报错/阻断，非盲门）
+g20-facts                      4     0  measured          scanned 4 个对象，blocking 0
+g21-doc-audit                774     0  measured          scanned 774 个对象，blocking 0
+g22-review-evidence          774     0  measured          scanned 774 个对象，blocking 0
+g23-skill-routing             90     1  failed            exit 1（门禁自己报错/阻断，非盲门）
+
+UNDETERMINED: 0 (无)
+
+COVERAGE_INDEX_ONLY：本批的 scanned / blocking 只对**索引内**的文件成立
+  门禁语料 = `git ls-files`，下列未入索引的新文件不在任何门禁的扫描面里：
+    - .workbuddy/gates-final.log
+    - .workbuddy/pub.json
+  ⇒ 它们上面的「绿」不含任何证据。要覆盖：git add 后复跑，或用该道门禁的
+    scan_*() 直扫该文件（g19 用 scan_doc()，g13 用 scan() 等）。
+
+COVERAGE_DELTA prior=9c26cc3d3246f78a6a23ca87a8257fcc0e3e9b42 head=2d443ba87ee6613c164cbf224fa1a33a94673503 added=0
+COVERAGE_SUMMARY untracked=2 index_only=1 added=0 lag=0 followed=0 inconclusive=23
+
+REGISTRY_EXTERNAL: 4 (check_blind_gates, check_machine_ledger, conflict-markers, machine-trailer) — 清单见 tools/gate/README.md §12
+
+BLIND_GATES_SUMMARY total=23 measured=14 skipped=1 blind=0 undetermined=0 failed=8 skipped_platform=0 error=0
+  有量：14 道读到 scanned > 0 —— 这些道真的扫了东西
+  not a pass：1 道 scanned 0 但显式 SKIP（理由已在上表，可复核）
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/check_blind_gates.py --root /g/repos/allin --two-halves
+GATE                     CAUGHT  CLEAN  MISREP  结论
+-------------------------------------------------------------------
+g00-meta                     17      7       0  both
+g01-paths                     7     11       0  both
+g03-credentials              19     11       0  both
+g04-push-evidence            12      3       0  both
+g05-hygiene                   9      6       0  both
+g06-numbering                 5      3       0  both
+g07-doc-freshness             2      3       0  both
+g08-deletion-evidence         2      3       0  both
+g09-python-hygiene            6      4       0  both
+g10-failloud-probe            2      1       0  both｜两半齐全但薄：clean 只有 1 个样本（建议补第二条干净样本，不阻断）
+g11-undef-names               3      1       0  both｜两半齐全但薄：clean 只有 1 个样本（建议补第二条干净样本，不阻断）
+g12-integrity                 2      1       0  both｜两半齐全但薄：clean 只有 1 个样本（建议补第二条干净样本，不阻断）
+g13-docs-only                 4      1       0  both｜两半齐全但薄：clean 只有 1 个样本（建议补第二条干净样本，不阻断）
+g14-preset                   10      2       0  both
+g15-docs-contract            25      1       1  misreports｜干净样本被误报 1 次（假阳性）
+g16-skill-preset-parity       8      1       0  both｜两半齐全但薄：clean 只有 1 个样本（建议补第二条干净样本，不阻断）
+g17-registry                  5      1       0  both｜两半齐全但薄：clean 只有 1 个样本（建议补第二条干净样本，不阻断）
+g18-exceptions                7      2       0  both
+g19-docs-refs                19      5       0  both
+g20-facts                     4      3       0  both
+g21-doc-audit                 7      1       0  both｜两半齐全但薄：clean 只有 1 个样本（建议补第二条干净样本，不阻断）
+g22-review-evidence           6      1       0  both｜两半齐全但薄：clean 只有 1 个样本（建议补第二条干净样本，不阻断）
+g23-skill-routing             6      1       0  both｜两半齐全但薄：clean 只有 1 个样本（建议补第二条干净样本，不阻断）
+
+TWO_HALVES_SUMMARY total=23 both=22 no_catch=0 no_clean=0 misreports=1 no_selfcheck_line=0 selfcheck_exit=0 skipped_platform=0
+  薄（clean 仅 1 样本，不阻断、建议各 owner 补）：g10-failloud-probe, g11-undef-names, g12-integrity, g13-docs-only, g16-skill-preset-parity, g17-registry, g21-doc-audit, g22-review-evidence, g23-skill-routing
+  待补（只覆盖一半 / 结构缺失 / 自检红）：g15-docs-contract
+    [FAIL] exit=1
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/check_blind_gates.py --root /g/repos/allin --external
+
+CRITERION                        READ  EXIT  PROBE  VERDICT                EVIDENCE
+------------------------------------------------------------------------------------------
+npm-check-governance                -     -  no     ext-declared-unprobed  声明读数契约 `scanned` 但探针不跑：与元判据步骤逐道复跑同一批 gate 重复，再花约 2 分钟不值当；读数形态由那一步的逐道判定覆盖（not a pass，未复核）
+npm-check-governance-selfcheck      -     -  no     ext-declared-unprobed  声明读数契约 `scanned` 但探针不跑：同上（run.ts --selfcheck-all，每批已在「门禁工具自身回归」真跑一次，探针重复约 2 分钟）（not a pass，未复核）
+mcp-selftest                       48     -  yes    ext-measured           计数读数：`^\s*ok\s` 命中 48 行
+smoke-e2e                           -     -  no     ext-declared-unprobed  声明读数契约 `count:ALLIN_E2E_SUMMARY.*effectivePassed=` 但探针不跑：依赖 platform/website 两侧 node_modules，干净检出里必然 SKIP；CI 另有独立 e2e step 真跑，探针只会复现 SKIP（not a pass，未复核）
+restore-drill                       -     -  no     ext-declared-unprobed  声明读数契约 `count:^\s*\[PASS\]` 但探针不跑：会真造一份 data/ 并跑一遍备份+恢复（robocopy 整目录），每批重复跑成本与收益不成比例（not a pass，未复核）
+scan-hardcoded                   2215     -  yes    ext-measured           读数来自 跟踪文件 形态：跟踪文件 2215 个
+platform-check                      -     -  yes    ext-failed             exit 1 = exit 1（判据自己已判红，非盲门，不重复计数）
+platform-test                       -     -  no     ext-declared-unprobed  声明读数契约 `count:^# pass \d` 但探针不跑：只在 --with-platform 下跑且需要 platform 依赖；主链不跑它，探针会在干净检出里制造与主链无关的红（not a pass，未复核）
+platform-harness                    -     -  no     ext-declared-unprobed  声明读数契约 `count:^\[PASS\]` 但探针不跑：需要 platform 组件存活（金样例对账），主链只在 --with-platform 下跑，探针会制造与主链无关的红（not a pass，未复核）
+
+
+EXTERNAL_CRITERIA_SUMMARY total=9 measured=2 registered_no_scan=0 declared_unprobed=6 unmeasured=0 unregistered=0 blind=0 skipped=0 failed=1 env=0
+  有读数：2 支外部判据能说出它读了多少 —— 只有这一档算通过
+  not a pass：6 支（已登记无扫描语义 / 探针未跑 / 显式 SKIP / 环境缺解释器）
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/check_hook_layers.py
+  note: 三层声明齐备：pre-commit=12, pre-push=6, ci=2
+== hook-layers: PASS（0 处）
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/docs_index.py
+exempted: D1-registered=205 D10-no-dates=1 D10-range-covers=4 D11-count-agree=3 D12-open-range=6 D13-already-by-D9=9 D13-ambiguous-row=8 D13-anchor-ok=13 D13-in-link-label=1 D13-qualified=1 D13-row-id-ok=1 D14-already-by-D9=235 D14-historic=9 D14-in-code=217 D14-qualified=283 D14-self-ok=382 D14-table-row=255 D15-file-clean=205 D16-evidence-ok=5 D16-plan-scanned=1 D17-no-timepoint=63 D17-traced=12 D18-tagged=2 D2-dir-link=6 D2-resolved=205 D3-field=168 D4-dated=97 D4-nodate=102 D4-record-readme=2 D5-match=201 D6-ok=4 D7-range=5 D8-counts-agree=1 D9-anchor-ok=286 D9-historical-src=101 D9-no-target=1092 D9-ref-format-field=22 D9-target-no-sections=3
+blocking=0 baseline=0 new=0 reported=0 skipped=0
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/docs_index.py --selfcheck
+SELFCHECK {"caught":24,"clean":3,"misreports":0}
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/product_version.py
+== product-version: PASS（34 个 BOM，0 处问题）
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/product_version.py --selfcheck
+[OK] product-version selfcheck: 空 BOM 判红、伪造 BOM 判红（136 处）
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe allin_cli.py docs audit-check --quiet
+
+合计：新增违例 0 条，历史基线 0 条。
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/audit_doc_check.py --selfcheck
+audit_doc_check 自检：
+  OK   E1-锚点文件不存在: 期望 E1，实得 ['E1']
+  OK   E1-行号越界: 期望 E1，实得 ['E1']
+  OK   E2-缺必备章节: 期望 E2，实得 ['E2']
+  OK   E4-无源结论: 期望 E4，实得 ['E4']
+  OK   E7-疑点混入结论: 期望 E7，实得 ['E4', 'E7']
+  OK   干净文档无误报: 实得 []
+  OK   清单类文档不误报: 实得 []
+  OK   等价章节别名不误报 E2: 实得 []
+  OK   元数据字段行不误报 E4: 实得 0 条
+  OK   结论行仍必报 E4（豁免未削弱判据）
+  OK   基线配额内不判红: base=2 new=0
+  OK   基线超额部分判红: base=1 new=1
+  OK   未登记文档全部判红: base=0 new=2
+  OK   符号链接别名按真实路径去重
+自检结果： PASS
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/gate_metrics.py --selfcheck
+== 治理度量 自测（跑批口径反假绿） ==
+  ① 跨秒批次含失败不判全绿:      ✔  [last_green=None, last_batch_ok=False]
+  ② 显式 batch 含失败不判全绿:   ✔
+  ③ 显式 batch 全绿能算出全绿:   ✔  [2026-11-04T12:00:00+00:00]
+  ④ 先绿后红：最近批次红仍保留更早全绿: ✔
+  ⑤ SKIP 单列 + legacy 兼容回放:    ✔  [整批SKIP不绿=True, 真跑红+SKIP不绿=True, legacy全绿=True, 分母=2/failed=1/rate=0.5]
+  ⑥ 历史留痕归一化（不丢弃）:      ✔  [行数=4, skipped_runs=2, runs_total=4, 分母=2/failed=1/rate=0.5, p95不受ms=0=True, 加真跑后不变=True]
+  ⑦ legacy commit 占位归一化（可证伪）:    ✔  [异提交不粘=True, 同提交不拆=True, 占位不覆盖基准=True]
+SELFCHECK_PASSED
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/agent_regression.py
+ok   包零依赖 —— ''
+ok   torch 在可选依赖里 —— 需含 ml；实际 dev,full,ml,pack
+ok   _ml 顶层不 import torch —— ''
+ok   包版本一致（元数据/源码 VERSION） —— 2.6.1|2.6.1
+ok   README 版本 = 安装版本 —— '2.6.1' vs '2.6.1'
+ok   CLI 五大子命令齐全 —— 齐
+ok   gitee 子命令齐全 —— 齐
+ok   publish 五步齐全 —— 齐
+ok   ml 四步齐全 —— 需含 ml；实际 deps,facts,gitee,github,init,ledger,materials,ml,pack,ports,publish,repocheck,scan,secrets-scan,venv,verify
+ok   ml 无模型时走 fallback —— 'fallback' vs 'fallback'
+ok   ml 规则判 criterion 正确 —— 'criterion' vs 'criterion'
+ok   INDEX 份数自述一致 —— 205=205
+ok   门禁数自述 = registry —— '23' vs '23'
+ok   SPEC-005 判据节数 >= check_d* 数 —— 14 >= 10
+ok   MCP 工具数 = SKILL 自述 —— '27' vs '27'
+ok   月账覆盖 3 台真机（归档位不计入） —— '3' vs '3'
+ok   归档位月账不含 >= 2026-10-30 的条目 —— 'clean' vs 'clean'
+ok   月账有归属声明 —— '有' vs '有'
+ok   黄金集条数 = 实现 case 数 —— '25' vs '25'
+ok   定位仓根 —— 仓根自证：docs/INDEX.md + agent 仓 preset/allin/locate-root.ps1
+ok   门禁数自述一致 —— 人格自述 23 道 vs registry 实际 23 道
+ok   MCP 工具面 —— 工具 27 个；缺失关键工具：无
+ok   MCP 自检 —— --selftest 退出码 0
+ok   多载体一致 —— agent 侧渲染同步退出码 0
+ok   文档枢纽 —— docs_index 退出码 0
+----------------------------------------
+agent 行为回归：25/25 通过（黄金集 v2）
+对比基线（commit 0eacc37 通过率 1.0）：当前 1.0
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/check_machine_ledger.py --root /g/repos/allin
+# 本机标识 DESKTOP-8RSV60V；判 8 份月账：DESKTOP-8RSV60V/2026-11、DESKTOP-8RSV60V/2026-12、DESKTOP-KQABATS/2026-11、DESKTOP-KQABATS/2026-12、PROTOTYPE-01/2026-09、PROTOTYPE-01/2026-10、SIWPAN/2026-11、SIWPAN/2026-12
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:14 引用了交接卷 §181，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：*：按新人指南全链复跑，抓到三处真红并逐项销账（交接卷 181 节/交接卷 182 节）；验证「仓根迁入发布区」在本机布）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:14 引用了交接卷 §182，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：跑，抓到三处真红并逐项销账（交接卷 181 节/交接卷 182 节）；验证「仓根迁入发布区」在本机布局（`project）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:14 引用了交接卷 §187，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：jects/` 而非 `repos/`）下的向后兼容性（交接卷 187 节）；复拉远端 squash 对齐、清理 `py）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:14 引用了交接卷 §198，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：t_runner` 残留、给 5 个存档 tag 登记豁免（交接卷 198 节）。）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:69 引用了交接卷 §117，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：> 来源：交接卷 §一百一十七（该机自述，2026-11-02）；本机代整理，**待该机复）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:84 引用了交接卷 §132，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：> 来源：交接卷 §一百三十二 / 一百三十三 / 一百三十四（该机自述，2026-11-）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:100 引用了交接卷 §132.6，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：**该机自己写下的认识（交接卷 §132.6）**：「CI 绿 / 本机红」本身是一类缺陷，查这类问）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:103 引用了交接卷 §132.4，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：**该机自己写下的边界（交接卷 §132.4）**：本机 C/D/E 三者同属 `DiskNumbe）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:108 引用了交接卷 §137，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：> 来源：交接卷 §一百三十七 / 一百三十九（该机自述，2026-11-07）；本机代整）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:121 引用了交接卷 §144，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：> 来源：交接卷 §一百四十四 / 一百五十 / 一百五十一（该机自述，2026-11-0）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:138 引用了交接卷 §154，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：> 来源：交接卷 §一百五十四 ~ 一百五十八、一百六十二（该机自述，2026-11-12）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:164 引用了交接卷 §166，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：> 来源：交接卷 §一百六十六 ~ 一百七十六（该机自述，2026-11-13~11-15）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:165 引用了交接卷 §172，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：> 说明：本段**仅据各节标题与本机读到的 交接卷 §一百七十二**登记「做了什么」，未逐节读正文 ⇒ 细节极简，）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:169 引用了交接卷 §167，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：（交接卷 §167）→ 用户两项定夺落地：`write` 升 ①核心推进 + re）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:169 引用了交接卷 §168，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：+ registry 分类词表 v1→v2（交接卷 §168）→ 「廓者未名夜」规则落地 +）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:170 引用了交接卷 §170，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：g19 遗留红项修复（交接卷 §170）→ `write` 仓挂正文日更自动化 + 量化断言改判「时点）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:170 引用了交接卷 §171，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：文日更自动化 + 量化断言改判「时点快照」（交接卷 §171）→ 再拉 + 自动化首跑）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:172 引用了交接卷 §174，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：（交接卷 §174）→ 四拉：判据精度修订，只减不增、本仓侧**零改动**（交接卷）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:172 引用了交接卷 §175，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：：判据精度修订，只减不增、本仓侧**零改动**（交接卷 §175）→ 五拉两仓：`write` 双端分叉补齐 +）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:173 引用了交接卷 §176，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：新项目目录 + 廓者第 06–07 章（交接卷 §176）。）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:175 引用了交接卷 §172，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：**该机自己写下的一条认识（交接卷 §一百七十二）**：拉取过程中**发现并修掉一处自己留下的假绿**）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:180 引用了交接卷 §183，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：> 来源：交接卷 §一百八十三 / 一百八十四 / 一百八十七 / 一百八十八 / 一百八）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:195 引用了交接卷 §187，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：- **仓根迁入的本机真机验证**（交接卷 §一百八十七，本机布局父目录名是 `projects` 而非 `）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:199 引用了交接卷 §187，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：**该机自己写下的认识（交接卷 §一百八十七）**：全局清单里各机检出集本就不同，「本机没有」不等于）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:204 引用了交接卷 §195，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：> 来源：交接卷 §一百九十五 / 一百九十六（该机自述，2026-11-24）；本机代整）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:212 引用了交接卷 §195，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：**该机自己写下的认识（交接卷 §一百九十五）**：diff3 风格冲突**有四个标记**，解冲突后）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:213 引用了交接卷 §194，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：|||||||'` 全量自查 —— 该机在 交接卷 §一百九十四 合并时只清了三个，）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:218 引用了交接卷 §235，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：> 来源：交接卷 §二百三十五（该机自述，2026-11-25 18:00）；本机代整理，）
+[REPORT] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:303 引用了交接卷 §237，但 `docs/记录/交接/2026-11.md` 里没有这个节号 —— 溯源断言悬空（原文：包形态三缺陷根修 + 双仓迁入发布区（原交接卷 §237，本机流水归位））
+[REPORT] A docs/事实源/机器/PROTOTYPE-01/月账/2026-09.md:15 引用了交接卷 §59，但 `docs/记录/交接/2026-09.md` 里没有这个节号 —— 溯源断言悬空（原文：| 交接卷节数 | **31 节**（交接卷 §五十九 ~ 九十三） | 其中首 3 节记的是 **09-02）
+[REPORT] A docs/事实源/机器/PROTOTYPE-01/月账/2026-09.md:20 引用了交接卷 §59，但 `docs/记录/交接/2026-09.md` 里没有这个节号 —— 溯源断言悬空（原文：（交接卷 §五十九 ~ 六十一 记的是 09-02）；历史大概率是后来重建/迁入仓）
+[REPORT] A docs/事实源/机器/PROTOTYPE-01/月账/2026-09.md:25 引用了交接卷 §59，但 `docs/记录/交接/2026-09.md` 里没有这个节号 —— 溯源断言悬空（原文：**依据**：交接卷 §五十九 / 六十 / 六十一（**git 中无对应提交**，故）
+[REPORT] A docs/事实源/机器/PROTOTYPE-01/月账/2026-09.md:36 引用了交接卷 §62，但 `docs/记录/交接/2026-09.md` 里没有这个节号 —— 溯源断言悬空（原文：**依据**：交接卷 §六十二 / 六十三 / 六十四 / 六十五（09-22 ~ 0）
+[REPORT] A docs/事实源/机器/PROTOTYPE-01/月账/2026-09.md:38 引用了交接卷 §62，但 `docs/记录/交接/2026-09.md` 里没有这个节号 —— 溯源断言悬空（原文：**做了什么**：三线核对与对齐（交接卷 §六十二 自述「本节为最新事实基线」）；`crawl-hub`）
+[REPORT] A docs/事实源/机器/PROTOTYPE-01/月账/2026-09.md:40 引用了交接卷 §64，但 `docs/记录/交接/2026-09.md` 里没有这个节号 —— 溯源断言悬空（原文：次推进做包结构 + GUI 迁移/面板（交接卷 §六十四 / 六十五）。）
+[REPORT] A docs/事实源/机器/PROTOTYPE-01/月账/2026-09.md:48 引用了交接卷 §67，但 `docs/记录/交接/2026-09.md` 里没有这个节号 —— 溯源断言悬空（原文：**依据**：交接卷 §六十七 ~ 七十三（09-23 收盘 4 节 + 晚间 3 节）
+[REPORT] A docs/事实源/机器/PROTOTYPE-01/月账/2026-09.md:60 引用了交接卷 §77，但 `docs/记录/交接/2026-09.md` 里没有这个节号 —— 溯源断言悬空（原文：**依据**：交接卷 §七十七（用户拍板「大修 + 方案一/二并置执行」）+ 七十八）
+[REPORT] A docs/事实源/机器/PROTOTYPE-01/月账/2026-09.md:72 引用了交接卷 §81，但 `docs/记录/交接/2026-09.md` 里没有这个节号 —— 溯源断言悬空（原文：**依据**：交接卷 §八十一（P1–P7 执行）+ 八十六（规划项 A/D）+ 八十）
+[REPORT] A docs/事实源/机器/PROTOTYPE-01/月账/2026-09.md:83 引用了交接卷 §85，但 `docs/记录/交接/2026-09.md` 里没有这个节号 —— 溯源断言悬空（原文：**依据**：交接卷 §八十五 / 八十七 / 九十二 / 九十三。）
+[REPORT] A docs/事实源/机器/PROTOTYPE-01/月账/2026-10.md:41 引用了交接卷 §100，但 `docs/记录/交接/2026-10.md` 里没有这个节号 —— 溯源断言悬空（原文：**依据**：交接卷 §一百 / 一百零二 / 一百零三 / 一百零一。）
+[REPORT] A docs/事实源/机器/PROTOTYPE-01/月账/2026-10.md:52 引用了交接卷 §104，但 `docs/记录/交接/2026-10.md` 里没有这个节号 —— 溯源断言悬空（原文：**依据**：交接卷 §一百零四 / 一百零五 / 一百零六 / 一百零七。）
+[REPORT] A docs/事实源/机器/PROTOTYPE-01/月账/2026-10.md:63 引用了交接卷 §107，但 `docs/记录/交接/2026-10.md` 里没有这个节号 —— 溯源断言悬空（原文：**依据**：交接卷 §一百零七 续段（R5/R 系列实测）+ 一百零八。）
+[REPORT] A docs/事实源/机器/PROTOTYPE-01/月账/2026-10.md:78 引用了交接卷 §109，但 `docs/记录/交接/2026-10.md` 里没有这个节号 —— 溯源断言悬空（原文：**依据**：交接卷 §一百零九 / 一百一十 / 一百一十一。）
+[REPORT] C docs/事实源/机器/PROTOTYPE-01/月账/2026-10.md:104 「未归属」自述 40，但自述的 总提交 181 − 可归属 10 = 171：节内自相矛盾
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:28 引用的 §223 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：V1 在本机成立（承接 KQABATS 交接卷第二百二十三节（原节 2026-12-07 清卷已删）；两台机的「真通过」）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:53 引用的 §225 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：归属订正（取代本节早前错记：本机流水误入交接卷第二百二十五节））
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:55 引用的 §225 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：错了什么**：本轮推进时把本机实施流水整段写进了**交接卷第二百二十五节（原节 2026-12-07 清卷已删）**（六）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:60 引用的 §225 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：**修正**：交接卷第二百二十五节（原节 2026-12-07 清卷已删） 只留跨机要）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:67 引用的 §225 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：1-25 · 本机实施流水补全（从错置的交接卷第二百二十五节（原节 2026-12-07 清卷已删） 迁回））
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:69 引用的 §225.2 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：定时任务入口实测（流水住本卷；机制变更见交接卷 §225.2（原节 2026-12-07 清卷已删） —— `§225`）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:84 引用的 §225 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：### 提交钩子修复（原 .7 子号已随交接卷 §225 精简而**撤销**，无替代节；流水住本卷，全哥放行））
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:88 引用的 §223.1 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：2.0.2 路径判据缺陷（17/20，交接卷第二百二十三节 .1（原节 2026-12-07 清卷已删） 已记账），提）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:116 引用的 §113 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：> 来源：交接卷 §一百一十三（原节 2026-12-07 清卷已删）（该机自述，2026）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:143 引用的 §119 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：> 来源：交接卷 §一百一十九（原节 2026-12-07 清卷已删） ~ 一百二十四（该）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:145 引用的 §118 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：：DSH 发布归档仓从「会话脚本」做成可复核仓（交接卷 §一百一十八（原节 2026-12-07 清卷已删）为建项，未标）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:146 引用的 §119 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：打 tag、建远端、推送与匿名核对（交接卷 §一百一十九（原节 2026-12-07 清卷已删））；把 AI 从运行）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:146 引用的 §120 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：；把 AI 从运行链里拿掉，改人工触发（交接卷 §一百二十（原节 2026-12-07 清卷已删））；）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:147 引用的 §121 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：「只调 `run.sh`」、删掉第二份实现（交接卷 §一百二十一）；远端收敛：`fix` 分支删除后的合并、）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:148 引用的 §122 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：让号与双远端推送（交接卷 §一百二十二（原节 2026-12-07 清卷已删））；收尾：本地两个备）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:149 引用的 §123 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：自己当判据），并 **PATCH 远端仓描述**（交接卷 §一百二十三（原节 2026-12-07 清卷已删））——）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:151 引用的 §124 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：交接卷 §一百二十四 订正仓数口径为 **137 项目仓 / 138 远端**。）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:155 引用的 §122.2 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：写的活文档」，每轮推送前都必须 fetch**（交接卷 §122.2（原节 2026-12-07 清卷已删） 结论当日复）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:160 引用的 §131 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：> 来源：交接卷 §一百三十一（原节 2026-12-07 清卷已删）、一百三十五 ~ 一）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:163 引用的 §131 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：- 交接卷 §一百三十一（原节 2026-12-07 清卷已删）：allin age）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:164 引用的 §135 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：- 交接卷 §一百三十五（原节 2026-12-07 清卷已删）：远端对齐（PURE）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:167 引用的 §136 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：- 交接卷 §一百三十六（原节 2026-12-07 清卷已删） 至 一百四十：给）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:170 引用的 §135.1 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：**该机自己写下的认识（交接卷 §135.1（原节 2026-12-07 清卷已删），该机明写「它比）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:177 引用的 §135.4 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：**该机自己写下的两条判据侧认识**：① 交接卷 §135.4（原节 2026-12-07 清卷已删） 的 D14）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:179 引用的 §135.3 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：直接给裸 `§` 加限定词是治标不治本；② 交接卷 §135.3（原节 2026-12-07 清卷已删） 的跨机边界判定）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:182 引用的 §135.5 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：③ 交接卷 §135.5（原节 2026-12-07 清卷已删） 两处计数「漂移」实）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:187 引用的 §165 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：> 来源：交接卷 §一百六十五（原节 2026-12-07 清卷已删）、一百六十九、一百七）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:191 引用的 §165 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：3 步实例层重建 + 临时异组合能红能绿验收（交接卷 §一百六十五（原节 2026-12-07 清卷已删））→）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:192 引用的 §169 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：no` 验证扫描登记 + 新仓正式入库闭环（交接卷 §一百六十九（原节 2026-12-07 清卷已删））→ Gitee）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:193 引用的 §177 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：（交接卷 §一百七十七（原节 2026-12-07 清卷已删））→ AI 开发管家）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:193 引用的 §180 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：→ 修复 → 固化 SPEC-107（交接卷 §一百八十（原节 2026-12-07 清卷已删））。）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:197 引用的 §197 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：> 来源：交接卷 §一百九十七（原节 2026-12-07 清卷已删）（标题标 `@DES）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:362 引用的 §237 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：OP-KQABATS` 又一次把本机实施流水整段写进交接卷 §237（原节 2026-12-07 清卷已删））
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:367 引用的 §237 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：「包形态三缺陷根修 + 双仓迁入发布区」），交接卷 §237（原节 2026-12-07 清卷已删） 精简为）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:368 引用的 §236 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：发版 / 发布区 76→77）。同时清除交接卷 §236（原节 2026-12-07 清卷已删） 与原 §237（原节）
+[WARN] A docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-11.md:508 引用的 §143 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：还拿交接卷 §143（原节 2026-12-07 清卷已删） 的 `D:\proje）
+[WARN] C docs/事实源/机器/DESKTOP-8RSV60V/月账/2026-12.md:7 「可归属」声明 13，与三种实测口径都不等（标题带 @机 12 / 触及分区 52 / 并集 56，均按 author date），也没有可核的分级分解（形如 `B 31 + C 32 + @跨机 3 + PROTOTYPE-01 0 = 66`） —— 数字本身可能没错，但**口径没写或对不上**，别人无法复现
+[WARN] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:41 引用的 §182 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：nsole 沙箱隔离无法真跑」的过期误诊（已于 交接卷 182 节 改判）；另有 交接卷 187 节/交接卷 198 节）
+[WARN] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:41 引用的 §187 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：期误诊（已于 交接卷 182 节 改判）；另有 交接卷 187 节/交接卷 198 节 事件未入台账 —— 已按铁律 6）
+[WARN] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:41 引用的 §198 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：182 节 改判）；另有 交接卷 187 节/交接卷 198 节 事件未入台账 —— 已按铁律 6 直接订正本机分区文）
+[WARN] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:51 引用的 §225 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：接卷 2026-11 卷里**从未存在过「二百二十四」**；该批内容后由**交接卷 §225** 承接其跨机共识部分、本）
+[WARN] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:168 引用的 §166 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：rite` 仓定位订正 + allin 侧内容同步（交接卷 §166）→ Gitee 仓库简介同步 + PORTFOLI）
+[WARN] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:171 引用的 §173 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：修 STRUCT-REF 仓根路径假红（交接卷 §173）→ 三拉 + 修「干净克隆必崩」与「HTTPS 卡凭据」+ 体）
+[WARN] A docs/事实源/机器/DESKTOP-KQABATS/月账/2026-11.md:305 引用的 §237 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：6-11-26）：本节实施流水原整段写在交接卷 §237（共持区），）
+[WARN] C docs/事实源/机器/DESKTOP-KQABATS/月账/2026-12.md:66 「可归属」声明 1，与三种实测口径都不等（标题带 @机 12 / 触及分区 52 / 并集 56，均按 author date），也没有可核的分级分解（形如 `B 31 + C 32 + @跨机 3 + PROTOTYPE-01 0 = 66`） —— 数字本身可能没错，但**口径没写或对不上**，别人无法复现
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:14 引用的 §201.5 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：*换根自检本来就是「公共核能否独立」的判据**（交接卷 §201.5 就做过：临时目录、cwd 不在仓内、（注：该节号已）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:34 引用的 §223 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：**背景**：KQABATS（交接卷 §223）与 8RSV60V（交接卷 §225）已推进 V1/V）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:34 引用的 §225 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：BATS（交接卷 §223）与 8RSV60V（交接卷 §225）已推进 V1/V2，V1 两台机均绿 = 「真通过」达）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:47 引用的 §225.2 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：### 巡检新入口实跑（交接卷 §225.2 切换后的首次验证）（注：该节号已随 2026-12-07）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:49 引用的 §225.2 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：ead=604cbce`，耗时 9m49s。这是交接卷 §225.2 切换后的首次实跑。（注：该节号已随 2026-12）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:209 引用的 §230.3 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：**做了什么**：交接卷 §230.3 列的三条待办全部落地（交接卷 §231），全量门禁）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:209 引用的 §231 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：*：交接卷 §230.3 列的三条待办全部落地（交接卷 §231），全量门禁回到 `status=clean fail=）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:271 引用的 §234 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：结论未变（五节全本机），订正记在交接卷 §234。）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:285 引用的 §126 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：**做了什么**（交接卷 §一百二十六 至 一百二十八）：（注：该节号已随 2026-12）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:306 引用的 §129 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：**做了什么**（交接卷 §一百二十九 ~ 一百三十）：（注：该节号已随 2026-12-）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:325 引用的 §138 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：**做了什么**（交接卷 §一百三十八、一百四十一 ~ 一百四十二）：（注：该节号已随 2）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:335 引用的 §142 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：- 交接卷 §一百四十二：`allin tools venv-audit verif）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:351 引用的 §143 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：**做了什么**（交接卷 §一百四十三）：（注：该节号已随 2026-12-07 遣返撤销）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:366 引用的 §146 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：**做了什么**（交接卷 §一百四十六 ~ 一百四十八）：（注：该节号已随 2026-12）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:371 引用的 §146.3 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：- 交接卷 §146.3 列出 **10 项「本笔明确未交付」**，并写下记账口径：）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:390 引用的 §152 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：**做了什么**（交接卷 §一百五十二 ~ 一百五十三）：（注：该节号已随 2026-12）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:415 引用的 §159 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：**做了什么**（交接卷 §一百五十九 ~ 一百六十四）：（注：该节号已随 2026-12）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:442 引用的 §185 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：**做了什么**（交接卷 §一百八十五 ~ 一百八十六）：（注：该节号已随 2026-12）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:454 引用的 §186 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：- 交接卷 §一百八十六：4 个历史备份分支**按逐内容核对**删除 —— `git）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:467 引用的 §190 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：**做了什么**（交接卷 §一百九十 ~ 一百九十三）：（注：该节号已随 2026-12-）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:475 引用的 §191 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：- 交接卷 §一百九十一 `foolproof-operation` 并入：**只上）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:478 引用的 §192 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：- 交接卷 §一百九十二 `allin-toolkit 0.1.0`：先量底数（73）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:482 引用的 §193 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：- 交接卷 §一百九十三 工具随包分发：`tools/_shared/` → `al）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:495 引用的 §200 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：**做了什么**（交接卷 §二百 ~ 二百一十）：（注：该节号已随 2026-12-07）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:496 引用的 §200 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：- **三层分域判据**（交接卷 §二百）：A 程序文件 / B 用户配置 / C 本机状态 ↔）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:502 引用的 §206 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：- 交接卷 §二百零六 `tools/lexicon.py` 导出 **571 词）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:504 引用的 §207 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：- 交接卷 §二百零七 ~ 二百一十 **三轮正名**：口径从「`pyproject）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:521 引用的 §211 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：**做了什么**（交接卷 §二百一十一 ~ 二百一十五）：（注：该节号已随 2026-12）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:522 引用的 §211 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：- 交接卷 §二百一十一 **指南定位纠正**：`docs/新人开发上手指南.md`）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:526 引用的 §212 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：- 交接卷 §二百一十二 **各机内容归位**：KQABATS 分区文件补「本机事件）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:529 引用的 §213 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：- 交接卷 §二百一十三 **「包内只读」**：`print` 的 `cache/c）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:532 引用的 §214 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：- 交接卷 §二百一十四 **文档混写误判 7 次**（都在 `docs/` 里找、）
+[WARN] A docs/事实源/机器/SIWPAN/月账/2026-11.md:537 引用的 §215 在交接卷里不存在，同行有撤销/订正标记 ⇒ 疑似「引用已被撤掉的节」：若确是按撤销记录留痕，可忽略；若是笔误请改（原文：- 交接卷 §二百一十五 21 项遗留按性价比排序推进；门禁抓出 **4 项真红**）
+
+machine-ledger: scanned 8 file(s); blocking 0; exempted 48; skipped 0; warns 78.
+CALIBER since/until 语义 = author date（不用 committer date）/ tz = +08:00 / 提交域 = HEAD@2d443ba / 判据 = A 节引用(A/B/C) · B 归属通道 · C 三个数字
+UNDETERMINED: 0（无）
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe -m govrule run --rules /g/repos/allin/../govrule/rules --root /g/repos/allin --quiet
+  （跳过 experimental：g03b.encoded-credentials, g08-deletion-evidence, g20-counts, g20-facts, g20-identity, ledger.ownership, ledger.frozen, registry.snapshot；需要时加 --include-experimental）
+action.gate: scanned 0; blocking 0; examined 0; verdict pass
+agent.entrypoint: scanned 1; blocking 0; examined 0; verdict pass
+agent.registry-boundary: scanned 0; blocking 0; examined 0; verdict skip
+g01.dead-root: scanned 1673; blocking 0; examined 245919; warn 351; exempted [allow=15, placeholder=22, url=2]; verdict pass
+g03.credentials: scanned 2041; blocking 0; examined 321412; exempted [allow=5]; verdict pass
+g05.big-file: scanned 2215; blocking 0; examined 2215; verdict pass
+g13.docs-ext: scanned 458; blocking 0; examined 458; verdict pass
+g15.index-bijection: scanned 1; blocking 0; examined 156; warn 16; verdict pass
+g19.command-targets: scanned 585; blocking 0; examined 84; verdict pass
+g19.links-resolve: scanned 294; blocking 0; examined 598; verdict pass
+pkm.entry-boundary: scanned 1; blocking 0; examined 1; verdict pass
+py.syntax: scanned 397; blocking 0; examined 89922; warn 2; verdict pass
+registry.observed: scanned 0; blocking 0; examined 0; verdict skip
+== G:\repos\allin | 13 rule(s) | scanned 7666 | blocking 0 | verdict pass | exit 0
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/check_machine_ledger.py --root /g/repos/allin --selfcheck
+SELFCHECK {"caught": 13, "clean": 16, "misreports": 0}
+  caught  ✓ C pin 负对照：pin 指向的 sha 在本仓读不到 ⇒ 红
+  caught  ✓ C pin 负对照：pin 存在但该 sha 上当月 390 而自述 391 ⇒ 红
+  caught  ✓ C 兼容期收口：--require-pin 下无 pin 且不符 ⇒ 红
+  caught  ✓ C 可归属口径负对照：四类相加 ≠ 自述 ⇒ 仍 WARN
+  caught  ✓ C 可归属口径负对照：只有两类（缺跨机/原型）⇒ 仍 WARN
+  caught  ✓ A 负对照：引用不存在的 §999
+  caught  ✓ B 负对照：异机卷未声明归属通道
+  caught  ✓ B 负对照：「代整理」缺「待…复核」
+  caught  ✓ A2 负对照：引他机节且卷内从不提该机
+  caught  ✓ C 负对照：未归属 357 ≠ 391-33
+  caught  ✓ A 跨卷负对照：点名 2026-10，但那一卷没有 §五十九 ⇒ 红
+  caught  ✓ A 跨卷负对照：尾随卷名点名 2026-10（该卷无 §五十九）⇒ 仍红，未放水
+  caught  ✓ A 跨卷负对照：卷号加粗但 §九百九十九 不存在 ⇒ 仍红（不是扫不到就放行）
+  clean   ✓ A/B 正例：引真实节 + 卷首自持
+  clean   ✓ A 正例：撤销标记的悬空引用记 UNDETERMINED 不判红
+  clean   ✓ C 正例：三个数字与 git 实测一致
+  clean   ✓ C 正例：无该节 ⇒ skipped 不判红
+  clean   ✓ C pin 正例：pin 上 391 与自述一致，HEAD 已 +1 ⇒ 仍绿（快照不算错）
+  clean   ✓ C pin 正例：只有散文 `截至 <sha>`、无机读行 ⇒ 同样钉得住
+  clean   ✓ C 兼容期：无 pin 且 HEAD 已 +1 ⇒ 只 WARN，不判红
+  clean   ✓ C 可归属口径：自洽的四类分解 ⇒ 不再 WARN（承认这一种口径）
+  clean   ✓ A2 正例：同一节但卷内写明该机
+  clean   ✓ A 跨卷负对照：引别卷的节但没点名卷 ⇒ WARN 单列（不判红）
+  clean   ✓ A 跨卷正例：点名 `2026-09` 且该卷有该节 ⇒ 绿
+  clean   ✓ A 跨卷正例：卷名写在 § 之后 `§五十九（2026-09 卷）` ⇒ 绿
+  clean   ✓ A 跨卷正例：卷号加粗 `交接卷 **2026-09** §五十九` ⇒ 绿（看得见且查得到）
+  clean   ✓ A 负对照：子号写错（§231.9 不存在）⇒ 保持 UNDET，不得当成绿
+  clean   ✓ C 口径：author date 判月（作者日 11 月 = 1；旧口径(rev-list --since) = 0）
+  clean   ✓ C 口径：时区边界（边界样本 4 笔：本判据计 4 笔；旧口径(--since) 计 0 笔）
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/check_machine_trailer.py --exceptions tools/gate/governance/exceptions.yml
+machine_trailer: scanned 214 commit(s) since 2026-12-01; requiring 51; blocking 0; rewritten 2; out-of-window 803; preview 12; exempt-by-ledger 17
+  WARN PREVIEW cb15ce6d 2026-11-30 触及 DESKTOP-KQABATS 却未声明 —— 预告窗（2026-11-26 起）只提示不判红：到生效日 2026-12-01 这就是红
+        chore(ledger): @DESKTOP-KQABATS 月账草稿 2026-11-30 登记 REC-ML-03 + 发布区 78→
+  WARN PREVIEW c35a98f6 2026-11-30 触及 DESKTOP-KQABATS 却未声明 —— 预告窗（2026-11-26 起）只提示不判红：到生效日 2026-12-01 这就是红
+        fix(links): KQABATS 月账 3 处交接卷链接少一层 ../
+  WARN PREVIEW 6a900adb 2026-11-29 触及 DESKTOP-KQABATS 却未声明 —— 预告窗（2026-11-26 起）只提示不判红：到生效日 2026-12-01 这就是红
+        chore(事实源): KQABATS 双检出清退备份区 + paixu 补检出(扫描对账 local=remote=78) + ALLIN
+  WARN PREVIEW a9c53046 2026-11-26 触及 DESKTOP-KQABATS 却未声明 —— 预告窗（2026-11-26 起）只提示不判红：到生效日 2026-12-01 这就是红
+        fix(kqabats-ledger): 拉取远端 7 笔后本机自修——搬运残留 3 处死引用 + 计数 pin 到 29527481（2.
+  WARN PREVIEW 315589cd 2026-11-26 触及 DESKTOP-8RSV60V,DESKTOP-KQABATS 却未声明 —— 预告窗（2026-11-26 起）只提示不判红：到生效日 2026-12-01 这就是红
+        docs(ho): KQABATS 显眼包订正 + 原型机历史提交核对（全哥点名）
+  WARN PREVIEW 34df9012 2026-11-26 触及 DESKTOP-8RSV60V,DESKTOP-KQABATS,SIWPAN 却未声明 —— 预告窗（2026-11-26 起）只提示不判红：到生效日 2026-12-01 这就是红
+        feat(gate): 盲门覆盖扩到判据语言 + A 级去重 + 三卷 pin（叠在远端 5 条之上）
+  WARN PREVIEW a91062b6 2026-11-26 触及 DESKTOP-KQABATS 却未声明 —— 预告窗（2026-11-26 起）只提示不判红：到生效日 2026-12-01 这就是红
+        fix(ledger): 计数与留痕路径订正（398/73/325，自指预测）
+  WARN PREVIEW c9593840 2026-11-26 触及 DESKTOP-KQABATS 却未声明 —— 预告窗（2026-11-26 起）只提示不判红：到生效日 2026-12-01 这就是红
+        fix(ledger): 时点块留痕改为规范路径指针（D14/D17）
+  WARN PREVIEW 3bcbb5ab 2026-11-26 触及 DESKTOP-KQABATS 却未声明 —— 预告窗（2026-11-26 起）只提示不判红：到生效日 2026-12-01 这就是红
+        fix(ledger): 11-26 计数订正（395/70/325）+ 卷首日期续至 11-26（D10/C 级）
+  WARN PREVIEW 4f523038 2026-11-26 触及 DESKTOP-KQABATS 却未声明 —— 预告窗（2026-11-26 起）只提示不判红：到生效日 2026-12-01 这就是红
+        fix(machine-ledger): 形态举例盘符加同行注解 + write_text 首行注解（g01/g09 适配）
+  WARN PREVIEW c196ea30 2026-11-26 触及 DESKTOP-KQABATS 却未声明 —— 预告窗（2026-11-26 起）只提示不判红：到生效日 2026-12-01 这就是红
+        merge(ho): 并入远端 2.4.x（钉版/svg/登记以远端为准）+ 回放迁移记账（事实源时点块/交接卷 §237/INDEX 区间
+  WARN PREVIEW 5e3ff5dc 2026-11-26 触及 DESKTOP-8RSV60V,DESKTOP-KQABATS,SIWPAN 却未声明 —— 预告窗（2026-11-26 起）只提示不判红：到生效日 2026-12-01 这就是红
+        feat(facts): 三机月账 + 虚构原型机归档位 + 机器归属判据（ADR-0012）
+  EXEMPT-BY-LEDGER af170aca 2026-12-10 台账 EX-018（到期 2027-01-31 / 批准 siwpan）触及 DESKTOP-8RSV60V —— 通道 (b)：git 给不出确定形态时的人工登记
+  EXEMPT-BY-LEDGER 825bc8dd 2026-12-09 台账 EX-019（到期 2027-01-31 / 批准 siwpan）触及 DESKTOP-8RSV60V,SIWPAN —— 通道 (b)：git 给不出确定形态时的人工登记
+  EXEMPT-BY-LEDGER eefc5ed6 2026-12-09 台账 EX-020（到期 2027-01-31 / 批准 siwpan）触及 DESKTOP-8RSV60V —— 通道 (b)：git 给不出确定形态时的人工登记
+  EXEMPT-BY-LEDGER 62c26eaa 2026-12-08 台账 EX-021（到期 2027-01-31 / 批准 siwpan）触及 DESKTOP-8RSV60V,SIWPAN —— 通道 (b)：git 给不出确定形态时的人工登记
+  EXEMPT-BY-LEDGER fe51bc68 2026-12-08 台账 EX-022（到期 2027-01-31 / 批准 siwpan）触及 SIWPAN —— 通道 (b)：git 给不出确定形态时的人工登记
+  EXEMPT-BY-LEDGER 8310e881 2026-12-08 台账 EX-023（到期 2027-01-31 / 批准 siwpan）触及 DESKTOP-8RSV60V,SIWPAN —— 通道 (b)：git 给不出确定形态时的人工登记
+  EXEMPT-BY-LEDGER edd0049e 2026-12-07 台账 EX-015（到期 2027-01-31 / 批准 siwpan）触及 SIWPAN —— 通道 (b)：git 给不出确定形态时的人工登记
+  EXEMPT-BY-LEDGER 03a499d6 2026-12-07 台账 EX-016（到期 2027-01-31 / 批准 siwpan）触及 DESKTOP-8RSV60V,DESKTOP-KQABATS,SIWPAN —— 通道 (b)：git 给不出确定形态时的人工登记
+  EXEMPT-BY-LEDGER a4f18b00 2026-12-07 台账 EX-017（到期 2027-01-31 / 批准 siwpan）触及 DESKTOP-8RSV60V,DESKTOP-KQABATS,SIWPAN —— 通道 (b)：git 给不出确定形态时的人工登记
+  EXEMPT-BY-LEDGER 629f7a3e 2026-12-07 台账 EX-010（到期 2027-01-31 / 批准 siwpan）触及 DESKTOP-KQABATS —— 通道 (b)：git 给不出确定形态时的人工登记
+  EXEMPT-BY-LEDGER ba0041bc 2026-12-07 台账 EX-011（到期 2027-01-31 / 批准 siwpan）触及 DESKTOP-KQABATS —— 通道 (b)：git 给不出确定形态时的人工登记
+  EXEMPT-BY-LEDGER 666564aa 2026-12-06 台账 EX-009（到期 2027-01-31 / 批准 siwpan）触及 DESKTOP-8RSV60V,DESKTOP-KQABATS,SIWPAN —— 通道 (b)：git 给不出确定形态时的人工登记
+  EXEMPT-BY-LEDGER 3dceaca4 2026-12-05 台账 EX-012（到期 2027-01-31 / 批准 siwpan）触及 DESKTOP-KQABATS —— 通道 (b)：git 给不出确定形态时的人工登记
+  EXEMPT-BY-LEDGER 3c78178f 2026-12-04 台账 EX-013（到期 2027-01-31 / 批准 siwpan）触及 DESKTOP-KQABATS —— 通道 (b)：git 给不出确定形态时的人工登记
+  EXEMPT-BY-LEDGER c69fa143 2026-12-03 台账 EX-014（到期 2027-01-31 / 批准 siwpan）触及 DESKTOP-KQABATS —— 通道 (b)：git 给不出确定形态时的人工登记
+  EXEMPT-BY-LEDGER 1041b579 2026-12-02 台账 EX-008（到期 2027-01-31 / 批准 siwpan）触及 DESKTOP-8RSV60V —— 通道 (b)：git 给不出确定形态时的人工登记
+  EXEMPT-BY-LEDGER a75d9cdc 2026-12-01 台账 EX-007（到期 2027-01-31 / 批准 siwpan）触及 DESKTOP-KQABATS —— 通道 (b)：git 给不出确定形态时的人工登记
+  ARCHIVE-EXEMPT 4 笔提交动过归档机分区（PROTOTYPE-01）—— 归档机不是真机，不要求 Machine: 声明
+  OUT-OF-WINDOW 803 笔提交早于生效日 2026-12-01 —— **不适用**本判据（不是绿、不是红）。它们的归属由 tools/gate/machine_ledger.py 取证，不由本判据追责
+  REWRITTEN merge 268a30e1 2026-12-08 [文件集不可见] —— 合并提交 message 由 git 生成、文件集不可见；单列不计入 blocking
+        merge: 合并他机 skills 去机器绑定与月账补记（分叉于 6fdc9c7）
+  REWRITTEN merge 550e8b90 2026-12-02 [文件集不可见] —— 合并提交 message 由 git 生成、文件集不可见；单列不计入 blocking
+        merge: 合并远端机器记账并保留 BOM 1.0.15
+  [note] 2 笔属「技术上无法带 trailer」（merge / 平台 squash），已与「忘了写」分开单列；`--strict-rewritten` 可把它们也判红
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/check_machine_trailer.py --selfcheck
+  [PASS] 改分区且声明正确 → 干净（期望 clean / 实际 未命中）
+  [PASS] 改分区但无 trailer → 红（期望 block / 实际 命中）
+  [PASS] 补上 trailer → 绿（期望 clean / 实际 未命中）
+  [PASS] 改他机分区但声明自己 → 红（跨机越权）（期望 block / 实际 命中）
+  [PASS] 声明不存在的机器名 → 红（期望 block / 实际 命中）
+  [PASS] 未触及分区且无 trailer → 干净（不误伤）（期望 clean / 实际 未命中）
+  [PASS] 多机分区都被声明 → 干净（期望 clean / 实际 未命中）
+  [PASS] merge 提交归入 REWRITTEN（不计 blocking）（期望 merge / 实际 命中）
+  [PASS] merge 不豁免分支上的普通提交（期望 block / 实际 命中）
+  [PASS] squash 正签名 → 单列且非阻断；--strict 判红（期望 rewritten / 实际 命中）
+  [PASS] 中文路径以 UTF-8 原样读出并命中分区（期望 block / 实际 命中）
+  [PASS] `interpret-trailers --parse` 与 log 内建解析一致（期望 block / 实际 命中）
+  [PASS] 注入幂等（两次仍一行）（期望 block / 实际 命中）
+  [PASS] 生效日之前的提交 → out-of-window（不适用，非绿非红）（期望 block / 实际 命中）
+  [PASS] 归档机分区不要求 Machine: 声明，但改动被记录（ARCHIVE-EXEMPT）（期望 block / 实际 命中）
+  [PASS] `Machine-Review: <B>` 放行跨机改动（铁律 6 在提交层的可判形态）（期望 block / 实际 命中）
+  [PASS] 预告窗（生效日之前）只 WARN 不判红，且逐条列出（期望 block / 实际 命中）
+  [PASS] 例外台账（通道 b）豁免生效且留痕（git 给不出确定形态那一半）（期望 block / 实际 命中）
+  [PASS] 台账已在提交前到期 ⇒ 不豁免、按忘了写判红（不追溯罚老提交）（期望 block / 实际 命中）
+SELFCHECK {"caught": 15, "clean": 4, "misreports": 0}
+SELFCHECK: PASS —— 判红/判静两半都验过，且拼错机名与中文路径都不漏
+MUTATION: PASS —— 摘掉判红逻辑后自检如期变红（probe exit=1）
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/check_conflict_markers.py
+conflict_markers: scanned 2041 file(s); blocking 0; skipped 174
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/check_conflict_markers.py --selfcheck
+  [PASS] 行首 `<<<<<<< ` 必红（git 原始形态）
+  [PASS] `<<<<<<<` 无尾随空格也红（精确到 7 字符，不靠尾随空格）
+  [PASS] 正常文件不误伤
+  [PASS] 代码块里的冲突标记同样判红（不做代码块豁免）
+  [PASS] `=======` 单独出现不判（setext 标题误伤对照）
+  [PASS] diff3 的 `||||||| parent of …` 必红（本次事故的原始形态）
+{"cases": 6, "passed": 6}
+SELFCHECK: PASS —— 6/6（必要红、应静、误伤三类都验过）
+    [ok]
+==> node platform/apps/mcp/src/index.js --selftest
+ok   initialize 返回 protocolVersion
+ok   tools/list 返回 27 个工具（25 原 + model.route / model.fallback-catalog）
+ok   tools/list 含 tier 三级分级
+ok   写工具标记为 write-reversible
+ok   gate.list 返回门禁清单
+ok   registry.query 返回结构
+ok   docs.search 命中
+ok   docs.search 使用 BM25 模型
+ok   docs.search 含 grounding citation
+ok   record.append 未确认即拒绝
+ok   未知工具报 isError
+ok   gate.history 返回留痕汇总
+ok   exceptions.list 返回例外台账
+ok   memory.read 召回月卷
+ok   memory.append 未确认即拒绝
+ok   memory.promotable 返回晋升看板（记忆卷解散态如实降级）
+ok   memory.append 拒绝非法 layer
+ok   gate.explain 返回门禁字段
+ok   facts.query 返回命中
+ok   facts.diff 如实降级或给差异
+ok   exceptions.detail 返回台账
+ok   docs.cite 返回片段
+ok   audit.read 返回留痕
+ok   metrics.trend 返回可用性/序列
+ok   sync.status 返回下游状态
+ok   repo.health 返回仓健康
+ok   registry.add 未确认即拒绝
+ok   exceptions.add 未确认即拒绝
+ok   S-4 回归：docs.cite 相对穿越 被拒
+ok   S-4 回归：docs.cite 仓外绝对路径 被拒
+ok   S-4 回归：repo.health 仓外绝对路径 被拒
+ok   S-4 回归：repo.health 相对穿越 被拒
+ok   agent trace 落盘
+ok   trace 带 OTel GenAI 属性
+ok   trace 带 trace_id/span_id
+ok   trace 步数连续
+ok   策略拒绝按工具逐项核对（环境性拒绝不计入）
+ok   trace 不含工具参数内容（只记元数据）
+ok   写操作审计链可用（可解析出条目）
+ok   审计路径为正斜杠（跨机可读）
+ok   预算内（第1/2次）正常放行
+ok   超预算第3次被熔断器拦截
+ok   M-7 回归：docs 索引缓存命中不重复读盘
+ok   M-7 回归：索引统计对账（非 Markdown 跳过计数）
+ok   M-7 回归：docs 文件内容/mtime 变化后缓存失效并重建
+ok   M-7 回归：新增文档后缓存失效并重建
+ok   M-7 回归：显式 invalidateDocsIndexCache() 后重新读盘
+ok   M-7 回归③：docs 索引缓存未绕过 resolveWithinBases() 边界
+SELFTEST OK
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe -m allin_governance._facts.cli validate
+SCHEMA OK: facts.json 符合 facts.schema.json (v0.1.0)
+  machines=3 facts=4 doc_refs=4
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/facts_parity.py
+facts-parity: doc_refs=4 missing=0 | generated_pending=1 | marker_parity=SKIPPED(派生物未生成；真身反转已完成，render 后即时启用阻断)
+facts-parity: clean (exit=0)
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/relative_refs_gate.py --json
+{
+  "stats": {
+    "resolved": 602,
+    "ambiguous": 305,
+    "external-or-absolute": 41,
+    "code-exempt": 576,
+    "placeholder-exempt": 4,
+    "excluded": 327
+  },
+  "total_findings": 0,
+  "baselined": 0,
+  "new_findings": [],
+  "ambiguous": 305
+}
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe -m allin_governance._facts.cli offline-check
+QUERY UNAVAILABLE: JSON readonly 档不支持任意 SQL。可用子命令：get / asof / diff / validate / render / offline-check。要跑 SQL 请先 build 派生库（它是可重建缓存，不是权威源）。
+OFFLINE CHECK (拔网 / 停栈 / 删派生库 / 仅留 git clone)
+  PASS  Schema 校验（纯文本、零依赖）
+  PASS  get 现值 138（无派生库）
+  PASS  asof 2026-11-01 得 137（无派生库）
+  PASS  query 在 JSON 档明确拒答（不伪装）
+  PASS  派生库两次 build 查询结果一致（可重建）
+  PASS  g23/g24 判据可离线自检
+  note: 两次 build 字节相同 = True
+OFFLINE CHECK: 6/6 PASS  (source=json(readonly))
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/facts_provenance.py
+facts-provenance: fact_refs_checked=4 findings=0 downstream_skipped=2
+  SKIPPED (not a pass) dolt: 下游 state 未生成（服务未接入）
+  SKIPPED (not a pass) netbox: 下游 state 未生成（服务未接入）
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe deploy/dolt/import_from_git.py --selftest
+{"idempotent": true, "dolt_commit_explicit": true, "source_git_sha_in_sql": true, "quoting": true, "row_counts": {"machine": 3, "volume": 3, "runtime": 0, "repo_checkout": 0, "service": 0, "service_port": 13, "doc_ref": 4, "observation_run": 1, "fact": 4, "fact_version": 4}, "dolt_available": false, "selftest": "PASS"}
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/facts_drift.py --selftest
+facts-drift: ports={'yaml_ports': 13, 'json_ports': 14, 'common': 13, 'facts_extra': 1, 'yaml_extra': 0} | source_line={'facts_total': 4, 'source_line_bad': 0} | dolt_state=SKIPPED(no dolt state) | machines={'json_machines': 3, 'md_machines': 3, 'archived': ['PROTOTYPE-01']} | projects={'registry': 84, 'facts_projects': 84} | ports_mirror={'mirror_ports': 13, 'auth_ports': 13, 'divergent': 0} | tiering={'auth': 141, 'facts': 141} | tools={'auth': 34, 'facts': 34} | licenses={'auth': 43, 'facts': 43}
+  BLOCK facts.json 有 port 99999（phantom）但 ports.yaml 缺（真身有 Port 无声明源）
+facts-drift: blocking (exit=1)
+facts-drift: ports={'yaml_ports': 13, 'json_ports': 13, 'common': 13, 'facts_extra': 0, 'yaml_extra': 0} | source_line={'facts_total': 4, 'source_line_bad': 0} | dolt_state=SKIPPED(no dolt state) | machines={'json_machines': 3, 'md_machines': 3, 'archived': ['PROTOTYPE-01']} | projects={'registry': 84, 'facts_projects': 84} | ports_mirror={'mirror_ports': 13, 'auth_ports': 13, 'divergent': 0} | tiering={'auth': 141, 'facts': 141} | tools={'auth': 34, 'facts': 34} | licenses={'auth': 43, 'facts': 43}
+facts-drift: clean (exit=0)
+facts-drift: ports=SKIPPED(no ports.yaml) | source_line={'facts_total': 0, 'source_line_bad': 0} | dolt_state=SKIPPED(no dolt state) | machines={'json_machines': 0, 'md_machines': 0, 'archived': []} | projects=SKIPPED(no registry) | ports_mirror=SKIPPED(no mirror) | tiering=BLOCK(auth parse failed) | tools=SKIPPED(no tools auth) | licenses=SKIPPED(no licenses auth)
+  BLOCK tiering 权威源在场但解析失败，不得判绿：docs/事实源/tiering.yaml — ParserError: while parsing a flow sequence
+  in "<unicode string>", line 1, column 20:
+    tiering: [ { repo: [unclosed
+                       ^
+expected ',' or ']', but got ':'
+  in "<unicode string>", line 2, column 6:
+      bad: : :
+         ^
+facts-drift: blocking (exit=1)
+  H-3 坏权威源注入：run exit=1（期望非 0），caught=True
+{"gate": "facts-drift", "clean": 0, "drift_caught": 1, "bad_auth_caught": true, "facts_cache_hit": true, "facts_cache_invalidates": true, "archive_machines": "archive_quiet=True real_red=True unmarked_red=True in_projection_red=True", "selftest": "PASS"}
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/facts_drift.py --json
+facts-drift: ports={'yaml_ports': 13, 'json_ports': 13, 'common': 13, 'facts_extra': 0, 'yaml_extra': 0} | source_line={'facts_total': 4, 'source_line_bad': 0} | dolt_state=SKIPPED(no dolt state) | machines={'json_machines': 3, 'md_machines': 3, 'archived': ['PROTOTYPE-01']} | projects={'registry': 84, 'facts_projects': 84} | ports_mirror={'mirror_ports': 13, 'auth_ports': 13, 'divergent': 0} | tiering={'auth': 141, 'facts': 141} | tools={'auth': 34, 'facts': 34} | licenses={'auth': 43, 'facts': 43}
+facts-drift: clean (exit=0)
+{"gate": "facts-drift", "data": "G:\\repos\\allin\\facts\\facts.json", "exit": 0}
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe -m allin_governance._facts.build_machine_index --check
+ENV ERROR: 找不到 allin 仓根
+    [FAIL] exit=3
+==> /g/repos/allin/.venv/Scripts/python.exe tools/machine_content_audit.py
+== 机器特化内容侦察 ==  公共文档零特化，clean
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe -m allin_governance._facts.build_projects --check
+projects-sync: clean (exit=0)
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe -m allin_governance._facts.build_ports --check
+  SKIP [facts] SKIP(no auth ports)
+  SKIP [mirror] SKIP(no mirror)
+ports-sync: clean (facts=0 mirror=0)
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe -m allin_governance._facts.build_tiering --check
+  SKIP [tiering] SKIP(no auth)
+tiering-sync: clean (exit=0)
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe -m allin_governance._facts.build_tools --check
+  SKIP [tools] SKIP(no auth)
+tools-sync: clean (exit=0)
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe -m allin_governance._facts.build_licenses --check
+  SKIP [licenses] SKIP(no auth)
+licenses-sync: clean (exit=0)
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/runtime_defaults_check.py --selftest
+  PASS  默认权威源解析为正整数映射
+  PASS  timeout_ms 秒→毫秒
+  PASS  坏 JSON → ConfigError(kind=parse)
+  PASS  坏 JSON check 非 0（不得判绿）
+  PASS  缺席 → ConfigError(kind=missing)
+  PASS  缺席 check=EXIT_ENV（明确态、不假绿）
+  PASS  缺 key → ConfigError(unknown_key)
+  PASS  timeout_or 仅缺 key 回退
+  PASS  缺unit → ConfigError(kind=unit)
+  PASS  unit非秒 → ConfigError(kind=unit)
+  PASS  值非正int → ConfigError(kind=value)
+  PASS  值为bool → ConfigError(kind=value)
+  PASS  非法key → ConfigError(kind=key)
+  PASS  顶层非dict → ConfigError(kind=shape)
+  PASS  默认源 check 全绿（值不变+迁移落地）
+SELFTEST: 15/15 passed — PASS
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/runtime_defaults_check.py --check
+RUNTIME_DEFAULTS_GATE exit=0 findings=0
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe -m allin_governance repocheck . --profile monorepo --exclude tools,vendor,preset,packages,scripts,website,tests,facts,deploy --fail-on error
+根目录：.
+发现项目数：2
+健康分：均值 6.0 / 最低 6.0　通过率 97%
+
+== kernel  (kernel)  健康分 6.0
+   [warn] 无测试：无 tests/ 或 test/ 目录，也无 test_*.py / *_test.py / *.test.* / *.spec.*
+   [info] 无依赖更新工具：无 dependabot / renovate 配置
+   (跳过 10 项：no-dotgit, no-workflow, user)
+
+== platform  (platform)  健康分 6.0
+   ✓ 无达到阈值的问题
+   (跳过 10 项：no-dotgit, no-workflow, user)
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe -m allin_governance repocheck tools/ --profile component --exclude gate --fail-on error
+根目录：tools/
+发现项目数：6
+健康分：均值 6.0 / 最低 6.0　通过率 56%
+
+== deploy  (tools\deploy)  健康分 6.0
+   [warn] 无测试：无 tests/ 或 test/ 目录，也无 test_*.py / *_test.py / *.test.* / *.spec.*
+   [warn] 无 SECURITY.md：根 / .github / docs 均无 SECURITY.md
+   [warn] 无 CONTRIBUTING：根 / .github / docs 均无 CONTRIBUTING*
+   [warn] CHANGELOG 结构不合格：根目录无 CHANGELOG*
+   [warn] 无 CI 配置：无 CI 配置（.github/workflows / .gitee / .gitlab-ci.yml 等均未找到）
+   [info] 无依赖更新工具：无 dependabot / renovate 配置
+   [info] 无 SAST 配置：无 SAST 配置（CodeQL / Semgrep / Sonar / pre-commit 钩子），或配置不可读
+   (跳过 15 项：no-dotgit, no-license-file, no-security-file, no-workflow, user)
+
+== github  (tools\github)  健康分 6.0
+   [warn] 无测试：无 tests/ 或 test/ 目录，也无 test_*.py / *_test.py / *.test.* / *.spec.*
+   [warn] 无 SECURITY.md：根 / .github / docs 均无 SECURITY.md
+   [warn] 无 CONTRIBUTING：根 / .github / docs 均无 CONTRIBUTING*
+   [warn] CHANGELOG 结构不合格：根目录无 CHANGELOG*
+   [warn] 无 CI 配置：无 CI 配置（.github/workflows / .gitee / .gitlab-ci.yml 等均未找到）
+   [info] 无依赖更新工具：无 dependabot / renovate 配置
+   [info] 无 SAST 配置：无 SAST 配置（CodeQL / Semgrep / Sonar / pre-commit 钩子），或配置不可读
+   (跳过 17 项：no-dotgit, no-license-file, no-readme, no-security-file, no-workflow, user)
+
+== reposcan  (tools\reposcan)  健康分 6.0
+   [warn] 无测试：无 tests/ 或 test/ 目录，也无 test_*.py / *_test.py / *.test.* / *.spec.*
+   [warn] 无 SECURITY.md：根 / .github / docs 均无 SECURITY.md
+   [warn] 无 CONTRIBUTING：根 / .github / docs 均无 CONTRIBUTING*
+   [warn] CHANGELOG 结构不合格：根目录无 CHANGELOG*
+   [warn] 无 CI 配置：无 CI 配置（.github/workflows / .gitee / .gitlab-ci.yml 等均未找到）
+   [info] 无依赖更新工具：无 dependabot / renovate 配置
+   [info] 无 SAST 配置：无 SAST 配置（CodeQL / Semgrep / Sonar / pre-commit 钩子），或配置不可读
+   (跳过 15 项：no-dotgit, no-license-file, no-security-file, no-workflow, user)
+
+== security  (tools\security)  健康分 6.0
+   [warn] 无测试：无 tests/ 或 test/ 目录，也无 test_*.py / *_test.py / *.test.* / *.spec.*
+   [warn] 疑似 import 断裂风险：runtime_defaults
+   [warn] 无 SECURITY.md：根 / .github / docs 均无 SECURITY.md
+   [warn] 无 CONTRIBUTING：根 / .github / docs 均无 CONTRIBUTING*
+   [warn] CHANGELOG 结构不合格：根目录无 CHANGELOG*
+   [warn] 无 CI 配置：无 CI 配置（.github/workflows / .gitee / .gitlab-ci.yml 等均未找到）
+   [info] 无依赖更新工具：无 dependabot / renovate 配置
+   [info] 无 SAST 配置：无 SAST 配置（CodeQL / Semgrep / Sonar / pre-commit 钩子），或配置不可读
+   (跳过 17 项：no-dotgit, no-license-file, no-readme, no-security-file, no-workflow, user)
+
+== tier_archive  (tools\tier_archive)  健康分 6.0
+   [warn] 无测试：无 tests/ 或 test/ 目录，也无 test_*.py / *_test.py / *.test.* / *.spec.*
+   [warn] 疑似 import 断裂风险：runtime_defaults
+   [warn] 无 SECURITY.md：根 / .github / docs 均无 SECURITY.md
+   [warn] 无 CONTRIBUTING：根 / .github / docs 均无 CONTRIBUTING*
+   [warn] CHANGELOG 结构不合格：根目录无 CHANGELOG*
+   [warn] 无 CI 配置：无 CI 配置（.github/workflows / .gitee / .gitlab-ci.yml 等均未找到）
+   [info] 无依赖更新工具：无 dependabot / renovate 配置
+   [info] 无 SAST 配置：无 SAST 配置（CodeQL / Semgrep / Sonar / pre-commit 钩子），或配置不可读
+   (跳过 15 项：no-dotgit, no-license-file, no-security-file, no-workflow, user)
+
+== tutorial  (tools\tutorial)  健康分 6.0
+   [warn] 无测试：无 tests/ 或 test/ 目录，也无 test_*.py / *_test.py / *.test.* / *.spec.*
+   [warn] 无 SECURITY.md：根 / .github / docs 均无 SECURITY.md
+   [warn] 无 CONTRIBUTING：根 / .github / docs 均无 CONTRIBUTING*
+   [warn] CHANGELOG 结构不合格：根目录无 CHANGELOG*
+   [warn] 无 CI 配置：无 CI 配置（.github/workflows / .gitee / .gitlab-ci.yml 等均未找到）
+   [info] 无依赖更新工具：无 dependabot / renovate 配置
+   [info] 无 SAST 配置：无 SAST 配置（CodeQL / Semgrep / Sonar / pre-commit 钩子），或配置不可读
+   (跳过 17 项：no-dotgit, no-license-file, no-readme, no-security-file, no-workflow, user)
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/check_ps1_bom.py
+== PowerShell 编码门禁 ==
+  扫描 17 个 .ps1（4 个根）
+  RESULT: 通过
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/repo_hygiene.py --all
+== 仓库卫生门禁 ==
+  范围: 66 个仓 | 跟踪面
+  已应用仓级豁免：豁免掉 459 条（表内 54 行生效）
+  命中分布: 无
+  RESULT: 通过（存量 0 条在基线内）
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/publish_area_gate.py --repos-root /g/repos
+发布区治理门禁 @ G:\repos
+----------------------------------------
+  体检仓数      : 71
+  健康分均值/最低: 9.4 / 8.4
+  error 总数    : 24
+  未豁免阻断    : 0
+  待裁决(已登记): 0
+  已裁决豁免    : 24
+  跳过非仓目录  : 0
+
+PUBLISH_AREA_GATE verdict=PASS blocking=0 pending=0
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/check_gate_drift.py --selfcheck
+== 门禁漂移检查 自测 ==
+  一致（仅 EOL 不同）判绿: ✔  [比较 1 个, 漂移 0]
+  真漂移判红:             ✔  [漂移 1]
+  对端缺失 SKIPPED:       ✔
+  单侧存在判归属差异:     ✔  [仅仓内 1, 仅工作副本 0, 漂移 0]
+  自动发现新脚本且漂移判红:   ✔  [发现 4 个, 比较 2 个, 漂移 1]
+  同目录守卫用例（构造同目录）: ✔
+SELFCHECK_PASSED
+    [ok]
+==> npm run smoke:e2e
+
+> allin@0.1.0 smoke:e2e
+> node scripts/smoke_e2e.mjs
+
+
+  allin · 端到端三面冒烟（smoke:e2e）
+  ----------------------------------------------------------
+  PASS  [CP1] CLI 前门（preset list 只读）                exit 0
+  PASS  [CP2] kernel 探测（platform registry-count 只读） registry 项目条目：84
+  PASS  [STATUS] 核心 allin status --json --strict 契约 exit 0 · 三面键齐（platform/gates/orchestration）+ corrupt[]
+  PASS  [CP3] portal 回环探活（临时实例）                     HTTP 200 boundPort=55736 version=0.1.0
+  PASS  [CP4] website 临时实例探活                        healthz 200 · 首页 marker 命中 · 匿名 /member 302→login
+  PASS  [CP7] 治理看板在线联动（portal→website degraded:null）HTTP 200 · degraded:null · portal 端口=55736 已接通 website
+  SKIP  [CP5] g21 漂移判据                              g21 门禁尚未实施（tools/gate/agent_parity.py 不存在），skip（skip ≠ fail）
+  SKIP  [CP6] verify-mount 漂移层                      preset/allin/verify-mount.ps1 不存在，skip
+  ----------------------------------------------------------
+  6/8 通过（skip 2）
+  ALLIN_E2E_SUMMARY effectivePassed=6 skipped=2 failed=0 budgetExceeded=false
+
+
+  证据已落盘：tools\gate\audit\e2e-runs.jsonl（9 行）
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe -m unittest discover -s kernel/tests
+.............................
+----------------------------------------------------------------------
+Ran 29 tests in 0.652s
+
+OK
+应用 preset: demo  (C:\Users\psw\AppData\Local\Temp\preset-apply-63ovy22w\demo)
+【dry-run】将应用 preset: demo  (C:\Users\psw\AppData\Local\Temp\preset-apply-vhnfdip7\demo)
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe -m pytest tests/test_allin_cli.py tests/test_gate_strict_skip.py tests/test_auto_flow.py -q
+...............................................................          [100%]
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe -m pytest tests/test_p2_sec_remediation.py tests/test_p2_convergence.py -q
+...........................................                              [100%]
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe -m pytest tests/test_vendor_cordis_archive_boundary.py tests/test_runtime_defaults.py -q
+...........................                                              [100%]
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe -m pytest tests/test_docs_contract_pure.py tests/test_repo_hygiene_pure.py tests/test_facts_cli_pure.py tests/test_gitee_release_pure.py -q
+........................................................................ [ 93%]
+.....                                                                    [100%]
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/sha256util.py
+  PASS digest_obj 与旧式逐字节一致
+  PASS digest_obj 输出 16 位
+  PASS digest_obj 键序无关
+  PASS digest_obj 非 ASCII 保留
+  PASS digest_text 与旧式逐字节一致
+  PASS digest_text ≠ digest_obj(同形 JSON 串)
+  PASS file_sha256 CRLF/LF 归一一致
+  PASS file_sha256 完整 64 位
+  PASS file_sha256 内容不同则不同
+SHA256UTIL SELFTEST: 9 passed, 0 failed
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe -m pytest tests/test_p3_pure.py -q
+................                                                         [100%]
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/check_readme_refs.py
+check_readme_refs：干净（R1 16 个仓内路径引用全部存在；R2 判定面 30 份文档，集合相等口径 mentioned ⊆ {2.6.1} 违例文档 0 份；门面 README.md 必须包含真值 = True）。
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/check_readme_refs.py --selfcheck
+== check_readme_refs --selfcheck（临时副本注入探针）==
+  [干净态]        exit 0 | 期望 0 | PASS
+check_readme_refs：1 处违例
+  - R2 版本漂移：architecture/system-architecture.svg 提到旧版本 ['0.0.0a2']，但 pyproject 实际 version = 2.6.1（判定口径 mentioned ⊆ {2.6.1}）
+（判定面 = SCAN_GLOBS 白名单的现行声明类文档；CHANGELOG.md / docs/记录/** 等历史留档不在判定面，改它们等于篡改历史。历史性陈述请用删除线/「历史」标注，不要保留现行口气的失效引用）
+  [注入 0.0.0a2]  exit 1 | 期望 1 | PASS
+  [恢复干净态]     exit 0 | 期望 0 | PASS
+  [噪声免疫]       命中 [] | 期望 [] | PASS
+SELFCHECK: PASS（干净 0 / 注入 1 / 恢复 0，且噪声零误伤）
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/check_arch_assets.py
+== 架构资产对账（ADR-0009）==
+  [ok] adr 索引 ↔ 文件集合一致（17 条，状态闭集 + 链接名核对通过）
+  [ok] system-architecture.svg 门禁编号范围 g00–g23 ↔ gates/ 目录一致
+  [ok] system-architecture.svg 门禁总数 23 道 ↔ gates/ 目录一致
+  [ok] system-architecture.svg 缺号声明（g02） ↔ gates/ 目录一致
+  [ok] system-architecture.svg 版本号 ↔ pyproject 一致（2.6.1）
+  [ok] system-architecture.svg D 范围 ↔ SPEC-204 一致（D1–D19）
+  [ok] system-architecture.svg 仓数 ↔ PORTFOLIO.md 一致（66）
+  [ok] SPEC-204 仓数 ↔ PORTFOLIO.md 一致（66）
+  [ok] system-architecture.svg 标题带修订日期
+  [ok] data-flow.svg 标题带修订日期
+  [ok] website 默认端口 9042 ↔ ports.yaml 登记一致（allin-website）
+RESULT: 架构资产对账全绿
+    [ok]
+==> /g/repos/allin/.venv/Scripts/python.exe tools/gate/check_tags.py
+[exempt] allin-governance-v1.0.0: 前缀 `allin-governance` 无版本清单可对账（不是已登记的发布包）
+[exempt] allin-governance-v1.0.2: 前缀 `allin-governance` 无版本清单可对账（不是已登记的发布包）
+[exempt] allin-governance-v1.0.3: 前缀 `allin-governance` 无版本清单可对账（不是已登记的发布包）
+[exempt] allin-v0.1.0: 前缀 `allin` 无版本清单可对账（不是已登记的发布包）
+[exempt] archive/keep-pre-rebase-1030-20261103: 2026-10-30 pre-rebase 存档 tag（2026-11-03 建），非发布 tag，保留不删
+[exempt] archive/keep-pre-rebase-20261029-20261103: 2026-10-29 pre-rebase 存档 tag（2026-11-03 建），非发布 tag，保留不删
+[exempt] archive/keep-pre-rebase-part-20261103: 2026-10-30 pre-rebase 分叉保全 tag（2026-11-03 建），非发布 tag，保留不删
+[exempt] archive/keep-reposcan-fix-20261028-20261103: 2026-10-28 reposcan 修复存档 tag（2026-11-03 建），非发布 tag，保留不删
+[exempt] archive/stash-2026-11-17-discipline-70: 2026-11-22 纪律 70 stash 存档 tag，非发布 tag，保留不删
+[exempt] nothing: 2026-08-27 把 misc 分支转成 tag 的历史产物，非发布 tag，保留不删
+[exempt] platform-v1.0.0: 打于 2026-10-26（早于 2026-11-01）—— 并仓前的独立仓历史 tag，其 commit 86194d15 未并入 master，属历史遗留不阻断
+[exempt] release-v1.0.17: 历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated
+[exempt] release-v1.0.18: 历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated
+[exempt] release-v1.0.19: 历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated
+[exempt] release-v1.0.20: 历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated
+[exempt] release-v1.0.21: 历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated
+[exempt] release-v1.0.22: 历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated
+[exempt] release-v1.0.23: 历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated
+[exempt] release-v1.0.24: 历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated
+[exempt] release-v1.0.25: 历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated
+[exempt] release-v1.0.26: 历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated
+[exempt] release-v1.0.27: 历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated
+[exempt] release-v1.0.28: 历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated
+[exempt] release-v1.0.29: 历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated
+[exempt] release-v1.0.30: 历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated
+[exempt] release-v1.0.4: 历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated
+[exempt] release-v1.0.5: 历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated
+[exempt] release-v1.0.6: 历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated
+[exempt] release-v1.0.7: 历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated
+[exempt] release-v1.0.8: 历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated
+[exempt] release-v1.0.9: 历史轻量发布 tag，已推送；按 SPEC-004 铁律 70 保留不删，后续发布改用 annotated
+[exempt] repocheck-v1.0.0: 打于 2026-10-26（早于 2026-11-01）—— 并仓前的独立仓历史 tag，其 commit 5c2f81ec 未并入 master，属历史遗留不阻断
+[exempt] repocheck-v2.0.0: 打于 2026-10-26（早于 2026-11-01）—— 并仓前的独立仓历史 tag，其 commit 4aa263cb 未并入 master，属历史遗留不阻断
+[ok] release-v1.0.0: 产品版本 1.0.0 → BOM 在位（SPEC-007）
+[ok] release-v1.0.1: 产品版本 1.0.1 → BOM 在位（SPEC-007）
+[ok] release-v1.0.10: 产品版本 1.0.10 → BOM 在位（SPEC-007）
+[ok] release-v1.0.11: 产品版本 1.0.11 → BOM 在位（SPEC-007）
+[ok] release-v1.0.12: 产品版本 1.0.12 → BOM 在位（SPEC-007）
+[ok] release-v1.0.13: 产品版本 1.0.13 → BOM 在位（SPEC-007）
+[ok] release-v1.0.14: 产品版本 1.0.14 → BOM 在位（SPEC-007）
+[ok] release-v1.0.15: 产品版本 1.0.15 → BOM 在位（SPEC-007）
+[ok] release-v1.0.16: 产品版本 1.0.16 → BOM 在位（SPEC-007）
+[ok] release-v1.0.2: 产品版本 1.0.2 → BOM 在位（SPEC-007）
+[ok] release-v1.0.3: 产品版本 1.0.3 → BOM 在位（SPEC-007）
+[ok] release-v1.0.31: 产品版本 1.0.31 → BOM 在位（SPEC-007）
+[ok] release-v1.0.32: 产品版本 1.0.32 → BOM 在位（SPEC-007）
+[ok] release-v1.0.33: 产品版本 1.0.33 → BOM 在位（SPEC-007）
+tag-check: ok=14 fail=0 skip=0 exempt=33
+    [ok]
+    [note] tag-check 走离线判据；远端不可变性比对请用 ALLIN_TAGS_REMOTE=1
+==> /g/repos/allin/.venv/Scripts/python.exe tools/deploy/monthly_audit.py --selfcheck
+== monthly_audit 自测（夹具，不写真实留痕）==
+  [PASS] 干净夹具判 ok
+  [PASS] 分层求和 / 合计 / 对账式解析正确
+  [PASS] 决策表断号被拦
+  [PASS] 合计与决策表行数不符被拦
+  [PASS] 对账式算术不自洽被拦
+  [PASS] 发布区偏差默认只观测、不阻断
+  [PASS] --strict-publish-area 能把偏差升级为阻断
+  [PASS] 空留痕不触发 skip
+  [PASS] 同月 ok 触发 skip
+  [PASS] 同月 failed 不阻断复验
+  [PASS] 上月 ok 不误 skip 本月
+  [PASS] 坏行不污染整份留痕
+  RESULT: 12/12 通过
+    [ok]
+==> powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/deploy/test_restore_drill.ps1
+[ok] Դ�����в��ʼо������£�4/4 ������ų�����ǰ�������
+[2026-12-10 22:00:14] ��ʼ���ݣ�repo=C:\Users\psw\AppData\Local\Temp\allin-restore-drill-20261210220012-33420\repo backup=C:\Users\psw\AppData\Local\Temp\allin-restore-drill-20261210220012-33420\Backup
+[2026-12-10 22:00:14] skipped (site.db �����ڣ��޿�� checkpoint)
+[2026-12-10 22:00:14] robocopy ��ɣ�platform-data �˳��� 1 �� website-data �˳��� 1��>=8 Ϊʧ�ܣ�
+[2026-12-10 22:00:14] manifest д����ɣ�3 ���ļ���status=ok��checkpoint=skipped (site.db �����ڣ��޿�� checkpoint)
+[2026-12-10 22:00:14] ���ݳɹ���C:\Users\psw\AppData\Local\Temp\allin-restore-drill-20261210220012-33420\Backup\2026-12-10��3 �ļ���manifest status=ok��
+[ok] �������
+[ok] ���ݲ��ų���keys / seed-accounts.json / *.pem / .env / credentials.json �Ⱦ�δ�����ݰ�
+[2026-12-10 22:00:16] �ָ�Դ��C:\Users\psw\AppData\Local\Temp\allin-restore-drill-20261210220012-33420\Backup\2026-12-10��status=ok fileCount=3��
+[2026-12-10 22:00:16] sha256 У��ͨ����3 ���ļ�
+[2026-12-10 22:00:17] ��ԭ��ɣ�platform-data �˳��� 3 �� website-data �˳��� 3��>=8 Ϊʧ�ܣ�
+[2026-12-10 22:00:17] ��ԭ�󸴺�ͨ����3 ���ļ�Ŀ��� sha256 �� manifest һ��
+[2026-12-10 22:00:17] �ָ��ɹ���C:\Users\psw\AppData\Local\Temp\allin-restore-drill-20261210220012-33420\Backup\2026-12-10 �� C:\Users\psw\AppData\Local\Temp\allin-restore-drill-20261210220012-33420\repo
+[ok] �ָ����
+[ok] һ�£�C:\Users\psw\AppData\Local\Temp\allin-restore-drill-20261210220012-33420\repo\platform\data\a.txt
+[ok] һ�£�C:\Users\psw\AppData\Local\Temp\allin-restore-drill-20261210220012-33420\repo\platform\data\b.txt
+[ok] һ�£�C:\Users\psw\AppData\Local\Temp\allin-restore-drill-20261210220012-33420\repo\website\data\w.txt
+[ok] ��Կͨ��������platform/data/keys/secret.key ���ִ۸�ֵ��restore δɾδ����
+[ok] ��Կͨ��������website/data/keys/secret.key ���ִ۸�ֵ��restore δɾδ����
+[ok] ��Կͨ��������website/data/seed-accounts.json ���ִ۸�ֵ��restore δɾδ����
+[ok] ���в���ͨ��������platform/data/server.pem ���ִ۸�ֵ��restore δɾδ����
+[ok] ���в���ͨ��������platform/data/.env ���ִ۸�ֵ��restore δɾδ����
+[ok] ���в���ͨ��������website/data/credentials.json ���ִ۸�ֵ��restore δɾδ����
+[ok] ���в���ͨ��������platform/data/seed-accounts.json ���ִ۸�ֵ��restore δɾδ����
+[PASS] ���ݻָ�����ͨ�������ݻ�ԭ�����ݻ��ߣ�����Կͨ�����������в���ͨ����������Կ���� 3/3 ����в��ʶ��� 4/4 ��ͨ���������ų� + �ָ���ɾ�����ǣ�
+    [ok]
+==> pwsh -NoProfile -ExecutionPolicy Bypass -File tools/gate/scan_hardcoded.ps1 -Quiet
+Ŀ�� 1 �� / �����ļ� 2215 �� / ����·������ 1406 �� / �������� 0 �� / ������� 0 / ��ʱ 2.0s
+    [ok]
+----------------------------------------
+ALLIN_GATE_SUMMARY status=failed fail=3 skips=0 not_applicable=0
+门禁未全绿，失败项：
+  - npm run check:governance:selfcheck
+  - /g/repos/allin/.venv/Scripts/python.exe tools/gate/check_blind_gates.py --root /g/repos/allin --two-halves
+  - /g/repos/allin/.venv/Scripts/python.exe -m allin_governance._facts.build_machine_index --check
