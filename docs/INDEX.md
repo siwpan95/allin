@@ -155,7 +155,7 @@
 | FACT-76 | [产品版本-1.0.31.yml](事实源/产品版本-1.0.31.yml) | 2026-12-08 | **四仓整体打包第三十二个 BOM**（产品版本 1.0.31）：组件版本 allin 0.1.0 / agent 1.3.2 / govrule 2.2.2 / allin-governance 2.6.0；三 pip 组件 wheel 与 wheel_sha256 齐备；现场生成于 14:26；机器生成、只增不改 | [`SPEC-007`](规范/SPEC-007-四仓产品版本与BOM契约.md) · `tools/gate/product_version.py` |
 | FACT-77 | [产品版本-1.0.32.yml](事实源/产品版本-1.0.32.yml) | 2026-12-09 | **四仓整体打包第三十三个 BOM**（产品版本 1.0.32）：组件版本 allin 0.1.0 / agent 1.4.0 / govrule 2.2.2 / allin-governance 2.6.0；**首次带上 tag 的组件**：agent（`v1.4.0`）；三 pip 组件 wheel 与 wheel_sha256 齐备；现场生成于 11:32；机器生成、只增不改 | [`SPEC-007`](规范/SPEC-007-四仓产品版本与BOM契约.md) · `tools/gate/product_version.py` |
 | FACT-78 | [产品版本-1.0.33.yml](事实源/产品版本-1.0.33.yml) | 2026-12-09 | **四仓整体打包第三十四个 BOM**（产品版本 1.0.33）：组件版本 allin 0.1.0 / agent 1.4.1 / govrule 2.2.3 / allin-governance 2.6.1；**2 组件首次同时带 tag**；三 pip 组件 wheel 与 wheel_sha256 齐备；现场生成于 12:27；机器生成、只增不改 | [`SPEC-007`](规范/SPEC-007-四仓产品版本与BOM契约.md) · `tools/gate/product_version.py` |
-| FACT-79 | [tnt 判据锚 tnt-policy-anchor.json](事实源/tnt-policy-anchor.json) | 2026-12-11 | **跨仓 PAP 信任锚**：tnt-lang 的判据目录摘要 + 批准链头 + Ed25519 公钥表，带签名；由 tnt `scripts/policy_audit.py --publish-anchor` 生成，改判据后需重新发布 | `tnt-lang` ADR-012、`tools/gate/product_version.py`（absorbed 组件） |
+| FACT-79 | [tnt 判据锚 tnt-policy-anchor.json](事实源/tnt-policy-anchor.json) | 2026-12-11 | **跨仓 PAP 信任锚**：tnt-lang 的判据目录摘要 + 批准链头 + Ed25519 公钥表，带签名；由 tnt-lang 仓的 `policy_audit.py --publish-anchor` 生成，改判据后需重新发布 | `tnt-lang` ADR-012、`tools/gate/product_version.py`（absorbed 组件） |
 
 ## 四、记录（`记录/`，99 份，**只增不改，不作为约束**）
 
