@@ -4,7 +4,7 @@
 > **怎么用**：想找东西先在这里搜；**不要**靠翻目录。找"规矩"看 `规范/`，找"现在的值"看 `事实源/`，找"当时怎么发生的"看 `记录/`。
 > **谁保证它不过期**：`python tools/gate/docs_index.py`（判据 D1–D19）——文件没登记、登记没文件、规范缺头部、规范名带日期、分类错位、ASCII 别名缺失、交接卷断号、计划闭环、事实源留痕、**本行自述份数与实际不符**，任一条都报红。
 > **分类判据与命名规则**：见 [`规范/SPEC-005-文档枢纽契约.md`](规范/SPEC-005-文档枢纽契约.md)。
-> **时点** 2026-12-07 ｜ **覆盖** 根 4 + 规范 22 + 事实源 86 + 记录 99 = **211 份**（不含 `历史/` 历史树 232 篇；ASCII 别名 `md/`）
+> **时点** 2026-12-07 ｜ **覆盖** 根 4 + 规范 22 + 事实源 86 + 记录 100 = **212 份**（不含 `历史/` 历史树 232 篇；ASCII 别名 `md/`）
 > ⚠ **本行份数由门禁 D8 逐次核对**：改完文档忘了改这里的数字会直接报红（2026-09-28 曾出现「头部写 51 / 实际 49」）。
 
 | 类别 | 目录 | ASCII 别名 | 是什么 | 可变性 |
@@ -156,7 +156,7 @@
 | FACT-78 | [产品版本-1.0.33.yml](事实源/产品版本-1.0.33.yml) | 2026-12-09 | **四仓整体打包第三十四个 BOM**（产品版本 1.0.33）：组件版本 allin 0.1.0 / agent 1.4.1 / govrule 2.2.3 / allin-governance 2.6.1；**2 组件首次同时带 tag**；三 pip 组件 wheel 与 wheel_sha256 齐备；现场生成于 12:27；机器生成、只增不改 | [`SPEC-007`](规范/SPEC-007-四仓产品版本与BOM契约.md) · `tools/gate/product_version.py` |
 | FACT-79 | [tnt 判据锚 tnt-policy-anchor.json](事实源/tnt-policy-anchor.json) | 2026-12-11 | **跨仓 PAP 信任锚**：tnt-lang 的判据目录摘要 + 批准链头 + Ed25519 公钥表，带签名；由 tnt `scripts/policy_audit.py --publish-anchor` 生成，改判据后需重新发布 | `tnt-lang` ADR-012、`tools/gate/product_version.py`（absorbed 组件） |
 
-## 四、记录（`记录/`，99 份，**只增不改，不作为约束**）
+## 四、记录（`记录/`，100 份，**只增不改，不作为约束**）
 
 ### 4.1 交接（逐轮事实流水，按月分卷）
 
@@ -210,6 +210,7 @@
 | REC-AU-32 | [allin 现状分析与愿景评估（2026-11-21）](记录/审计/附属/allin现状分析与愿景评估_2026-11-21.html) | 2026-11-21 | **只读勘察**（未改任何被勘察文件）：门禁本地全绿 `status=clean fail=0`，但 GitHub Actions `governance-gates` 自 2026-11-09 起连续 24 笔全红，回归起点定位到提交 `559eb31`（registry `category` v1→v2 后 `gameplay` 标签未同步，撞 `registry.js` 判据）；**门禁盲区**实证：`platform/scripts/check.mjs` 不在 `run_all_gates.sh` 默认跑批内，`g17` 只判 id/生命周期不调 `validateEntry` ⇒ 「20 道全绿但 CI 红」；仓数口径三处漂移（远端 API 实测 **141** / 事实源 138 / PORTFOLIO 139），`g20` 的 COUNT 判据只数本机绝对路径故无人拦；外部证据为零（GitHub 9 个 open 全是 Dependabot，star/fork/人工 issue 均 0）；近 90 天 543 笔提交全为单人，近 30 天改动面 docs 833 / platform 516 / tools 465、**无一笔面向外部采用者** —— 实证支持 2026-10-31《方向修正》的停手令判断。⚠ 报告的战略建议已被随后的「服务对象＝`repos`」定调取代，详见 [REC-TO-15](记录/专题/发布区治理闭环落地_2026-11-21.md)；**本件保留为勘察时点的原始证据** |
 | REC-AU-33 | [上线前全检报告（2026-11-24）](记录/审计/上线前全检_2026-11-24.md) | 2026-11-24 | 覆盖代码审查 / 安全审计 / QA / 架构与工程实践四面的上线前全检（基线 `2d5c1a9f`）：**2 个 P0**（PyPI 1.0.0 sdist 装不上；主分支 pytest 因版本护栏恒红 ⇒ 1.0.0 是在红灯下发布的）+ **2 个 P1**（platform 两条用例钉死已删注册条目 73/75；发版链路无可执行前置校验）+ 3 个 P2 + 3 个观察；各项按优先级处置，回归矩阵逐项贴真实数字；明确登记「CI 仍拦不住下一只坏 sdist」等残留风险，不把未测写成通过 |
 | REC-AU-34 | [gitee 本地核对报告（2026-12-08）](记录/审计/gitee本地核对报告_2026-12-08.md) | 2026-12-08 | 71 仓逐仓 `ls-remote` 核对（不采信 `origin/*` 缓存）：对齐前 IN_SYNC 62 / BEHIND 8 / AHEAD 1，8 仓 `--ff-only` 后 0 BEHIND；补做分支级核对抓出 `players-unified` 4 个 `archive/*` 分支落后（主分支同步≠全部同步）；**仓数口径纠正 73→72**——带 token 的 73 含 `siwpan_enterprise/sample_repository`（企业版示例仓，非本体系资产），匿名 `/users/siwpan98/repos` 为 72 且 private 0；`weor` 经 bundle 恢复后本地 72 = 远端 72；另确证 `siwpan` 是组织不是用户（`build_portfolio.py` 默认 owner 必 404）、`guji_puller` 旧仓名两 remote 已改规范名 |
+| REC-AU-35 | [事实层字节承诺 A/B 覆盖矩阵（spike）](记录/审计/AB-事实层-spike_2026-12-11.md) | 2026-12-11 | 新增字节承诺层 `tools/fact_tokens.py`（`docs/事实源` 的 `path#sha256`，排除 `机器/`）并用**覆盖矩阵**（不是「判决一致率」）证明与语义判据互补：5 格 = `both-red` 2 / `semantic-only` 1 / `bytes-only` 1 / `both-green` 1（clean），盲区 0；**新增层的净贡献只有一格** —— 「字节变了、结构/引用/计数全没变」这类改动对 D1–D19 是空气；反向一格证明「改完正文顺手重跑生成器」时字节层会静默，语义层仍红，故两层必须并跑、不能互相替代 |
 
 ### 4.3 计划 · 事故 · 专题
 
@@ -422,3 +423,5 @@
 * 最后更新：2026-12-01（登记 REC-TO-18：四仓整体打包项目书（只出计划不实施）；记录 96→97、总 157→158。同日三项实测为本项目书提供判据底座：agent check 四仓+契约全 pass（blocking 0）、wiring 0 fail、capabilities 61/61、快照跟版 init --force 实证——见交接卷 §255/§256。验收：`docs_index.py` blocking=0 见本笔提交。）*
 | [`事实源/机器/SIWPAN/月账/2026-11.md.tntm`](事实源/机器/SIWPAN/月账/2026-11.md.tntm) | SIWPAN 本机月账密文（2026-11） | 机器绑定 AES-256-GCM；明文不在库，MID 以 mid_commit 承诺登记。 |
 | [`事实源/机器/SIWPAN/月账/2026-12.md.tntm`](事实源/机器/SIWPAN/月账/2026-12.md.tntm) | SIWPAN 本机月账密文（2026-12） | 机器绑定 AES-256-GCM；明文不在库，MID 以 mid_commit 承诺登记。 |
+
+* 最后更新：2026-12-11（登记 REC-AU-35：事实层字节承诺 spike —— 新增 `tools/fact_tokens.py`（`docs/事实源` 的 `path#sha256`，排除 `机器/`）与 `tools/ab_facts.py`（5 格覆盖矩阵）；记录 99→100、总 211→212。矩阵结论：新增层净贡献只有一格（字节变了而结构/引用/计数不变），反向一格（改正文后重跑生成器）字节层静默、语义层仍红 ⇒ 两层并跑、不互替。验收：`fact_tokens --check` / `--selfcheck` 全绿、`ab_facts` 盲区 0、`docs_index.py` blocking=0（均实测）。）

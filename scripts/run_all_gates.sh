@@ -495,6 +495,15 @@ run "$PY" tools/gate/docs_index.py --selfcheck
 #   前者卡死漂移，后者证明「篡改一个数字必红、改回必绿、自述行被删也红」（防空集合全过）。
 run "$PY" tools/sync_counts.py --check
 run "$PY" tools/sync_counts.py --selfcheck
+# 事实层字节承诺（Stage 1，2026-12-11）：`docs/事实源`（排除 `机器/`）的 `path#sha256` 清单 +
+#   `verify/fact-tokens.tnt`（tnt 侧真读字节复核）。上一段管**语义派生事实**（份数/仓数），
+#   这一段管**另一类故障**：文件改了、语义没变 —— D1–D19 全部看结构/引用/计数，没有一条判字节，
+#   这类改动对它们是空气。两层互补的**逐格证据**见 `docs/记录/审计/AB-事实层-spike_2026-12-11.md`
+#   （`tools/ab_facts.py` 生成的 5 格覆盖矩阵：both-red 2 / semantic-only 1 / bytes-only 1 / clean 1）。
+#   只接**全量层**（本脚本）不进 pre-commit：它要读 51 个文件、还要跑一次夹具自证，
+#   属 SPEC-207 §2.1 的「慢判据」，塞进 pre-commit 会把人逼成 --no-verify。
+run "$PY" tools/fact_tokens.py --check
+run "$PY" tools/fact_tokens.py --selfcheck
 # SPEC-007 产品版本 BOM（2026-11-30）：两条同源——① 实测四仓 BOM 的 commit/版本
 #   与现场一致；② --selfcheck 证明空 BOM / 伪造 commit 仍会判红（护栏自身不失效）。
 #   整体打包要一个产品版本做回滚锚点，BOM 一旦过期就等于没有定位点。

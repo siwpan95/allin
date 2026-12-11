@@ -41,6 +41,7 @@ layers:
     # 全量、不可绕过
     - "run_all_gates.sh"
     - "tools/gate/check_hook_layers.py"   # 经全量入口间接跑（pre-commit 不直接引用它）
+    - "tools/fact_tokens.py"   # 事实层字节承诺（--check + --selfcheck），只跑全量层（2026-12-11）
 
 # 明确说明（不参与校验，供人读）：
 #   - `npm run check`（= scripts/run_all_gates.sh）是**全量**，含 g00–g20 全部 20 道，
