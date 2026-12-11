@@ -70,5 +70,5 @@ pwsh -File tools/gate/make_doc_aliases.ps1 -Check          # ASCII 别名
 
 *最后更新：2026-10-08（规则→门禁总表的 DSH 条数按实测订正 **15 → 18**；原 2026-09-28 文档枢纽大修同日：四分类 + 总目录 + 规范编号化 + 拆分 `MEMORY.md` 与 `会话交接` + 索引门禁）。*
 
-*最后更新：2026-12-12（**第五类「报告」**）：`报告/` 与 `报告/`↔`reports/` 别名并入分类表与导航表；判据侧同步 `docs_index.py`（`ALIASES`、五段 `COUNT_LINE`、`check_d8` 的 `报告` 桶）、`sync_counts.py`（五段覆盖值 + 报告节标题）、`make_doc_aliases.ps1`（建 `docs/reports` junction）、`.gitignore`（别名不入库）。判据详情见 [`INDEX.md`](INDEX.md) 的「五、报告」节。*
+*最后更新：2026-12-11（**第五类「报告」**）：`报告/` 与 `报告/`↔`reports/` 别名并入分类表与导航表；判据侧同步 `docs_index.py`（`ALIASES`、五段 `COUNT_LINE`、`check_d8` 的 `报告` 桶）、`sync_counts.py`（五段覆盖值 + 报告节标题）、`make_doc_aliases.ps1`（建 `docs/reports` junction）、`.gitignore`（别名不入库）。判据详情见 [`INDEX.md`](INDEX.md) 的「五、报告」节。*
 

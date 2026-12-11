@@ -445,6 +445,31 @@ def _write_text(path: str, text: str) -> None:
         fh.write(text)
 
 
+def _write_if_changed(path: str, data: bytes) -> bool:
+    """只在**字节真的不同**时才落盘；返回「有没有写」。
+
+    幂等的可观测判据是「产物没变」：连跑两遍后 `git status --porcelain` 为空、mtime 不动。
+    用「先读旧字节再比」而不是「无条件重写」，把「内容相同」与「文件被碰过」解耦 ——
+    后者会让 mtime 抖动，于是「这次运行到底改了什么」失去答案，增量同步 / 编辑器
+    watcher / `make` 也会被无意义的 mtime 唤起。
+
+    比较口径是**原始字节**：BOM、CRLF、结尾空行、缺末尾换行，任一处差异都算不同
+    （生成物必须逐字节可复现；走文本比较会被解码/换行处理悄悄抹平这类差异）。
+    读不动（不存在 / 无权限）⇒ 直接写：写失败该响亮，不该被吞成「没变化」。
+    """
+    try:
+        if _read_bytes(path) == data:
+            return False
+    except OSError:
+        pass
+    parent = os.path.dirname(path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    with io.open(path, "wb") as fh:
+        fh.write(data)
+    return True
+
+
 def _append_line(path: str, line: str) -> None:
     """只增追加一行（LF 结尾）。日志是 append-only，绝不重写。"""
     parent = os.path.dirname(path)
@@ -850,7 +875,9 @@ def write_all(root: str, by: str = "", reason: str = "") -> WriteOutcome:
        `--reason` → `TNT_REASON` → `DEFAULT_REASON`（显式参数优先，见模块 docstring）；
     3. 有变化而身份仍是 `unknown` ⇒ UsageError（exit 2），**一个文件都不写**
        （「先写后报错」会留下一个没人记账的新清单，正是要堵的路）；
-    4. 只在内容真的不同时才写盘（幂等运行不碰 mtime）；
+    4. 只在**字节真的不同**时才写盘（write-if-changed）：无变化的一次运行连 mtime
+       都不碰 —— 幂等的判据是「跑两遍之后 `git status` 空且 mtime 不变」，不是
+       「看起来内容一样」（见 `_write_if_changed`）；
     5. 有变化 ⇒ 追加一条日志；无变化但身份已知且当前清单还没有对应条目
        ⇒ 追加一条**基线**条目（全空差异），首次建立留痕用，不产生噪音。
     """
@@ -891,12 +918,10 @@ def write_all(root: str, by: str = "", reason: str = "") -> WriteOutcome:
 
     written = 0
     jsonl_path = _path(root, JSONL_REL)
-    if not os.path.isfile(jsonl_path) or _read_text(jsonl_path) != jsonl_text:
-        _write_text(jsonl_path, jsonl_text)
+    if _write_if_changed(jsonl_path, manifest_bytes):
         written += 1
     tnt_path = _path(root, TNT_REL)
-    if not os.path.isfile(tnt_path) or _read_text(tnt_path) != tnt_text:
-        _write_text(tnt_path, tnt_text)
+    if _write_if_changed(tnt_path, tnt_text.encode("utf-8")):
         written += 1
 
     logged = False
@@ -1122,6 +1147,19 @@ def _log_line_count(root: str) -> int:
     return len(load_log(root)[0])
 
 
+def _snapshot(root: str, rels: list[str]) -> dict[str, tuple[int, bytes]]:
+    """产物快照 `{rel: (mtime_ns, 字节)}`。
+
+    幂等判据必须能看见「文件被碰过、内容没变」这一档：只比字节的话，无条件重写同一份
+    内容也会「通过」，而那正是要让 mtime 抖动、把增量动作全唤起来的那个 bug。
+    """
+    shot: dict[str, tuple[int, bytes]] = {}
+    for rel in rels:
+        path = _path(root, rel)
+        shot[rel] = (os.stat(path).st_mtime_ns, _read_bytes(path))
+    return shot
+
+
 def _log_lines_text(root: str) -> list[str]:
     return load_log(root)[1]
 
@@ -1335,6 +1373,29 @@ def selfcheck() -> int:
         ok = rc == EXIT_OK and after == before and same
         return ok, "rc=%d log %d→%d jsonl未变=%s" % (rc, before, after, same)
 
+    # ---- 默认 --write 里两次运行必须**不落盘**（write-if-changed）----------------
+    def case_write_if_changed_idempotent(base: str):
+        """连跑两次无变化的 `--write`：两份产物的 (mtime_ns, 字节) **完全不变**，日志不增行。
+
+        这是「幂等」的可观测判据本身（`git status --porcelain` 空 + mtime 不动）。
+        只判「日志没多一行」不够：无条件重写同样的字节照样会让 mtime 抖动，
+        增量同步 / 编辑器 watcher / `make` 会被无意义地唤起。
+        同时断言两次都自报 `wrote 0 file(s)` —— 让「没写」是**自己说的**，不是从 mtime 反推的。
+        """
+        targets = [JSONL_REL, TNT_REL]
+        before = _snapshot(base, targets)
+        log_before = _log_line_count(base)
+        rc1, out1 = _cli(base, "--write")
+        mid = _snapshot(base, targets)
+        rc2, out2 = _cli(base, "--write")
+        after = _snapshot(base, targets)
+        log_after = _log_line_count(base)
+        stable = before == mid == after
+        zero = "wrote 0 file(s)" in out1 and "wrote 0 file(s)" in out2
+        ok = rc1 == EXIT_OK and rc2 == EXIT_OK and stable and zero and log_after == log_before
+        return ok, "rc=%d/%d mtime+字节不变=%s 自报wrote0=%s log %d→%d" \
+            % (rc1, rc2, stable, zero, log_before, log_after)
+
     # ---- 覆盖面 + 自动记账（2026-12-12）：六例 -----------------------------------
     def _byte_changed_at(base: str, rel: str):
         """把 rel 的第 0 个字节换成 `Z`（大小不变的「改了一处」形态），再判是否点名。"""
@@ -1410,6 +1471,7 @@ def selfcheck() -> int:
     run_case("log-entry-by-tampered", case_log_entry_by_tampered)
     run_case("log-entry-sha-tampered", case_log_entry_sha_tampered)
     run_case("write-no-change-no-args", case_write_no_change_no_args)
+    run_case("write-if-changed-idempotent", case_write_if_changed_idempotent)
     run_case("rule-tree-covered", case_rule_tree_covered)
     run_case("record-tree-covered", case_record_tree_covered)
     run_case("out-of-scope-untouched", case_out_of_scope_untouched)

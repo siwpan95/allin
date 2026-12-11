@@ -24,7 +24,7 @@
 ## 两层是什么
 
 - **old（被替代/参照实现）**：`tools/gate/docs_index.py` —— D1 登记 / D8 自述份数 /
-  D9 章节锚点 …… D1–D19 全是**语义**判据：结构、引用、计数，从不判「字节」。
+  D9 章节锚点 …… D1–D18（D19 已退役）全是**语义**判据：结构、引用、计数，从不判「字节」。
 - **new**：`tools/fact_tokens.py --check`（字节，`path#sha256`）+ `tools/sync_counts.py
   --check`（计数）。两者**任一红即 new 红** —— 因为 Stage 1 的交付面就是「字节 + 计数」
   这一层，把它拆开算会让矩阵出现一个不存在的「中间层」。
@@ -545,7 +545,7 @@ SCENARIOS: tuple[Scenario, ...] = (
              _m_new_doc),
     Scenario("one-byte", "改一份已登记文档的一个字节", "同大小改一字节", BYTES_ONLY,
              "不重生成（典型形态：手改正文，没跑生成器）",
-             "语义层全绿 —— D1–D19 判结构/引用/计数，没有一条判字节；字节层「字节变」红。"
+             "语义层全绿 —— D1–D18（D19 已退役）判结构/引用/计数，没有一条判字节；字节层「字节变」红。"
              "**这一格就是新增层的净贡献。**",
              _m_byte),
     Scenario("index-count", "改 INDEX 一个计数", "自述份数 +3", BOTH_RED,
@@ -624,7 +624,7 @@ def render_report(cells: list[Cell], fx_meta: Fixture, source_root: str) -> str:
 
     out: list[str] = [APOLOGY]
     out.append("## 0. 一句话\n")
-    out.append("语义层（`docs_index.py`，D1–D19）判「结构 / 引用 / 计数」；"
+    out.append("语义层（`docs_index.py`，D1–D18）判「结构 / 引用 / 计数」；"
                "字节层（`fact_tokens.py`）判「这份字节还是不是当初承诺的那份」。")
     out.append("矩阵 5 格：`both-red` %d · `semantic-only` %d · `bytes-only` %d · `both-green` %d。"
                % (tally[BOTH_RED], tally[SEMANTIC_ONLY], tally[BYTES_ONLY], tally[BOTH_GREEN]))
@@ -705,7 +705,7 @@ def render_report(cells: list[Cell], fx_meta: Fixture, source_root: str) -> str:
     out.append("## 4. 覆盖了什么 / 没覆盖什么\n")
     out.append("### 4.1 新增层（字节）独有的覆盖\n")
     out.append("只有 `%s` 这一格：**文件字节变了、但结构/引用/计数全都没变**。"
-               "这类改动对 D1–D19 是空气 —— 判据看的是「有没有登记、链接指哪、数字对不对」，"
+               "这类改动对 D1–D18（D19 已退役）是空气 —— 判据看的是「有没有登记、链接指哪、数字对不对」，"
                "不看「这一行的内容是不是当初那一行」。" % BYTES_ONLY)
     out.append("")
     out.append("真实形态举例（本格用的就是第一种）：YAML 值里翻错一个字母、正文里一个数字被"

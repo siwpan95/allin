@@ -1,7 +1,7 @@
 # SPEC-204 · allin 系统架构
 
 > **编号** SPEC-204 ｜ **效力** 准则 ｜ **状态** 生效
-> **生效** 2026-11-04 ｜ **最后修订** 2026-11-30 ｜ **适用面** allin 仓全部子系统的结构与边界（含 `facts/` 数据面与 NetBox / Dolt / GraphRAG 派生层）
+> **生效** 2026-11-04 ｜ **最后修订** 2026-12-11 ｜ **适用面** allin 仓全部子系统的结构与边界（含 `facts/` 数据面与 NetBox / Dolt / GraphRAG 派生层）
 > **承载体** `architecture/system-architecture.svg` · `architecture/data-flow.svg`（图源）+ `architecture/adr/`（现行决策）
 > **引用格式** SPEC-204 §1（总览）· §2（分层模块）· §4（安全边界）
 
@@ -17,7 +17,7 @@
 `allin` 是 60 个 Gitee 仓（PORTFOLIO.md 2026-12-11 刷新口径；agent / govrule / allin-governance / allin-PKM / cordis-py 已并入 tnt-lang/absorbed，不再单列；SOP 于 2026-12-10 转私有后不计公开清单；冻结子项已归档进 4 个合集仓，dse-core 已并入 novel-generator）的 **「制度 + 文档枢纽 + 执行器 + 数据面」四位一体** 治理仓：
 
 - **制度**在 `docs/规范/`（铁律、协作流程、治理准则、文档契约、本机边界、platform 契约、事故响应）。
-- **文档枢纽**在 `docs/`（`INDEX.md` 总目录 + 规范/事实源/记录/历史 四分类）。
+- **文档枢纽**在 `docs/`（`INDEX.md` 总目录 + 规范/事实源/记录/报告/历史 五分类）。
 - **执行器**有两条执行面（互不耦合）：Python/Cordis 内核 CLI（`kernel/` + `allin_cli.py`）与
   Node 集成平台（`platform/` 门户）；外加 `tools/gate/` 治理门禁作「监工」。
   **`console/`（2026-11-22 起）是 platform 的可视客户端**，不是第三条执行面（见 §2.3.1）。
@@ -53,7 +53,7 @@
         └───────────────────┘         └──────────────────────────────────┘
                  │ subprocess                      │ 读写共享状态
             ┌───────────────────────────────────────────────────────┐
- 治理门禁   │  tools/gate: g00–g23(23道,缺g02) · docs_index(D1–D19) │
+ 治理门禁   │  tools/gate: g00–g23(23道,缺g02) · docs_index(D1–D18) │
   (监工)    │  repocheck(30规则) · repo_hygiene(H1–H8)              │
             └───────────────────────────────────────────────────────┘
                  │ 校验对象 / 推送目标
@@ -177,7 +177,7 @@ UI 源码在 `cordis-browser/apps/allin-portal/`（`cordis://portal` 直供）�
   ⚠ **20 道聚合口径不变**：2026-11-09 起新增的 `facts`/`docs_index` 之外的独立对账门禁
   （`g21` 三方对账、`cli.py validate` / `facts_parity.py` / `relative_refs_gate.py` / `offline-check`）
   一律照 `g21` 模式以**独立脚本**接 `scripts/run_all_gates.sh`，不占 g00–g20 编号，也不改八处「20 道」自述。
-- **文档索引契约** `docs_index.py`：D1–D19（随 SPEC-005 演进；份数/登记/头部/别名/锚点/计数/计划闭环/事实源留痕…）。
+- **文档索引契约** `docs_index.py`：D1–D18（随 SPEC-005 演进；D19 已于 2026-12-07 随记忆卷解散退役，判据与自检用例一并移除；份数/登记/头部/别名/锚点/计数/计划闭环/事实源留痕…）。
 - **仓库体检** `allin-governance repocheck`（原 `repocheck/main.py`，2026-11-25 随公共核迁出本仓）：30 规则，0–10 健康分，text/json/csv/html 导出。
 - **仓库卫生** `repo_hygiene.py`：H1–H8 基线棘轮（`--all` 跑全量）。
 
@@ -352,7 +352,7 @@ facts/facts.json   ← 唯一写入权威（Git 文本，SPEC-005 §3.11）
   脚本在 `tools/deploy/`，注册由人执行。ADR-0010 冻结的是**首版 4 任务**，第 5 个为
   2026-11-07 增量（不回改冻结决策）：`ALLIN-monthly-audit` = ERP 调研 P2 的**备用路线**，
   把月度盘点从 WorkBuddy 会话侧定时自动化（换机即失效）改为**跨机可复制的仓内调度**：
-  `tools/deploy/monthly_audit.py` 复用 `verify_facts`(g20) / `docs_index`(D1–D19) /
+  `tools/deploy/monthly_audit.py` 复用 `verify_facts`(g20) / `docs_index`(D1–D18) /
   repocheck / 组合分级表内自洽（137 = 140 − 3），留痕
   `tools/gate/audit/monthly-audit-runs.jsonl`；纯标准库、零 npm / bash / WorkBuddy 依赖。
   触发器取「每周一」+ Python 侧月度幂等守卫（同月已有 `status=ok` 即 skip），
