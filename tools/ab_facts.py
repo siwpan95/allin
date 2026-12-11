@@ -31,8 +31,9 @@
 
 ## 夹具
 
-临时目录里复制真仓的 `docs/事实源/**`（**排除 `机器/`**，它会被同步覆盖），再手工造最小
-`INDEX.md` / `SPEC-204` / `SVG` / `PORTFOLIO.md` / `记录/交接` 夹具。三处刻意的设计：
+临时目录里复制真仓的 `docs/事实源/**`（**排除 `机器/`**，它会被同步覆盖），**连同**已提交的
+字节清单留痕日志 `facts/fact-tokens.log.jsonl` 一起复制，再手工造最小
+`INDEX.md` / `SPEC-204` / `SVG` / `PORTFOLIO.md` / `记录/交接` 夹具。四处刻意的设计：
 
 1. **仓数写 7**（真仓是 60）：任何一格只要偷偷读了真仓的数，会立刻红成夹具故障 —— 而不是
    悄悄给出一个看着合理的判决。
@@ -40,6 +41,12 @@
    反推的真仓根**，不传就变成「判真仓、夹具白造」—— 这正是矩阵类实验最容易出的假绿。
 3. **`tools/gate/ledger/docs_index_baseline.txt` 不放**：夹具没有基线台账，于是 old 层的每条
    阻断都算「新增」，不会被真仓的存量基线洗绿。
+4. **留痕日志必须一并复制**（2026-12-12 起）：`fact_tokens --check` 现在要求「末条日志的
+   `manifest_sha256` == 当前清单」。夹具缺这份日志，clean 格就会因为「日志缺失」误红 ——
+   那是夹具缺件，不是判据覆盖了什么。**不许**把这条检查降级成「日志不存在就跳过」：
+   跳过等于把洗白后门留在原地。所以这里复制，日志不存在就 exit 3（`_copy_manifest_log`）。
+   夹具自己的每次 `--write` 也必须带上 `--by/--reason`（`regenerate_manifest`），
+   与本仓真人重生成走同一条路径。
 
 ## 判据与退出码
 
@@ -86,6 +93,11 @@ MAX_FIXTURE_BASELINE = 8
 
 SRC_SCOPE_REL = "docs/事实源"
 EXCLUDE_DIR_NAMES = frozenset({"机器"})
+
+#: 已提交的字节清单留痕日志：夹具必须带上（见模块 docstring 第 4 点）。
+MANIFEST_LOG_REL = "facts/fact-tokens.log.jsonl"
+#: 夹具里重生成清单时的留痕身份：夹具的每次 `--write` 也走真人那条路径，不享特权。
+FIXTURE_BY = "ab-facts-fixture"
 
 #: 四类归档
 BOTH_RED = "both-red"
@@ -180,14 +192,37 @@ def _category(rel: str) -> str:
     return rel.split("/")[0] if "/" in rel else "根"
 
 
+def _copy_manifest_log(source_root: str, dest: str) -> str:
+    """把已提交的留痕日志复制进夹具；源头缺失 ⇒ exit 3（不跳过、不降级）。
+
+    **为什么必须复制**：`fact_tokens --check` 要求「末条日志的 manifest_sha256 == 当前清单」。
+    夹具不带这份日志，clean 格会因为「日志缺失」误红 —— 那是夹具缺件。反过来，如果为了
+    让夹具变绿就把这条检查改成「日志不存在就跳过」，等于把洗白后门原样留回去，所以这里
+    选择**缺件即报错**：夹具必须带着真仓的真实历史进入矩阵。
+    """
+    src = os.path.join(source_root, MANIFEST_LOG_REL.replace("/", os.sep))
+    if not os.path.isfile(src):
+        raise SystemExit(
+            "ENV ERROR: 缺 %s —— 夹具必须带上留痕日志（先跑 "
+            "python tools/fact_tokens.py --write --by <你> --reason <为什么> 建立基线）。"
+            "不许把「日志不存在」降级成跳过。" % MANIFEST_LOG_REL)
+    dst = os.path.join(dest, MANIFEST_LOG_REL.replace("/", os.sep))
+    parent = os.path.dirname(dst)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    shutil.copyfile(src, dst)
+    return dst
+
+
 def build_fixture(dest: str, source_root: str) -> Fixture:
-    """造夹具：复制真实事实源 + 手工最小 INDEX/SPEC-204/SVG/PORTFOLIO/记录。"""
+    """造夹具：复制真实事实源 + 留痕日志 + 手工最小 INDEX/SPEC-204/SVG/PORTFOLIO/记录。"""
     src_scope = os.path.join(source_root, SRC_SCOPE_REL.replace("/", os.sep))
     if not os.path.isdir(src_scope):
         raise SystemExit("ENV ERROR: 找不到 %s（夹具源头缺失）" % src_scope)
     docs = os.path.join(dest, "docs")
     os.makedirs(docs, exist_ok=True)
     shutil.copytree(src_scope, os.path.join(docs, "事实源"), ignore=_ignore_excluded)
+    _copy_manifest_log(source_root, dest)
 
     _write(os.path.join(dest, "PORTFOLIO.md"),
            "# 组合索引（夹具）\n\n"
@@ -321,8 +356,9 @@ def run_old(root: str) -> Verdict:
 
 def run_bytes(root: str) -> Verdict:
     rc, out = _run([sys.executable, FACT_TOKENS, "--check", "--root", root], root)
-    kinds = sorted({m.group(1) for m in re.finditer(r"FAIL \S+: (缺文件|多文件|字节变|大小变|生成物过期|生成物缺失)",
-                                                    out)})
+    kinds = sorted({m.group(1) for m in re.finditer(
+        r"FAIL \S+: (缺文件|多文件|字节变|大小变|生成物过期|生成物缺失|"
+        r"日志缺失|日志断链|日志非法|日志过期)", out)})
     return Verdict(rc=rc, codes=kinds, blocking=out.count("FAIL "),
                    note=next((ln.strip() for ln in out.splitlines() if ln.startswith("FAIL")), ""))
 
@@ -343,9 +379,15 @@ def run_counts(root: str) -> Verdict:
                    note=next((ln.strip() for ln in out.splitlines() if ln.startswith("FAIL")), ""))
 
 
-def regenerate_manifest(root: str) -> Verdict:
-    """把字节清单按当前磁盘重生成（模拟「顺手跑了生成器」）。"""
-    rc, out = _run([sys.executable, FACT_TOKENS, "--write", "--root", root], root)
+def regenerate_manifest(root: str, why: str = "夹具：按当前磁盘重生成清单") -> Verdict:
+    """把字节清单按当前磁盘重生成（模拟「顺手跑了生成器」）。
+
+    自 2026-12-12 起 `--write` 在**清单有变化**时必须带 `--by/--reason`：夹具里的每次重生成
+    也照此办（`FIXTURE_BY` + 逐次原因）。夹具不享特权 —— 若在夹具里用「无留痕的 --write」，
+    `bytes-only` 这些格的判决就不再等于真仓里那次动作的判决。
+    """
+    rc, out = _run([sys.executable, FACT_TOKENS, "--write", "--root", root,
+                    "--by", FIXTURE_BY, "--reason", why], root)
     return Verdict(rc=rc, note=out.strip().splitlines()[-1] if out.strip() else "")
 
 
@@ -437,7 +479,7 @@ def _m_crossref(fx: Fixture) -> str:
 
 SCENARIOS: tuple[Scenario, ...] = (
     Scenario("clean", "干净夹具", "无改动", BOTH_GREEN,
-             "按当前磁盘 --write（生成物新鲜）",
+             "按当前磁盘 --write（生成物新鲜，留痕日志随夹具复制进来）",
              "基线：两层都不该响。这一格不绿说明夹具坏了，矩阵没有意义。",
              _m_clean),
     Scenario("new-doc", "新增一份未登记文档", "多一个事实文件", BOTH_RED,
@@ -455,9 +497,12 @@ SCENARIOS: tuple[Scenario, ...] = (
              "这一格的红**不是**字节层的功劳，报告里分开记。",
              _m_index_count),
     Scenario("broken-crossref", "破坏一处交叉引用", "§9 指向不存在的章节", SEMANTIC_ONLY,
-             "**重生成**（先 --write，再判）—— 模拟「改完正文顺手跑了生成器」",
+             "**重生成**（先 --write --by/--reason，再判）—— 模拟「改完正文顺手跑了生成器」",
              "字节层被重生成蒙过去（绿）；语义层 D9 仍红。"
-             "把清单重生成是这类事故的真实前因：新字节被接受为承诺，语义仍然坏着。",
+             "把清单重生成是这类事故的真实前因：新字节被接受为承诺，语义仍然坏着。"
+             "2026-12-12 起这条路径不再免费：`--write` 有变化时必须留下 `--by/--reason`，"
+             "日志里会记下「谁、为什么、改了哪几条路径」。字节层仍然会绿（它本来就判不了语义），"
+             "但**洗白从静默动作变成了可追溯动作** —— 这一格的 class 不变，代价变了。",
              _m_crossref),
 )
 
@@ -489,10 +534,11 @@ def run_scenario(sc: Scenario, source_root: str, keep: str | None) -> tuple[Cell
         fx = build_fixture(dest, source_root)
         # 生成物先按**干净态**写一次：这就是「已提交的承诺」，后面的篡改才谈得上「漂移」。
         # 缺这一步，所有场景都会因为「清单不存在」而红 —— 那是环境红，不是字节红。
-        regenerate_manifest(fx.root)
+        # 夹具的重生成与真人同路：有变化必须带 --by/--reason，日志会跟着多一条。
+        regenerate_manifest(fx.root, "夹具干净态：按当前磁盘建立本轮基线清单")
         change = sc.mutate(fx)
         if sc.manifest_policy.startswith("**重生成**"):
-            regenerate_manifest(fx.root)
+            regenerate_manifest(fx.root, "夹具：模拟「改完正文顺手重跑生成器」（重生成即接受新字节）")
         old = run_old(fx.root)
         bytes_ = run_bytes(fx.root)
         counts = run_counts(fx.root)
@@ -558,6 +604,10 @@ def render_report(cells: list[Cell], fx_meta: Fixture, source_root: str) -> str:
     out.append("")
     out.append("- `--no-aliases`：夹具不伪造四个 ASCII 别名 junction（Windows 无符号链接权限），"
                "D6 记为 SKIP —— SKIP 不是通过，但它与本次要判的五类故障无关。")
+    out.append("- 留痕日志 `%s` 随夹具一起复制（缺件即 exit 3，不跳过）：`fact_tokens --check` 会核"
+               "「末条日志的 manifest_sha256 == 当前清单」，夹具不带它，clean 格会因为「日志缺失」误红。"
+               "夹具自己的每次 `--write` 也带 `--by`/`--reason` —— 夹具不享特权，否则这一格的判决"
+               "就不等于真仓里那次动作的判决。" % MANIFEST_LOG_REL)
     out.append("")
 
     out.append("## 2. 矩阵\n")
@@ -612,6 +662,13 @@ def render_report(cells: list[Cell], fx_meta: Fixture, source_root: str) -> str:
     out.append("- **「重生成后的坏字节」**：先改正文再跑 `--write`，字节层就绿了（第 5 格即此形态）。"
                "这是任何「生成物自证」类判据的共同边界：生成器不知道哪个字节是「对的」，"
                "只知道「现在是这个」。所以字节层必须与语义层并跑，取代不了它。")
+    out.append("  2026-12-12 起这条边界**变贵但没消失**：`--write` 在清单有变化时必须带 "
+               "`--by`/`--reason`，否则 exit 2 且一个文件都不写；接受后就追加一条日志"
+               "（谁 / 为什么 / 变了哪些路径 / 新清单 sha256 / 与上一条的 `prev` 链）。"
+               "`--check` 反过来核「末条日志的 manifest_sha256 == 当前清单」且 `prev` 链完整 —— "
+               "手改或删掉日志行都会红。所以洗白的代价从「零成本静默」变成「留下可复核的 who/why」，"
+               "并仍需通过语义判据（第 5 格的 D9 照样红）。**这层不证明变更合理**，"
+               "证明的是「这次变更有人认账、且认的是这份字节」。")
     out.append("")
     out.append("### 4.3 反向：语义层独有\n")
     out.append("`%s` 那一格：字节层被重生成蒙过去、语义层仍红。"
