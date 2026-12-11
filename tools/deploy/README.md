@@ -3,6 +3,7 @@
 > 依据：P3 部署实施方案（team 工作区）· 拍板口径 2026-11-04（4 任务 + 备份根异盘）。
 > 2026-11-07 增量：ERP 调研 P2 备用路线落地第 5 个任务 `ALLIN-monthly-audit`。
 > 2026-11-08 增量：审查残留 #21「月度恢复演练调度」落地第 6 个任务 `ALLIN-monthly-restore-drill`（仓内计划任务配方，不落 CI schedule）。
+> 2026-12-12 增量：接手简报日常化，落地第 7 个任务 `ALLIN-daily-brief`（每日 08:30 跑 `tools/brief.py --full`，产物 `ops/brief-latest.json` + `ops/brief-runs.jsonl`）。
 > 纪律：本目录内脚本**零盘符字面量**（g01 门禁）——真实路径一律 env（`ALLIN_ROOT` / `ALLIN_BACKUP_ROOT` / `ALLIN_LOG_DIR` / `ALLIN_PYTHON`）或注册期实参注入；`.ps1` 全部 UTF-8 BOM（check_ps1_bom 门禁）。
 
 ## 文件清单
@@ -16,7 +17,8 @@
 | `monthly_audit.py` | **月度治理盘点器**（纯标准库）：`verify_facts` + `docs_index(D1–D17)` + repocheck + 组合分级表内自洽对账；月度幂等守卫 + JSONL 留痕 + `--selfcheck` 夹具 |
 | `monthly-audit-task.ps1` | 任务⑤ 包装器：仓根自发现 + Python 解析链 + 控制台编码临时切 UTF-8（防中文日志乱码）+ 日志按日落 + 退出码透传 |
 | `restore-drill-task.ps1` | 任务⑥ 包装器：把 `test_restore_drill.ps1` 当**子进程**启动（脚本内部 `exit`，直接 `&` 会连包装器一起终止）+ 月度幂等守卫 + JSONL 留痕 + 日志按日落 + 退出码透传；只证明演练脚本逻辑按月回归，**不替代人工 SEV1 全链演练** |
-| `register-tasks.ps1` | 注册 6 个 ALLIN-* 计划任务（website / portal / daily-backup / weekly-e2e / monthly-audit / monthly-restore-drill）；`-Unregister` 一键回滚 |
+| `brief_daily.ps1` | 任务⑦ 包装器：仓根自发现 + 解释器解析（仓内 `.venv` 优先）+ 无窗口跑 `python -m tools.brief --full --json --out ops\brief-latest.json --append-log ops\brief-runs.jsonl` + 300s 超时 Kill + 一行人类可读摘要；**任务退出码恒 0**（DoD 红绿看产物，不看 `LastTaskResult`） |
+| `register-tasks.ps1` | 注册 7 个 ALLIN-* 计划任务（website / portal / daily-backup / weekly-e2e / monthly-audit / monthly-restore-drill / daily-brief）；`-Unregister` 一键回滚；`-DryRun` 只打印不落库 |
 
 ## 安装（一次性，全部免管理员）
 
@@ -27,7 +29,9 @@ setx ALLIN_ROOT        "<REPO_ROOT>"
 setx ALLIN_BACKUP_ROOT "<BACKUP_ROOT>"        # 备份根必须与数据所在盘异盘（同机异盘底线）
 setx ALLIN_LOG_DIR     "<LOG_DIR>"            # 可省；缺省 <LOCALAPPDATA>\allin\logs
 
-# 2) 确认部署物在位后注册 6 个计划任务（在 powershell 中运行）
+# 2) 确认部署物在位后注册 7 个计划任务（在 powershell 中运行）
+#    先 -DryRun 空跑一遍确认参数（不碰任务计划），再真注册
+powershell -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\tools\deploy\register-tasks.ps1" -DryRun
 powershell -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\tools\deploy\register-tasks.ps1"
 ```
 
@@ -35,9 +39,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\tools\deploy\re
 
 ```powershell
 Get-ScheduledTask -TaskName "ALLIN-*" | Format-Table TaskName,State
-Get-ScheduledTaskInfo -TaskName ALLIN-website-autostart,ALLIN-portal-autostart,ALLIN-daily-backup,ALLIN-weekly-e2e,ALLIN-monthly-audit,ALLIN-monthly-restore-drill |
+Get-ScheduledTaskInfo -TaskName ALLIN-website-autostart,ALLIN-portal-autostart,ALLIN-daily-backup,ALLIN-weekly-e2e,ALLIN-monthly-audit,ALLIN-monthly-restore-drill,ALLIN-daily-brief |
   Format-Table TaskName,LastRunTime,LastTaskResult
 ```
+
+> ⚠ 只有 `ALLIN-daily-brief` 的 `LastTaskResult` **不表示红绿**：它恒为 0（见下方「任务⑦」）。
+> 其余任务的非 0 仍然是失败信号。
 
 ## 用法
 
@@ -58,6 +65,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\tools\deploy\ba
 Start-ScheduledTask  -TaskName ALLIN-daily-backup          # 手动试跑备份
 Start-ScheduledTask  -TaskName ALLIN-monthly-audit         # 手动试跑月度盘点（同月已 ok 会 skip）
 Start-ScheduledTask  -TaskName ALLIN-monthly-restore-drill # 手动试跑月度恢复演练（同月已 ok 会 skip）
+Start-ScheduledTask  -TaskName ALLIN-daily-brief           # 手动试跑每日简报（产物见 ops\）
 Stop-ScheduledTask   -TaskName ALLIN-website-autostart     # 停常驻（恢复演练等场景）
 powershell -NoProfile -ExecutionPolicy Bypass -File "<REPO_ROOT>\tools\deploy\register-tasks.ps1" -Unregister
 ```
@@ -119,6 +127,32 @@ python "<REPO_ROOT>\tools\deploy\monthly_audit.py" --repo-root "<REPO_ROOT>" --f
 **退出码**：`0` = 演练通过或 SKIP；`1` = 演练失败；`2` = 用法错（多余位置参数）；`3` = 环境错（缺 `test_restore_drill.ps1` / `backup-allin.ps1` / `restore-allin.ps1` / `exclusion-policy.ps1` 任一 / 缺 `powershell.exe` / 仓根找不到 / 日志目录不可创建 / 子进程启动失败）。非 0 由 `Get-ScheduledTaskInfo` 的 `LastTaskResult` 可见；包装器不写 `exit 0` 兜底、不吞 `$LASTEXITCODE`。
 
 > **语义边界（不得包装成「灾备已验证」）**：这条自动化月度调度只证明「演练脚本逻辑按月回归」——`test_restore_drill.ps1` 的备份 / 恢复 / 备份排除 / 密钥通道独立断言按月被真跑过一遍、留痕可查、失败可见。它**不替代 P3 §4.1 的人工 SEV1 全链演练**：真实灾备切换、密钥唯一通道（website `backup-key` / `restore-key`）、异地恢复、以及真出事时按剧本人工接管，仍需人工按剧本执行并单独验收。
+
+## 每日接手简报调度（2026-12-12）
+
+**为什么需要**：`tools/brief.py` 把「现在红不红 / 上一步做了什么 / 下一步该干什么 / 有哪些事在等人拍板」压成一条命令，但它是**手动**的 —— 没人跑就没有留痕，隔几天回来只能看到「最新一次有人跑过」的状态。任务⑦ 每天 08:30 自动跑一次，把「状态」变成**时间序列**。
+
+**调度语义**：`ALLIN-daily-brief` 触发器 = 每日 08:30（`New-ScheduledTaskTrigger -Daily`；简报没有月度语义，不需要任务⑤/⑥ 那套幂等守卫）。动作 = `powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File tools\deploy\brief_daily.ps1`，工作目录 = 仓根。已存在则**先注销再建**（幂等重建：改时刻 / 换机 / 修完重装都不会报「任务已存在」；①-⑥ 保持首次注册语义不变）。
+
+**两个产物（两个出口，时间语义不同，缺一不可）**：
+
+| 文件 | 写入方式 | 语义 |
+| --- | --- | --- |
+| `ops\brief-latest.json` | 原子替换（临时文件 + `os.replace`） | 最新一份**完整**简报：六条 DoD 读数（`dod.checks`）+ `next` + `last_gate_runs` + `pending` |
+| `ops\brief-runs.jsonl` | 追加一行 | 一次运行一行，8 个固定字段：`ts` / `head` / `dirty` / `dod_ok` / `dod_mode` / `pending_blocking` / `next0` / `duration_ms` |
+
+两者都是**运行态产物**，`/ops/brief-latest.json` 与 `/ops/brief-runs.jsonl` 已在 `.gitignore` 中（`ops/pending.json` 是**源**，仍入库）。日志行**故意不含**六条 checks：日志是用来回答「哪天开始红」的，复现某一天用 `--out` 那份。
+
+**退出码**：`brief_daily.ps1` **恒 0**（DoD 红 / 超时 / 子进程非零都退 0）。理由：让计划任务变红会把「今天判据红了」和「这台机器的任务坏了」混成同一种告警，而前者的正确信号在 `brief-latest.json` 的 `dod.ok` 与 `brief-runs.jsonl` 的 `dod_ok` 里 —— **`LastTaskResult` 不是这条任务的红绿**。唯二例外是**装都没装对**（仓根 / 解释器 / `tools\brief.py` 找不到）：那时按 `monthly-audit-task.ps1` 的既有口径 exit 3。
+
+**不弹窗、不阻塞、超时可控**：`ProcessStartInfo`（`UseShellExecute=$false`、`CreateNoWindow=$true`）+ `WaitForExit(300s)`，超时即 Kill 并在任务历史里写明（实测 `--full` 六条约 17–20s）。
+
+**两个实测坑（都在 `brief_daily.ps1` 里留了注释与修复）**：
+
+1. PS 5.1 的 `Start-Process -PassThru` 一旦带 `-RedirectStandardOutput`，返回对象的 `ExitCode` **读不到**（恒空）⇒ 摘要里的 `python exit=` 会永远空着。改用 .NET `ProcessStartInfo` 直起。
+2. 任务计划拉起的进程**没有控制台**，继承给子进程的 stdin 句柄是坏的，且会一路坏到孙进程（`brief.py` → `bash` → `python` → `git`）：2026-12-12 实测 `git config --get core.hooksPath` 在这种链路上读回空值，于是 `run_fast_gates` 报 `BLOCK C2 core.hooksPath = (未设置)` —— **一条假红**（同命令在交互式会话里读得到 `tools/gate/hooks`）。修法：`RedirectStandardInput = $true` 并立刻 `Close()`，给子进程一个有效的空 stdin。
+
+**回归**：`python tools/brief.py --selfcheck`（23 个探针，含 `--out` 原子写 / 覆盖语义 / 失败不留半成品、`--append-log` 只追加 / 字段齐）。
 
 ## 已知边界
 

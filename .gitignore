@@ -178,3 +178,14 @@ facts/.autolog.lock
 docs/事实源/机器/*/月账/*.md
 !docs/事实源/机器/*/月账/*.md.tntm
 
+# ===== 每日接手简报的运行态产物（2026-12-12）=====
+# ALLIN-daily-brief（每日 08:30）每次运行会写这两样：
+#   ops/brief-latest.json  最新一份完整简报（原子替换）—— 是**产物**，删了下次自己长回来；
+#   ops/brief-runs.jsonl   一次运行一行的时间序列 —— 是本机跑出来的读数，不是承诺。
+# 两者入库只会带来两点坏处：① 每天一条 commit 噪音；② 别人的机器上「红绿读数」被
+# 误当成事实源（它只反映写它的那台机器当时的树）。真身是 brief.py 本身 + gate-runs 留痕。
+# ⚠ ops/pending.json 是**源**（待决队列，人写的），必须继续入库 —— 故这里只列两个文件名，
+# 不写 `ops/` 或 `ops/*`（那会连 pending.json 一起吞掉）。
+/ops/brief-latest.json
+/ops/brief-runs.jsonl
+

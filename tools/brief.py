@@ -39,11 +39,31 @@
 | `--full` | 真跑 SPEC-005 §3.15 的六条命令（子进程，单条超时 300s） | 0 |
 | `--json` | 机读输出（可配上面任一模式） | 同上 |
 | `--strict` | DoD 不成立（任一 `ok=false`）→ 1 | 0 / 1 |
-| `--selfcheck` | 夹具自证四件事：留痕解析 / pending 渲染 / next 生成 / `--strict` 退出码 | 0 / 1 |
+| `--out PATH` | 另把**同一份** JSON 简报原子写入 PATH（临时文件 + `os.replace`） | 同上；写失败 → 2 |
+| `--append-log PATH` | 另**追加一行**摘要 JSONL 到 PATH（8 个固定字段，见 `summary_line()`） | 同上；写失败 → 2 |
+| `--selfcheck` | 夹具自证五件事：留痕解析 / pending 渲染 / next 生成 / `--strict` 退出码 / 两个落盘出口 | 0 / 1 |
 
 **本脚本不是门禁**：默认恒退 0。「红不红」由门禁判，简报只负责如实转述 —— 与
 `status_service` 的「状态不好永不影响退出码」同一纪律。`--strict` 的存在是给
 消费方（smoke / CI 收尾）一个显式选择，不是默认行为。
+
+## 两个落盘出口（给每日定时任务，2026-12-12）
+
+`--out` 与 `--append-log` 是**同一份事实的两种时间语义**，缺一不可：
+
+| 出口 | 写入方式 | 时间语义 | 谁来看 |
+| --- | --- | --- | --- |
+| `--out ops/brief-latest.json` | 原子替换（临时文件 + `os.replace`） | **最新一份完整简报**（旧的自然被覆盖） | 接手的 AI / 人：六条 DoD 读数 + `next` 全在这 |
+| `--append-log ops/brief-runs.jsonl` | 追加一行（永不改旧行） | **一串时间点**（一次运行一行，8 个字段） | 趋势 / 「什么时候开始红的」 |
+
+为什么不在日志行里放完整 six checks：日志是按天追加、长期保留的时间序列，它的用途是
+趋势与定位「哪天开始红」；把六条塞进每行只会让一年后的日志大到读不动，而信息并没有
+多出来 —— 复现某一天靠 `--out`（或 `python tools/brief.py --full --json`）。
+
+两个出口都**不改判据、不改退出码**（`--strict` 仍然只由 `dod.ok` 决定）；写失败
+（磁盘满 / 路径不可写）另立 `2`，因为消费方是定时任务，静默丢产物比报错更糟。
+`ops/brief-latest.json` 与 `ops/brief-runs.jsonl` 是运行态产物（`.gitignore` 已排除），
+`ops/pending.json` 是**源**，仍入库。
 
 ## `--fast` 与 `--full` 必须能分辨
 
@@ -697,6 +717,81 @@ def render_human(brief: dict, status: dict | None = None, plan_source: str | Non
     return '\n'.join(out)
 
 
+# ============================================================ 落盘（定时任务的两个出口）
+#: `--append-log` 每行的字段（**顺序即契约**：JSONL 人读时靠位置对齐，乱序会让 diff 难读）。
+SUMMARY_FIELDS = ('ts', 'head', 'dirty', 'dod_ok', 'dod_mode', 'pending_blocking', 'next0', 'duration_ms')
+
+
+def summary_line(brief: dict, duration_ms: int, ts: str | None = None) -> dict:
+    """一行摘要（`--append-log` 的唯一行形状）：8 个固定字段，顺序固定。
+
+    只留这 8 个字段、**不放** six checks 是有意的：日志是长期追加的时间序列，用途是
+    「趋势 / 何时开始红」，复现某一天的六条读数由 `--out` 的 `brief-latest.json` 负责。
+    把六条塞进每行会让日志一年后大到读不动，而信息并没有多出来。
+    """
+    dod = brief.get('dod') or {}
+    nexts = brief.get('next') or []
+    pending = brief.get('pending') or []
+    return {
+        'ts': ts or time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+        'head': brief.get('head'),
+        'dirty': len(brief.get('dirty') or []),
+        'dod_ok': dod.get('ok') is True,
+        'dod_mode': dod.get('mode'),
+        'pending_blocking': sum(1 for item in pending
+                                if isinstance(item, dict) and item.get('blocking') is True),
+        'next0': str(nexts[0]) if nexts else '',
+        'duration_ms': int(duration_ms),
+    }
+
+
+def write_json_atomic(path: str, payload: dict) -> str:
+    """把 payload 以 JSON **原子**写入 path（同目录临时文件 + `os.replace`），返回绝对路径。
+
+    为什么必须原子：定时任务会被「关机补跑 + 人手动跑」同时/接续触发，也可能在写入途中
+    被打断（注销任务 / 关机）。`open(path, 'w')` 先截断再写 —— 半成品让消费方读到
+    「JSON 语法错误」而不是「上一次的完整简报」；后者至少是**旧但真**的事实，前者什么都不是。
+    `os.replace` 同卷原子替换 ⇒ 任何时刻 path 要么是上一次的完整内容，要么是这一次的。
+
+    父目录不存在则创建（新克隆里 `ops/` 可能只有 `pending.json`，也可能整目录没有）。
+    失败时删掉临时文件并抛出 —— **不留半成品**（自检 `out-atomic-no-partial` 验这一条）。
+    """
+    abs_path = os.path.abspath(path)
+    parent = os.path.dirname(abs_path) or os.curdir
+    os.makedirs(parent, exist_ok=True)
+    fd, tmp_path = tempfile.mkstemp(prefix='.brief-', suffix='.tmp', dir=parent)
+    try:
+        # newline='\n' 固定行尾：Windows 上 text 模式默认把 \n 翻成 \r\n，
+        # 会让同一份简报在 Linux/Windows 上字节不同（diff 噪音）。
+        with os.fdopen(fd, 'w', encoding='utf-8', newline='\n') as fh:
+            json.dump(payload, fh, ensure_ascii=False, indent=2)
+            fh.write('\n')
+            fh.flush()
+            os.fsync(fh.fileno())        # 先落盘再替换：断电也不会留一个空文件顶替旧文件
+        os.replace(tmp_path, abs_path)
+    except BaseException:
+        try:
+            os.remove(tmp_path)
+        except OSError:
+            pass
+        raise
+    return abs_path
+
+
+def append_summary_log(path: str, line: dict) -> str:
+    """把一行摘要**追加**到 JSONL（只追加：不动旧行、不重写文件），返回绝对路径。
+
+    为什么不用「读出来 + 追加 + 整体写回」：那样两次重叠运行会互相覆盖，
+    日志恰好是**只能追加**的载体（同 `gate-runs.jsonl` / `monthly-audit-runs.jsonl` 口径）。
+    """
+    abs_path = os.path.abspath(path)
+    parent = os.path.dirname(abs_path) or os.curdir
+    os.makedirs(parent, exist_ok=True)
+    with open(abs_path, 'a', encoding='utf-8', newline='\n') as fh:
+        fh.write(json.dumps(line, ensure_ascii=False) + '\n')
+    return abs_path
+
+
 # ============================================================ 自检
 def _selfcheck() -> int:
     """夹具自证四件事（不跑门禁、不联网、不碰真仓）：
@@ -706,6 +801,8 @@ def _selfcheck() -> int:
     B. **pending 渲染**：合格条目归一化、缺字段条目只跳自己不废整份、坏 JSON 标 corrupt。
     C. **next 生成**：脏树 → git status；DoD 红 → 那条命令；有阻断待决 → 等待拍板；全绿无待决 → 计划里的 next。
     D. **`--strict` 退出码**：DoD 红时 `--strict` 退 1、不带 `--strict` 退 0；干净时 `--strict` 退 0。
+    E. **两个落盘出口**：`--out` 原子写（先临时后替换、覆盖而非追加、失败不留半成品）；
+       `--append-log` 只追加（两行都在、字段齐且顺序固定）。
     """
     probes: list[tuple[str, bool, str]] = []
 
@@ -850,6 +947,64 @@ def _selfcheck() -> int:
         rc_green, _ = run_cli('--strict', dod_fixture=dod_green_fixture)
         probe('strict-green-exit0', False, rc_green == 0, 'rc=%s' % rc_green)
 
+        # ---------------- E. --out 原子写 / --append-log 只追加 ----------------
+        # 说明：这两条探的是**落盘语义**（原子 / 只追加 / 失败不留半成品），不是判据；
+        # 判据不变，故这里不碰任何 DoD 口径。
+        ops_dir = os.path.join(tmp, 'ops')
+        out_path = os.path.join(ops_dir, 'brief-latest.json')
+        sample = {'schema': BRIEF_SCHEMA, 'head': 'abc1234', 'dirty': [],
+                  'dod': {'mode': 'full', 'ok': False, 'checks': []},
+                  'pending': [], 'next': ['git status --short']}
+        write_json_atomic(out_path, sample)
+        with open(out_path, 'r', encoding='utf-8') as fh:
+            written = json.load(fh)
+        leftovers = sorted(n for n in os.listdir(ops_dir) if n != 'brief-latest.json')
+        probe('out-atomic-write', False,
+              written == sample and not leftovers,
+              'content_ok=%s 残留临时文件=%s' % (written == sample, leftovers))
+        # 覆盖语义：第二次写必须**整体替换**（不是追加），且替换后的内容本身合法
+        write_json_atomic(out_path, dict(sample, head='def5678'))
+        with open(out_path, 'r', encoding='utf-8') as fh:
+            replaced = json.load(fh)
+        probe('out-atomic-replaces', False,
+              replaced == dict(sample, head='def5678'),
+              'head=%s keys=%s' % (replaced.get('head'), sorted(replaced)))
+        # 失败不留半成品：父路径是个**文件**，建目录必失败 ⇒ 目标文件不得出现
+        blocked = os.path.join(tmp, 'blocked-parent')
+        with open(blocked, 'w', encoding='utf-8') as fh:
+            fh.write('x')
+        blocked_target = os.path.join(blocked, 'brief.json')
+        raised = False
+        try:
+            write_json_atomic(blocked_target, sample)
+        except OSError:
+            raised = True
+        probe('out-atomic-no-partial', True,
+              raised and not os.path.exists(blocked_target),
+              'raised=%s target_exists=%s' % (raised, os.path.exists(blocked_target)))
+
+        log_path = os.path.join(ops_dir, 'brief-runs.jsonl')
+        line = summary_line({'head': 'abc1234', 'dirty': [' M a.py', '?? b.py'],
+                             'dod': {'ok': False, 'mode': 'full'},
+                             'pending': [{'id': 'x', 'blocking': True}, {'id': 'y', 'blocking': False}],
+                             'next': ['git status --short']}, 1234, ts='2026-12-12T08:30:00Z')
+        append_summary_log(log_path, line)
+        append_summary_log(log_path, dict(line, ts='2026-12-13T08:30:00Z', dod_ok=True))
+        rows = []
+        for raw in _lines(_read_text(log_path)):
+            rows.append(json.loads(raw))
+        probe('append-log-appends', False,
+              len(rows) == 2 and rows[0]['ts'] == '2026-12-12T08:30:00Z'
+              and rows[1]['ts'] == '2026-12-13T08:30:00Z' and rows[1]['dod_ok'] is True
+              and rows[0]['dod_ok'] is False,
+              'rows=%d ts=%s' % (len(rows), [r.get('ts') for r in rows]))
+        probe('append-log-fields', False,
+              bool(rows) and all(tuple(r) == SUMMARY_FIELDS for r in rows)
+              and rows[0]['dirty'] == 2 and rows[0]['pending_blocking'] == 1
+              and rows[0]['next0'] == 'git status --short' and rows[0]['duration_ms'] == 1234
+              and rows[0]['dod_mode'] == 'full' and rows[0]['head'] == 'abc1234',
+              'fields=%s' % (list(rows[0]) if rows else None))
+
         caught = sum(1 for _n, red, _c, _d in probes if red)
         clean = sum(1 for _n, red, _c, _d in probes if not red)
         failed = sum(1 for _n, _r, ok, _d in probes if not ok)
@@ -881,6 +1036,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--strict', action='store_true',
                         help='DoD 不成立时退 1（默认恒 0：简报不是门禁）')
     parser.add_argument('--selfcheck', action='store_true', help='夹具自证（不跑门禁、不联网）')
+    parser.add_argument('--out', default=None,
+                        help='另把同一份 JSON 简报原子写入该路径（临时文件 + os.replace；父目录自动创建）')
+    parser.add_argument('--append-log', default=None,
+                        help='另追加一行摘要 JSONL 到该路径'
+                             '（字段 ts/head/dirty/dod_ok/dod_mode/pending_blocking/next0/duration_ms）')
     parser.add_argument('--gate-runs', default=GATE_RUNS, help='gate-runs.jsonl 位置（默认仓内留痕）')
     parser.add_argument('--pending', default=PENDING_PATH, help='待决队列位置（默认 ops/pending.json）')
     parser.add_argument('--root', default=ROOT, help='仓根（默认本脚本上一级）')
@@ -895,7 +1055,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.selfcheck:
         return _selfcheck()
 
+    started = time.monotonic()
     brief = build_brief(args.root, args.gate_runs, args.pending, full=args.full)
+    duration_ms = int((time.monotonic() - started) * 1000)
     if args.json:
         print(json.dumps(brief, ensure_ascii=False))
     else:
@@ -903,9 +1065,26 @@ def main(argv: list[str] | None = None) -> int:
                                                                       g21_runs=G21_RUNS)
         _step, source = plan_next(args.root)
         print(render_human(brief, status, source))
+
+    # 落盘放在**渲染之后**：标准输出写失败（下游 `| head` 关管道）不该连带丢掉文件产物。
+    # 反过来，文件写失败必须让退出码说话 —— 消费方是定时任务，静默丢产物比报错更糟。
+    # 退出码分工：1 = `--strict` 且 DoD 不成立（唯一由判据决定的分支）；2 = 落盘失败。
+    rc = 0
+    if args.out:
+        try:
+            write_json_atomic(args.out, brief)
+        except OSError as exc:
+            print('brief: --out 写失败 %s：%s' % (args.out, exc), file=sys.stderr)
+            rc = 2
+    if args.append_log:
+        try:
+            append_summary_log(args.append_log, summary_line(brief, duration_ms))
+        except OSError as exc:
+            print('brief: --append-log 写失败 %s：%s' % (args.append_log, exc), file=sys.stderr)
+            rc = 2
     if args.strict and not brief['dod']['ok']:
         return 1
-    return 0
+    return rc
 
 
 if __name__ == '__main__':
