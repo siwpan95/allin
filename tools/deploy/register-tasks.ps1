@@ -23,6 +23,9 @@
     每天一份 latest.json + 一行 runs.jsonl 才有「哪天开始红」的时间序列。
     它也是唯一**幂等**的一项：已存在则先 Unregister 再建（改时刻 / 换机后重跑不会报
     「任务已存在」）；①-⑥ 保持首次注册语义不变（重复注册报错是既有行为，不动）。
+  - `-BriefExplain`（默认关）只影响任务⑦：给包装器多传一个 -Explain，让简报额外产出一份
+    ops\brief-latest.explain.md（本机 Ollama 转述的 3 条中文要点）。代价是**冷启动首问约 2 分钟**，
+    且**软层**：模型失败只落在 explain.error 里，不影响 dod.ok、不影响任务退出码。
   - -DryRun：只打印「会注册什么」，不碰任务计划；用于确认参数，也用于在
     「本机策略要求提升权限」时**跳过**任务⑦ 的非零退出（见任务⑦ 的 catch 分支）。
 
@@ -49,6 +52,10 @@ param(
   [string]$DrillAt        = '10:00',
   # 任务⑦ 每日触发时刻（简报每天一份：latest.json 覆盖 + runs.jsonl 追加一行）
   [string]$BriefAt        = '08:30',
+  # 任务⑦ 解释层开关（默认关）：开则给 brief_daily.ps1 传 -Explain，每日简报多一份
+  # ops\brief-latest.explain.md（本机 Ollama 转述的 3 条要点，**软层**：不进判据、不改退出码）。
+  # 代价是冷启动首问约 2 分钟 —— 这也是它默认关的唯一理由。
+  [switch]$BriefExplain,
   # 只打印「会注册什么」，不碰任务计划（见 .DESCRIPTION 最后一条）
   [switch]$DryRun,
   # 回滚开关：注销全部 ALLIN-* 任务
@@ -213,6 +220,9 @@ New-AllinTask -Name $t6 `
 # 所以先注销同名任务再建 —— 否则重跑本脚本会直接抛错中断在最后一项。
 $t7 = $Prefix + 'daily-brief'
 $briefWrapper = Join-Path $deployDir 'brief_daily.ps1'
+# -BriefExplain 只影响这一项：加在 -RepoRoot 之后（包装器 param 是位置无关的命名参数）。
+# 缺省不加 = 定时任务不碰模型（解释层在 brief.py 里是 opt-in，默认零网络）。
+$briefExplainArg = if ($BriefExplain) { ' -Explain' } else { '' }
 if (Get-ScheduledTask -TaskName $t7 -ErrorAction SilentlyContinue) {
   if ($DryRun) {
     Write-Output "[dry-run] 同名任务已存在，将先 Unregister 再注册: $t7"
@@ -224,13 +234,13 @@ if (Get-ScheduledTask -TaskName $t7 -ErrorAction SilentlyContinue) {
 try {
   New-AllinTask -Name $t7 `
     -Action @{ Execute           = $psExe
-               Argument          = ('-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "{0}" -RepoRoot "{1}"' -f $briefWrapper, $RepoRoot)
+               Argument          = ('-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "{0}" -RepoRoot "{1}"{2}' -f $briefWrapper, $RepoRoot, $briefExplainArg)
                WorkingDirectory  = $RepoRoot } `
     -Trigger (New-ScheduledTaskTrigger -Daily -At $BriefAt) `
     -Settings @{ ExecutionTimeLimit = (New-TimeSpan -Minutes 30)
                  MultipleInstances  = 'IgnoreNew'
                  StartWhenAvailable = $true } `
-    -Description 'allin 每日接手简报（08:30）：不弹窗跑 tools/brief.py --full，产物 ops/brief-latest.json（最新一份完整简报，原子替换）+ ops/brief-runs.jsonl（每次追加一行摘要）；任务退出码恒 0，DoD 红绿看 latest.json 的 dod.ok 与日志行'
+    -Description ('allin 每日接手简报（08:30）：不弹窗跑 tools/brief.py --full，产物 ops/brief-latest.json（最新一份完整简报，原子替换）+ ops/brief-runs.jsonl（每次追加一行摘要）；任务退出码恒 0，DoD 红绿看 latest.json 的 dod.ok 与日志行；解释层（本机 Ollama 的 3 条要点）{0}' -f $(if ($BriefExplain) { '已开（-Explain，冷启动首问约 2 分钟，产物 ops/brief-latest.explain.md）' } else { '默认关（注册时加 -BriefExplain 才开）' }))
 } catch {
   # 免管理员是缺省路线（本脚本其余任务同款）。若本机策略/组策略要求提升权限，
   # **不强行注册**、也不假装成功：打印提示与可复制的命令，并以 4 非零退出
@@ -241,7 +251,7 @@ try {
   Write-Output ('  A) 重跑本脚本（需同时提供 -RepoRoot / -BackupRoot）：')
   Write-Output ('     powershell -NoProfile -ExecutionPolicy Bypass -File "{0}" -RepoRoot "{1}" -BackupRoot "<BACKUP_ROOT>"' -f $PSCommandPath, $RepoRoot)
   Write-Output ('  B) 只注册这一个任务：')
-  Write-Output ('     $a = New-ScheduledTaskAction -Execute "{0}" -Argument ''-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "{1}" -RepoRoot "{2}"'' -WorkingDirectory "{2}"' -f $psExe, $briefWrapper, $RepoRoot)
+  Write-Output ('     $a = New-ScheduledTaskAction -Execute "{0}" -Argument ''-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "{1}" -RepoRoot "{2}"{3}'' -WorkingDirectory "{2}"' -f $psExe, $briefWrapper, $RepoRoot, $briefExplainArg)
   Write-Output ('     $g = New-ScheduledTaskTrigger -Daily -At "{0}"' -f $BriefAt)
   Write-Output ('     Register-ScheduledTask -TaskName "{0}" -Action $a -Trigger $g -Settings (New-ScheduledTaskSettingsSet -StartWhenAvailable) -Description "allin 每日接手简报（08:30）"' -f $t7)
   Write-Output '  C) 先不注册、只确认参数：加 -DryRun 重跑本脚本（exit 0，不碰任务计划）'

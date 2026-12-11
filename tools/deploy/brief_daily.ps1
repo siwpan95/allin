@@ -12,6 +12,10 @@
       ops\brief-latest.json   最新一份完整简报（原子替换；含 dod.checks 六条与 next）
       ops\brief-runs.jsonl    每次运行追加一行摘要（8 字段；趋势/「哪天开始红」）
     两者都是运行态产物，`.gitignore` 已排除；`ops\pending.json` 是**源**，仍入库。
+  - 解释层（`-Explain`，**默认关**）：加 `--explain` 让本机 Ollama 把简报事实压成 3 条
+    中文要点，落到 ops\brief-latest.explain.md。**冷启动首问约 2 分钟**（4.7G 模型要先进内存），
+    默认关；要开就在注册任务时加 `-Explain`（register-tasks.ps1 的 -BriefExplain）。
+    它是**软层**：模型失败只写 explain.error，不改本脚本退出码、不影响 dod.ok。
   - 不弹窗、不阻塞：ProcessStartInfo(UseShellExecute=$false, CreateNoWindow=$true)
     + WaitForExit(300s) 超时保护，超时则 Kill 并在任务历史里明说（不静默挂住）。
   - **退出码纪律**：任务本身恒 0。DoD 红不是「任务失败」——红的信号在
@@ -43,7 +47,14 @@ param(
   # 仓库根；缺省按脚本位置自发现（跨机 clone 后无需改路径）
   [string]$RepoRoot = $env:ALLIN_ROOT,
   # 子进程上限（秒）：实测 `--full` 六条约 17s，300s 足够宽；超时即 Kill，不让任务挂住
-  [int]$TimeoutSec = 300
+  [int]$TimeoutSec = 300,
+  # 解释层开关（默认关）：冷启动首问约 2 分钟，要开就在注册任务时加 -Explain。
+  # 关着时解释层完全不联网（brief.py 收到 error=disabled 的 explain 字段）。
+  [switch]$Explain,
+  # 解释层自己的 HTTP 超时（秒，默认 180）：brief.py 的缺省是 60s —— 那是给**手跑**用的
+  # （宁可快速失败），而定时任务每天第一次跑必定撞上冷启动（~118s），60s 只会稳定拿到
+  # 一条「超时」。180s 让「每天第一份解释」也能落盘，且仍远小于上面的 $TimeoutSec 300。
+  [int]$ExplainTimeoutSec = 180
 )
 
 $ErrorActionPreference = 'Stop'
@@ -79,6 +90,7 @@ if (-not $py) {
 $opsDir  = Join-Path $RepoRoot 'ops'
 $outPath = Join-Path $opsDir 'brief-latest.json'
 $logPath = Join-Path $opsDir 'brief-runs.jsonl'
+$explainPath = Join-Path $opsDir 'brief-latest.explain.md'
 New-Item -ItemType Directory -Force -Path $opsDir | Out-Null
 
 function Format-Arg([string]$Value) {
@@ -92,6 +104,14 @@ function Format-Arg([string]$Value) {
 # `tools.brief` 都能解析；g15 门禁也是 -m 调用，形态一致。
 $pyArgList = @('-m', 'tools.brief', '--full', '--json',
                '--out', $outPath, '--append-log', $logPath)
+# 解释层默认**不加**：冷启动首问约 2 分钟，日更简报不该天天等模型。
+# 打开时显式给 --explain-out，保证产物与 latest.json 落在同一个 ops\（不依赖 brief.py 的仓根推导）。
+if ($Explain) {
+  $pyArgList += @('--explain', '--explain-out', $explainPath, '--explain-timeout', [string]$ExplainTimeoutSec)
+  if ($TimeoutSec -le $ExplainTimeoutSec) {
+    Write-Warning ("-TimeoutSec {0}s 未大于 -ExplainTimeoutSec {1}s：解释层可能还没返回就被 Kill（建议 -TimeoutSec 保持 300）" -f $TimeoutSec, $ExplainTimeoutSec)
+  }
+}
 $argLine = (($pyArgList | ForEach-Object { Format-Arg ([string]$_) }) -join ' ')
 
 $psi = New-Object System.Diagnostics.ProcessStartInfo
@@ -146,6 +166,7 @@ $head = '?'
 $dirty = '?'
 $dodText = '未知(无产物)'
 $next0 = '(无)'
+$explainText = if ($Explain) { '未知(无产物)' } else { '未启用' }
 if (Test-Path -LiteralPath $outPath) {
   try {
     $brief = Get-Content -LiteralPath $outPath -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -160,6 +181,15 @@ if (Test-Path -LiteralPath $outPath) {
     }
     $steps = @($brief.next)
     if ($steps.Count -gt 0) { $next0 = [string]$steps[0] }
+    # 解释层读数只**转述**产物里的 explain 字段（不在这里重判模型好坏）；
+    # 它失败也好、超时也好，都不影响下面那行 exit= / DoD= 的读数与最终退出码。
+    if ($null -ne $brief.explain) {
+      if ([bool]$brief.explain.ok) {
+        $explainText = ('ok · {0} · {1}ms · {2}' -f $brief.explain.model, $brief.explain.ms, $brief.explain.path)
+      } else {
+        $explainText = ('失败 · {0}' -f $brief.explain.error)
+      }
+    }
   } catch {
     $dodText = ('未知(latest.json 读不了：{0})' -f $_.Exception.Message)
   }
@@ -180,6 +210,9 @@ if ($timedOut) {
 if ($stderr -and $stderr.Trim()) {
   $tail = ($stderr.Trim() -split "`n" | Select-Object -Last 5) -join ' | '
   Write-Output ("[$stamp] brief.py stderr(尾 5 行)：{0}" -f $tail)
+}
+if ($Explain) {
+  Write-Output ("[{0}] 解释层（软层，不进判据）：{1}" -f $stamp, $explainText)
 }
 
 try { [Console]::OutputEncoding = $prevOut } catch { }

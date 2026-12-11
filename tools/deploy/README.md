@@ -17,8 +17,8 @@
 | `monthly_audit.py` | **月度治理盘点器**（纯标准库）：`verify_facts` + `docs_index(D1–D17)` + repocheck + 组合分级表内自洽对账；月度幂等守卫 + JSONL 留痕 + `--selfcheck` 夹具 |
 | `monthly-audit-task.ps1` | 任务⑤ 包装器：仓根自发现 + Python 解析链 + 控制台编码临时切 UTF-8（防中文日志乱码）+ 日志按日落 + 退出码透传 |
 | `restore-drill-task.ps1` | 任务⑥ 包装器：把 `test_restore_drill.ps1` 当**子进程**启动（脚本内部 `exit`，直接 `&` 会连包装器一起终止）+ 月度幂等守卫 + JSONL 留痕 + 日志按日落 + 退出码透传；只证明演练脚本逻辑按月回归，**不替代人工 SEV1 全链演练** |
-| `brief_daily.ps1` | 任务⑦ 包装器：仓根自发现 + 解释器解析（仓内 `.venv` 优先）+ 无窗口跑 `python -m tools.brief --full --json --out ops\brief-latest.json --append-log ops\brief-runs.jsonl` + 300s 超时 Kill + 一行人类可读摘要；**任务退出码恒 0**（DoD 红绿看产物，不看 `LastTaskResult`） |
-| `register-tasks.ps1` | 注册 7 个 ALLIN-* 计划任务（website / portal / daily-backup / weekly-e2e / monthly-audit / monthly-restore-drill / daily-brief）；`-Unregister` 一键回滚；`-DryRun` 只打印不落库 |
+| `brief_daily.ps1` | 任务⑦ 包装器：仓根自发现 + 解释器解析（仓内 `.venv` 优先）+ 无窗口跑 `python -m tools.brief --full --json --out ops\brief-latest.json --append-log ops\brief-runs.jsonl` + 300s 超时 Kill + 一行人类可读摘要；**任务退出码恒 0**（DoD 红绿看产物，不看 `LastTaskResult`）。`-Explain`（默认关）另传 `--explain --explain-out ops\brief-latest.explain.md --explain-timeout 180`（冷启动首问约 2 分钟） |
+| `register-tasks.ps1` | 注册 7 个 ALLIN-* 计划任务（website / portal / daily-backup / weekly-e2e / monthly-audit / monthly-restore-drill / daily-brief）；`-Unregister` 一键回滚；`-DryRun` 只打印不落库；`-BriefExplain`（默认关）只给任务⑦ 加解释层 |
 
 ## 安装（一次性，全部免管理员）
 
@@ -143,6 +143,10 @@ python "<REPO_ROOT>\tools\deploy\monthly_audit.py" --repo-root "<REPO_ROOT>" --f
 
 两者都是**运行态产物**，`/ops/brief-latest.json` 与 `/ops/brief-runs.jsonl` 已在 `.gitignore` 中（`ops/pending.json` 是**源**，仍入库）。日志行**故意不含**六条 checks：日志是用来回答「哪天开始红」的，复现某一天用 `--out` 那份。
 
+**解释层（`-Explain`，默认关）**：注册时给 `register-tasks.ps1` 加 `-BriefExplain`（单独试跑包装器则加 `-Explain`），任务⑦ 就会多传 `--explain`，额外产出一份 `ops\brief-latest.explain.md` —— 本机 Ollama 按简报事实转述的 3 条中文要点（`<!-- model / ms / generated_at -->` 三行头 + 正文）。**代价：冷启动首问约 2 分钟**（4.7G 模型要先进显存/内存；热态 ~16.8 tok/s），这就是它默认关的唯一理由；包装器默认给 `--explain-timeout 180`（`brief.py` 手跑缺省是 60s，只适合热模型）。
+
+**解释层是软层，不在判据路径上**：模型是概率性转述，把它接进 `dod.ok` / 退出码会让「红不红」变成一次采样。它失败（服务未启动 / 超时 / HTTP 非 2xx / 空正文）只写进 `brief-latest.json` 的 `explain.error`，**不写文件、不改退出码、不影响 `LastTaskResult`**；开关关掉时 `explain` 恒为 `error: "disabled"`，简报的其余字节与退出码完全不变。
+
 **退出码**：`brief_daily.ps1` **恒 0**（DoD 红 / 超时 / 子进程非零都退 0）。理由：让计划任务变红会把「今天判据红了」和「这台机器的任务坏了」混成同一种告警，而前者的正确信号在 `brief-latest.json` 的 `dod.ok` 与 `brief-runs.jsonl` 的 `dod_ok` 里 —— **`LastTaskResult` 不是这条任务的红绿**。唯二例外是**装都没装对**（仓根 / 解释器 / `tools\brief.py` 找不到）：那时按 `monthly-audit-task.ps1` 的既有口径 exit 3。
 
 **不弹窗、不阻塞、超时可控**：`ProcessStartInfo`（`UseShellExecute=$false`、`CreateNoWindow=$true`）+ `WaitForExit(300s)`，超时即 Kill 并在任务历史里写明（实测 `--full` 六条约 17–20s）。
@@ -152,7 +156,7 @@ python "<REPO_ROOT>\tools\deploy\monthly_audit.py" --repo-root "<REPO_ROOT>" --f
 1. PS 5.1 的 `Start-Process -PassThru` 一旦带 `-RedirectStandardOutput`，返回对象的 `ExitCode` **读不到**（恒空）⇒ 摘要里的 `python exit=` 会永远空着。改用 .NET `ProcessStartInfo` 直起。
 2. 任务计划拉起的进程**没有控制台**，继承给子进程的 stdin 句柄是坏的，且会一路坏到孙进程（`brief.py` → `bash` → `python` → `git`）：2026-12-12 实测 `git config --get core.hooksPath` 在这种链路上读回空值，于是 `run_fast_gates` 报 `BLOCK C2 core.hooksPath = (未设置)` —— **一条假红**（同命令在交互式会话里读得到 `tools/gate/hooks`）。修法：`RedirectStandardInput = $true` 并立刻 `Close()`，给子进程一个有效的空 stdin。
 
-**回归**：`python tools/brief.py --selfcheck`（23 个探针，含 `--out` 原子写 / 覆盖语义 / 失败不留半成品、`--append-log` 只追加 / 字段齐）。
+**回归**：`python tools/brief.py --selfcheck`（29 个探针，含 `--out` 原子写 / 覆盖语义 / 失败不留半成品、`--append-log` 只追加 / 字段齐、解释层成功（注入假响应，正文逐字比对）/ 失败（连接被拒 → `服务未启动`，磁盘上不产生文件）/ 超时分类 / `OLLAMA_HOST` 归一 —— 全部**不联网**）。
 
 ## 已知边界
 

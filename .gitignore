@@ -188,4 +188,8 @@ docs/事实源/机器/*/月账/*.md
 # 不写 `ops/` 或 `ops/*`（那会连 pending.json 一起吞掉）。
 /ops/brief-latest.json
 /ops/brief-runs.jsonl
+# 解释层（`brief.py --explain`，2026-12-12）：本机 Ollama 对**那台机器当时的树**的转述，
+# 比 latest.json 更是「本机产物」—— 同一份 brief 换个模型/换个温度就是另一段话。
+# 它不构成证据（不进 dod.checks / ok / 退出码），入库只会被误当事实源。
+/ops/brief-latest.explain.md
 
