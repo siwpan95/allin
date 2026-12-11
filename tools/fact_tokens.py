@@ -158,8 +158,6 @@ EXIT_OK, EXIT_DRIFT, EXIT_USAGE, EXIT_ENV = 0, 1, 2, 3
 # ---------------------------------------------------------------- 范围与落点
 #: 三棵被字节承诺覆盖的树（2026-12-12 由「事实源一棵」扩到三棵，理由见模块 docstring）。
 COVERED_ROOTS = ("docs/事实源", "docs/规范", "docs/记录")
-#: 首棵树的别名：夹具与报错文案里仍需要一个「主根」，语义见 `COVERED_ROOTS`。
-SCOPE_REL = COVERED_ROOTS[0]
 #: 会被同步覆盖、属个人记忆，不纳入字节承诺（理由见模块 docstring）。
 EXCLUDE_DIR_NAMES = frozenset({"机器"})
 SUFFIXES = frozenset({".md", ".json", ".yaml", ".yml"})

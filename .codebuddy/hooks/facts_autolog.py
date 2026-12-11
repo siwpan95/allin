@@ -175,6 +175,9 @@ def handle(raw: str, root: str = REPO_ROOT, covered: tuple[str, ...] | None = No
            regen=None) -> int:
     """处理一次 `PostToolUse`（JSON 文本）；**永远**返回 0（见模块 docstring 约束 1）。"""
     runner = regen or regenerate
+    if not (raw or "").strip():
+        # 宿主没给 payload（空 stdin）：等同于「没有 file_path」，静默退出 —— 这不是错误。
+        return EXIT_OK
     try:
         payload = json.loads(raw)
     except (TypeError, ValueError) as exc:
