@@ -72,7 +72,7 @@
   <text x="60" y="548" class="ttl" fill="#92400e">L3 · 治理门禁（监工）tools/gate/</text>
   <g>
     <rect x="60" y="560" width="300" height="28" rx="6" class="chip"/><text x="72" y="579" class="chip-t">g00–g23  23 道治理门禁（缺 g02，run.ts 聚合）</text>
-    <rect x="372" y="560" width="280" height="28" rx="6" class="chip"/><text x="384" y="579" class="chip-t">docs_index  D1–D19 文档索引契约</text>
+    <rect x="372" y="560" width="280" height="28" rx="6" class="chip"/><text x="384" y="579" class="chip-t">docs_index  D1–D18 文档索引契约</text>
     <rect x="664" y="560" width="260" height="28" rx="6" class="chip"/><text x="676" y="579" class="chip-t">repocheck  30 规则仓库体检</text>
     <rect x="936" y="560" width="248" height="28" rx="6" class="chip"/><text x="948" y="579" class="chip-t">repo_hygiene  H1–H8 卫生棘轮</text>
   </g>
@@ -81,7 +81,7 @@
   <rect x="40" y="650" width="1160" height="92" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
   <text x="60" y="674" class="ttl" fill="#1e293b">L4 · 外部  repos/ + Gitee API</text>
   <g>
-    <rect x="60" y="686" width="360" height="28" rx="6" class="chip"/><text x="72" y="705" class="chip-t">65 仓 · 公开 65（PORTFOLIO.md 2026-12-10 刷新口径，含本仓；SOP 转私有后不计公开清单）</text>
+    <rect x="60" y="686" width="360" height="28" rx="6" class="chip"/><text x="72" y="705" class="chip-t">60 仓 · 公开 60（PORTFOLIO.md 2026-12-10 刷新口径，含本仓；SOP 转私有后不计公开清单）</text>
     <rect x="432" y="686" width="360" height="28" rx="6" class="chip"/><text x="444" y="705" class="chip-t">Gitee API：公开 79 · MIT（铁律 0）</text>
     <rect x="804" y="686" width="380" height="28" rx="6" class="chip"/><text x="816" y="705" class="chip-t">divergence-events.jsonl：分歧事件源</text>
   </g>
