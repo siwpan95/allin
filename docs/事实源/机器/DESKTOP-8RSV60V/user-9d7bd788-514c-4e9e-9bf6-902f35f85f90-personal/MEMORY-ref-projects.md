@@ -3,10 +3,10 @@
 
 ## 工作区总览
 - 治理仓 `G:\allin`（远端 gitee.com/siwpan/allin，origin **双 pushurl**：gitee + github ssh）。项目仓群 `G:\repos`（2026-12-07 盘点：65 个活跃项目 = 组织 siwpan 64 + 个人 siwpan98 1〔ai-dacao-write〕；本地目录与远端双向差集 0）。
-- 三机协作：`@SIWPAN` / `@DESKTOP-KQABATS` / `@DESKTOP-8RSV60V`(本机，WorkBuddy 所在)。跨机交接走 `docs/记录/交接/<YYYY-MM>.md`（§N 全局递增、只增不改、勘误另起节）；铁律 6：机器独有事实只写该机分区 `docs/事实源/机器/<hostname>/`，他机文件一字不改。
+- 三机协作：`@SIWPAN` / `@DESKTOP-KQABATS` / `@DESKTOP-8RSV60V`(本机，WorkBuddy 所在)。跨机交接走 `docs/记录/交接/<YYYY-MM>.md`（节号 N 全局递增、只增不改、勘误另起节）；铁律 6：机器独有事实只写该机分区 `docs/事实源/机器/<hostname>/`，他机文件一字不改。
 - allin 治理铁律（docs/MEMORY.md 为权威）：铁律 0 开源优先(MIT/public)；1 README 优先；2 五阶段协作；3 推送在场的放行；4 建仓三件套；5 去符盘；6 机器分区；7 高风险逐项确认；8 两态协作；9 冗余三查；10 借鉴记账。
 - 推送口径：`pull --ff-only` 落后即拉；本地领先等放行后 push；**第二 pushurl 报 `cannot lock ref … is at X but expected Y` 且 X=本地新 tip = Gitee→GitHub 镜像竞速，非失败**；IN_SYNC 判定 = `git ls-remote origin refs/heads/master` == 本地 HEAD。
-- pre-push 门禁链（allin）：PORTFOLIO 新鲜度（联网拉 Gitee 仓列表失败则 UNVERIFIED 不挡）、product_version BOM、docs_index（D1-D19，D6 别名已适配 Windows symlinks=false 文本形态）、g04 推送就绪。docs_index 高频坑：**D8 头部覆盖行与 §四节标题的份数要同步改**（D11 会比对两处）；新记录文件必须 INDEX 登记 + REC-SN/REC-HO 行。
+- pre-push 门禁链（allin）：PORTFOLIO 新鲜度（联网拉 Gitee 仓列表失败则 UNVERIFIED 不挡）、product_version BOM、docs_index（D1-D19，D6 别名已适配 Windows symlinks=false 文本形态）、g04 推送就绪。docs_index 高频坑：**D8 头部覆盖行与第四节标题的份数要同步改**（D11 会比对两处）；新记录文件必须 INDEX 登记 + REC-SN/REC-HO 行。
 - platform registry：`platform/registry/projects/*.yaml`，现 79 条 / 0 problems（2026-12-07 删 7 死条目：write/paixu/novel/novel-generator/novel-run/ollama-generator/weor，接替者 ai-dacao / ai-dacao-write 指名道姓）。loader 判据：`@allin/core.loadRegistry`。
 - 归档惯例：治理快照/盘点进 `docs/记录/快照/<主题>_<日期>.md` + INDEX REC-SN 行；会话产物不放仓库根（工作区文件只作草稿，正式交付=入库）。
 

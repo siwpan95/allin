@@ -1,6 +1,6 @@
 # 长期记忆 · 核心卷（siwpan / 全哥）
 
-> 2026-12-10 二次瘦身（5279→≤4000，依据调研：常驻层业界收敛 10³ 字符级，形态=索引+硬约束，细节下移主题文件）。原版全文见 `MEMORY-archive-2026-12-07.md`（追记至 12-10 瘦身前）。扩展卷同目录按需 Read：**ref-gitee-pypi**（Gitee API/PyPI 发包细则）、**ref-env-windows**（沙箱·Git·磁盘·pnpm 陷阱全表）、**ref-projects**（项目谱系/dsh/pyglet/four-repo-env）。
+> 2026-12-10 二次瘦身（5279→≤4000，依据调研：常驻层业界收敛 10³ 字符级，形态=索引+硬约束，细节下移主题文件）。原版全文见 `MEMORY-archive.md`（追记至 12-10 瘦身前）。扩展卷同目录按需 Read：**ref-gitee-pypi**（Gitee API/PyPI 发包细则）、**ref-env-windows**（沙箱·Git·磁盘·pnpm 陷阱全表）、**ref-projects**（项目谱系/dsh/pyglet/four-repo-env）。
 
 ## 协作纪律（硬规则，无例外）
 

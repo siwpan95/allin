@@ -938,7 +938,7 @@ setuptools 走**静态 AST 解析**（不导入包），所以 build 隔离环�
   ② 断言「`requirements` 已下线」⇒ 实际它就是 `siwpan/foolproof-operation`
      （旧文档用**入口脚本名** `requirements.py` 当工具名，不是仓名）。
 - **根因**：**没读权威源就外推**。机器类事实的权威源是 `G:\allin\docs\事实源\本机事实.md`
-  （它 §1/§2.2 早写明「D: 是数据盘、代码在 G:、数据在 D:」）；
+  （它第 1 节/第 2.2 节早写明「D: 是数据盘、代码在 G:、数据在 D:」）；
   自动化状态的权威源是**它自己的记录目录**（工作区的 `archive_report.txt` / `run.log` / `run_*.sh`
   与 `.workbuddy/memory/automations/<id>/`），不是「目录看起来在不在」。
 - **纪律**：

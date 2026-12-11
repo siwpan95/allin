@@ -1,6 +1,4 @@
 # docs_index 基线（存量一次性固化；清完后应重写为空）
-D14|事实源/机器/DESKTOP-8RSV60V/user-9d7bd788-514c-4e9e-9bf6-902f35f85f90-personal/MEMORY-archive-2026-12-07.md:941 的裸 §2.2 按书写规范应指本文件的节，但本文件没有这一节
-D14|事实源/机器/DESKTOP-8RSV60V/user-9d7bd788-514c-4e9e-9bf6-902f35f85f90-personal/MEMORY-ref-projects.md:9 的裸 §四 按书写规范应指本文件的节，但本文件没有这一节
 D14|事实源/机器/SIWPAN/user-5baa6024-0b3f-41e8-b48e-889fcd430a1f-personal/MEMORY.md:25 的裸 §0 按书写规范应指本文件的节，但本文件没有这一节
 D14|事实源/机器/SIWPAN/user-5baa6024-0b3f-41e8-b48e-889fcd430a1f-personal/MEMORY.md:29 的裸 §0 按书写规范应指本文件的节，但本文件没有这一节
 D14|事实源/机器/SIWPAN/user-5baa6024-0b3f-41e8-b48e-889fcd430a1f-personal/MEMORY.md:399 的裸 §0 按书写规范应指本文件的节，但本文件没有这一节
@@ -12,4 +10,3 @@ D14|事实源/机器/SIWPAN/user-5baa6024-0b3f-41e8-b48e-889fcd430a1f-personal/M
 D14|事实源/机器/SIWPAN/user-5baa6024-0b3f-41e8-b48e-889fcd430a1f-personal/MEMORY.md:661 的裸 §266 按书写规范应指本文件的节，但本文件没有这一节
 D14|事实源/机器/SIWPAN/user-5baa6024-0b3f-41e8-b48e-889fcd430a1f-personal/MEMORY.md:7 的裸 §0 按书写规范应指本文件的节，但本文件没有这一节
 D14|事实源/机器/SIWPAN/user-5baa6024-0b3f-41e8-b48e-889fcd430a1f-personal/MEMORY.md:71 的裸 §0 按书写规范应指本文件的节，但本文件没有这一节
-D4|事实源 类文件名不得含日期：事实源/机器/DESKTOP-8RSV60V/user-9d7bd788-514c-4e9e-9bf6-902f35f85f90-personal/MEMORY-archive-2026-12-07.md
