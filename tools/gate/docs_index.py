@@ -26,7 +26,7 @@
   D16 计划闭环 —— 组合分级执行顺序表状态机闭集 + 完成/搁置/偏差行必须带记录区证据（SPEC-005 §3.9）
   D17 事实源留痕 —— 事实源 md 最新时点块必须含指向 记录/ 的指针（SPEC-005 §3.10）
   D18 按机标注 —— 交接卷（记录/交接/YYYY-MM.md）**最新一节**标题须带归属机标注
-                  `@SIWPAN` / `@DESKTOP-KQABATS` / `@DESKTOP-8RSV60V` / `@跨机`（SPEC-005 §3.2）
+                  `@SIWPAN` / `@DESKTOP-KQABATS` / `@DESKTOP-8RSV60V` / `@跨机`（SPEC-005 §3.13）
                   三重限定：只判月卷（专题/方案不判）、只判生效月 2026-11 起的卷、每卷只判最新一节
                   （存量历史节不判；带标注的记 `D18-tagged` 豁免）
   （D9–D18 的判据在 `governance/runtime/docs_contract.py` —— 与分发版 g15-docs-contract 同源一份）

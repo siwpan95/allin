@@ -54,7 +54,7 @@
 {"path": "docs/规范/SPEC-002-协作工作流程.md", "sha256": "c32c88393911993096b6eed52d50a202453495cdf9251909f4886c8547435890", "size": 15015}
 {"path": "docs/规范/SPEC-003-治理准则.md", "sha256": "b4e0cfd70198286adeda222cc108d2443fafbe1d5767176ea5a613719ea5f69a", "size": 13795}
 {"path": "docs/规范/SPEC-004-调试铁律.md", "sha256": "6802b3576b2f750b3b2daf74fbd617843feacf6035e81f9b391cb9791e798954", "size": 94711}
-{"path": "docs/规范/SPEC-005-文档枢纽契约.md", "sha256": "7dd725d4f90e1719a373be2ce0cf243027afa10726076885b9e1d8f130a4c9a5", "size": 46305}
+{"path": "docs/规范/SPEC-005-文档枢纽契约.md", "sha256": "53a8e8324785ffa5aef712125c0a6bd8776ee609726a1c3b893eedd4c3ccafcf", "size": 46638}
 {"path": "docs/规范/SPEC-006-机器与路径约定.md", "sha256": "def95580d34119788844e7204e43602bc814c354dc7d90a006d19bdf6c823d79", "size": 8046}
 {"path": "docs/规范/SPEC-007-四仓产品版本与BOM契约.md", "sha256": "85657504e6fcda5d97c6a41f3c9855c29b449713fbe604c1a2ab7c38a9c1489e", "size": 9692}
 {"path": "docs/规范/SPEC-101-推送流程.md", "sha256": "198a9f228b466c3cc2f46e3ef98abc851cce2a6d20633769373b94d21638b00d", "size": 19236}
