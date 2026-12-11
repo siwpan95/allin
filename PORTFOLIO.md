@@ -1,11 +1,11 @@
 # Gitee 项目组合索引（siwpan98）
 
-> 本文件由 [`tools/build_portfolio.py`](tools/build_portfolio.py) 从 Gitee API 自动生成（生成于 2026-12-10），是**索引**而非源码镜像。
+> 本文件由 [`tools/build_portfolio.py`](tools/build_portfolio.py) 从 Gitee API 自动生成（生成于 2026-12-11），是**索引**而非源码镜像。
 > **治理原则：源码按需懒拉取**——只有开始具体开发某项目时，才 `git clone` 到本地 `/repos/<仓名>`；
 > 不预先克隆全量仓库。本索引随远端变化而过期，需刷新时重跑：`python tools/build_portfolio.py --apply`。
 > 简介列里的多段盘符路径已按铁律 5 机械去符盘（远端原文可能仍含盘符）。
 
-**共 65 个仓库**（公开 65 · 私有 0）。
+**共 60 个仓库**（公开 60 · 私有 0）。
 
 ## 全量清单（按仓库名排序）
 
@@ -14,7 +14,6 @@
 | [siwpan/3dworld](https://gitee.com/siwpan/3dworld.git) | — | 0 | 公开 | pyglet 三维世界与动画演出：48s 五幕编排 + kkrieger 96s 四幕 + 9 个单文件 demos，MIT |
 | [siwpan/3dworld-demos](https://gitee.com/siwpan/3dworld-demos.git) | — | 0 | 公开 | 3dworld 三维引擎的演示程序集（39 个演示 + 成片录制/exe 打包/批量验收工具；引擎本体在 siwpan/3dworld） |
 | [siwpan/3dworld-globe](https://gitee.com/siwpan/3dworld-globe.git) | — | 0 | 公开 | 交互地球仪：真实海岸线 + 177 国国界(Natural Earth)，真实 UTC 昼夜/城市夜灯，程序化地形/云层/大气；最新 v0.2.1 |
-| [siwpan/agent](https://gitee.com/siwpan/agent.git) | — | 0 | 公开 | 四仓分工的总控入口：选路与契约校验 |
 | [siwpan98/ai-dacao](https://gitee.com/siwpan98/ai-dacao.git) | — | 0 | 公开 | AI大操练：write/paixu/peasy-ai 三合一 Cordis 工程 |
 | [siwpan98/ai-dacao-archive](https://gitee.com/siwpan98/ai-dacao-archive.git) | — | 0 | 公开 | 其他项目归档 — 只读站点快照与同人资料 |
 | [siwpan98/ai-dacao-dnd](https://gitee.com/siwpan98/ai-dacao-dnd.git) | — | 0 | 公开 | 像老鼠一样求生 · 开书包 — DND 同人立项包与每日一章 |
@@ -23,8 +22,6 @@
 | [siwpan98/ai-dacao-shushan](https://gitee.com/siwpan98/ai-dacao-shushan.git) | — | 0 | 公开 | 蜀山·凡人登天路漫漫 — 卷四润色稿与正文 |
 | [siwpan98/ai-dacao-write](https://gitee.com/siwpan98/ai-dacao-write.git) | — | 0 | 公开 | 《AI大操练》内容仓：小说正文/设定/审校报告 + 内容侧工具（PKM/检查器）。代码与方法论在主仓 ai-dacao。 |
 | [siwpan/allin](https://gitee.com/siwpan/allin.git) | Python | 0 | 公开 | do it better than future |
-| [siwpan/allin-governance](https://gitee.com/siwpan/allin-governance.git) | — | 0 | 公开 | 工作区治理中枢的公共核：可执行门禁 + 文档枢纽契约 + 仓库体检 + 机器事实采集 |
-| [siwpan98/allin-PKM](https://gitee.com/siwpan98/allin-PKM.git) | — | 0 | 公开 | allin 知识库：古籍/日记语料 + 书目索引 + 来源与许可登记。只放许可站得住的，受限语料仅登记元数据。 |
 | [siwpan/an-engine](https://gitee.com/siwpan/an-engine.git) | Python | 0 | 公开 | 统一 Python 游戏引擎：ECS + 事件总线 + 世界模型 + 卡牌战斗 + AI 叙事 + 音频合成 + TRPG 规则内核 |
 | [siwpan/anatomy3d](https://gitee.com/siwpan/anatomy3d.git) | — | 0 | 公开 | 人体解剖 3D 教育查看器：开放数据（Z-Anatomy/BodyParts3D）+ 自研 pyglet 查看器，教学用途非临床 |
 | [siwpan/art_video_gen](https://gitee.com/siwpan/art_video_gen.git) | — | 0 | 公开 | 元胞自动机 + 粒子系统生成随机艺术视频，程序化音频同步、ffmpeg 合并 |
@@ -35,7 +32,6 @@
 | [siwpan/board-replay](https://gitee.com/siwpan/board-replay.git) | — | 0 | 公开 | Cordis 内核的围棋（SGF）复盘器：棋盘可视化 / 逐步复盘 / PNG 出图。复用 cordis-table-app/pomodmer 骨架。 |
 | [siwpan98/chengji](https://gitee.com/siwpan98/chengji.git) | — | 0 | 公开 | 城记：tnt-lang 的技术成果样例（与语言本体解耦） |
 | [siwpan/cordis-browser](https://gitee.com/siwpan/cordis-browser.git) | — | 0 | 公开 | cordis-browser |
-| [siwpan/cordis-py](https://gitee.com/siwpan/cordis-py.git) | — | 0 | 公开 | 字典场景引擎 Python 移植版（场景即字典，能力即插件） |
 | [siwpan/cordis-snake](https://gitee.com/siwpan/cordis-snake.git) | — | 0 | 公开 | Cordis「一切皆插件」贪吃蛇：可运行的架构样例（真实 HMR、依赖闭包重载、storage 沙箱 fail-closed） |
 | [siwpan/cordis-table-app](https://gitee.com/siwpan/cordis-table-app.git) | — | 0 | 公开 | 基于 Cordis 内核 + OpenPyXL 的表格小应用：Node.js 宿主编排，Python 经 JSON-RPC stdio 桥接 OpenPyXL。 |
 | [siwpan/cordis-text-game](https://gitee.com/siwpan/cordis-text-game.git) | — | 0 | 公开 | Cordis「一切皆插件」文字冒险引擎示例（迷雾地窖）：房间/物品/指令/渲染层/黑暗机制全是可装卸插件 |
@@ -46,7 +42,6 @@
 | [siwpan/dwarf-scrolls](https://gitee.com/siwpan/dwarf-scrolls.git) | — | 0 | 公开 | dwarf_scrolls（自 game-collection 拆分） |
 | [siwpan/four-repo-env](https://gitee.com/siwpan/four-repo-env.git) | — | 0 | 公开 | 四仓协同开发虚拟机环境配置：Hyper-V Windows DevVM + Multipass Ubuntu parity |
 | [siwpan/game-prototypes](https://gitee.com/siwpan/game-prototypes.git) | — | 0 | 公开 | Tier③ 收敛归档仓：收纳薄原型/薄工具/薄游戏，保留 git 历史（archive/<repo> 分支） |
-| [siwpan/govrule](https://gitee.com/siwpan/govrule.git) | — | 0 | 公开 | 治理规则 DSL：四值判据 + 证据 + 基线棘轮（离线、零依赖） |
 | [siwpan/lab](https://gitee.com/siwpan/lab.git) | — | 0 | 公开 | /projects/lab — 多语言国际象棋引擎移植实验场 |
 | [siwpan/magic-tower](https://gitee.com/siwpan/magic-tower.git) | Python | 0 | 公开 | 手冲味道好 |
 | [siwpan/media-prototypes](https://gitee.com/siwpan/media-prototypes.git) | — | 0 | 公开 | Tier③ 收敛归档仓：收纳薄原型/薄工具/薄游戏，保留 git 历史（archive/<repo> 分支） |

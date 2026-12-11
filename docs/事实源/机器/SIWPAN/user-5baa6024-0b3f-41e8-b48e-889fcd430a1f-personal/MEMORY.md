@@ -658,9 +658,9 @@ Rule: As long as an EdgeOne Makers connector is connected, or a Makers skill / e
 - **四仓合一已完成**：SOP / govrule / cordis-py 工作树并入 `tnt-lang/absorbed/`，统一入口 `tnt sop|govrule|cordis`；独立仓目录已撤，历史在 dev-toolkit `archive/SOP@ee03ca2` / `archive/govrule@2fd2c68`。AtomGit govrule 镜像因缺 token 未删。
 - **P1 底座**：W1 lexer（Token/offset/Invalid 收集）✅、W2 Diagnostic（Span/错误码/渲染）✅、W3 CFG affine（may-union + 作用域幽灵清理）✅、W4 HIR ◐（HIR+差分已落，rustgen 尚未吃 HIR）。全量 283 passed + 2 skipped。
 - **L3 定位**（`tnt-lang/docs/元宝讨论产物/tnt-L3术语联网验证.md`）：L3 = 语言第一次不自足（向外要 header / 向上生语言）；tnt 已有 L3 特征，唯一空格 = **E4 linker 核对 header 版本**。
-- 交接真身 = `allin/docs/记录/交接/2026-12.md`（§266）；月账 automation 已 ACTIVE，所有 agent 命令需 `AGENT_GRANT=<scope>`。
+- 交接真身 = `allin/docs/记录/交接/2026-12.md`（2026-12.md §266）；月账 automation 已 ACTIVE，所有 agent 命令需 `AGENT_GRANT=<scope>`。
 
-## 2026-12-11 教训（已进交接 §266，跨项目有效）
+## 2026-12-11 教训（已进交接，跨项目有效）
 
 1. **`git add -A` 前先看 untracked 清单**：本机曾把 `user-*-personal/`（SOUL/USER/MEMORY/IDENTITY，含隐私）卷进公开仓暂存区；核实未提交后 `rm --cached` + `.gitignore` 隔离。公开仓永远不能装个人记忆。
 2. **批量文本手术后立刻跑该文件测试**：删代码时把 `KEYWORDS` 一起删掉，靠 NameError 才发现。

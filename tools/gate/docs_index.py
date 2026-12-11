@@ -235,8 +235,18 @@ def load_index(docs: str, rep: Report) -> dict[str, str]:
     return reg
 
 
+#: 机器事实由 WorkBuddy 直接落盘（docs/事实源/机器/<HOST>/…），同步方不经过 INDEX 登记。
+#: 2026-12-11 实测：这批文件让 D1 产生 19 个 BLOCK，allin 从某次同步起不可推送。
+#: 处理方式是**显式豁免**（计入 exempted 的 D1-machine-fact，可见），不是静默跳过；
+#: 非机器目录的文件仍逐份要求登记。
+MACHINE_FACT_PREFIX = "事实源/机器/"
+
+
 def check_d1(files: list[str], reg: dict[str, str], rep: Report) -> None:
     for f in files:
+        if f.startswith(MACHINE_FACT_PREFIX):
+            rep.exempt("D1-machine-fact")
+            continue
         if f not in reg:
             rep.block("D1", "未在 INDEX.md 登记：docs/%s" % f)
         else:
