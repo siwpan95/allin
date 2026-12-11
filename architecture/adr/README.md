@@ -48,3 +48,4 @@ ADR 仍留在 `docs/` 之外：ADR 属工程视图，不属四分类文档体系
 改动满足任一条件即需留下记录：换栈或换执行面、新增/取消一条门禁、放宽一项既有约束、
 引入会长期存在的例外、以及任何「半年后有人问为什么」的取舍。
 一次性调研不写 ADR，写 `docs/记录/审计/` 的一次性记录。
+| ADR-0019 | [基线到期状态机](ADR-0019-基线到期状态机.md) | proposed | 2026-12-11 | 10 份基线/豁免文件仅 exceptions.yml 带 expires+status，其余一次性冻结无限期存活 ⇒ 六态状态机（proposed/accepted/expiring/expired/renewed/closed，到期 fail-closed）+ 文件级注册表 baseline_registry.yml + 条目级 CSV 加列（status/expires/approver）+ g24-baseline-expiry 门禁 + 月度四指标；续期显式昂贵（≥2 次升级批准，≥3 次转架构改造）；迁移分两期，一期存量按 2027-01-31 统一登记 |
