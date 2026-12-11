@@ -1,5 +1,18 @@
 # `.codebuddy/` —— 编辑器侧的项目级配置（opt-in）
 
+
+## 实测状态（2026-12-11）
+
+**本钩子当前不可依赖**：控制实验里，真实 `Edit` 覆盖根内文件后，`facts/fact-tokens.log.jsonl`
+没有新增行、清单 mtime 未变；直接喂 payload 给 `facts_autolog.py` 却能正常工作
+（自检 11/11）。也就是说问题不在脚本，在宿主是否执行 `PostToolUse`。
+在 teammate 子会话里放一份等价配置也未触发——需要在以 allin 为 workspace 的新主会话复验。
+
+**当前权威做法**：改完 `docs/事实源|规范|记录` 后手工执行
+`python tools/fact_tokens.py --write --by <谁> --reason <为什么>`。
+若忘记，`python tools/fact_tokens.py --check` 会红——这是已经实测过的兜底，不是理论上的。
+待决项 `facts-autolog-hook` 已登记在 `ops/pending.json`。
+
 这里只有一件事：**改到事实面文件时，宿主替你把「谁改的、为什么」写进留痕日志**。
 下面是这个过程实际怎么发生，不是「最佳实践介绍」。
 

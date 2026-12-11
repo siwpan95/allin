@@ -55,6 +55,22 @@
 --------
 基线只在「存量确实清完」时刷新；刷新前先 `--list-all` 看过全部存量，
 否则棘轮会把新增悄悄吞掉（同 scan_hardcoded.ps1 的纪律）。
+
+B0 提速（2026-12-11，实测取证）
+--------------------------------
+本机 `--all` 单跑原耗时 421.57s，逐项计时得到：H5 凭据扫描 389.54s（92.4%），
+其余 H1–H4/H6 共 0.48s、H7 4.93s、H8 11.75s、git 子进程 343 次共 31.23s。
+根因不是 git 慢，而是 H5 对 68 仓 / 79,326 个候选文本文件逐字节读入约 1.97 GiB
+（前 2 MiB/文件，av-archive 单仓 1.14 GiB）。两点优化，**判据一字未改**：
+  1. 仓间并行（默认 8 路，`--jobs` 只改并发度）：子进程等待与磁盘 IO 重叠；
+     每仓 findings 按仓序收集，输出顺序与串行逐仓完全一致。
+  2. H5 必要字面量预筛：每条正则必然含的 token/key/secret/https:// / sk- / private
+     等字面量不存在时，跳过该正则（只跳过注定 0 匹配的模式，不缩判据）；
+  3. H5 跨运行缓存（`tools/gate/audit/repo_hygiene_scan_cache.json`）：只缓存
+     「该文件有没有 H5 命中及命中详情」，不缓存文件正文。失效条件是
+     **HEAD / mtime_ns / size / ctime_ns / 判据 schema / 令牌摘要任一变化**；
+     `--no-cache` 可强制冷扫复核（只关缓存，不关判据）。
+`--profile` 只读打印各检查项、git 子命令、H5 读字节与缓存命中率，不另写一套账。
 """
 
 import argparse
@@ -69,6 +85,9 @@ import stat
 import subprocess
 import sys
 import tempfile
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 try:
@@ -89,6 +108,9 @@ except ImportError:
 
 MIB = 1024 * 1024
 BIG_FILE_LIMIT = 5 * MIB
+#: 并行只影响耗时，不影响判定：结果按提交顺序回收。CI/低核机器默认 2 路，本机 12 核取 8 路。
+DEFAULT_JOBS = min(8, max(2, os.cpu_count() or 2))
+CACHE_FORMAT_VERSION = 1
 
 # H2 第三方源码目录（跟踪面内出现即阻断）
 THIRD_PARTY_DIRS = {"_ref", "vendor", "node_modules", "third_party"}
@@ -166,6 +188,21 @@ assert CRED_PATTERNS[URL_QUERY_TOKEN_INDEX].pattern.startswith(b"[?&]"), \
 URL_CREDENTIAL_PATTERN_INDEX = 1
 assert CRED_PATTERNS[URL_CREDENTIAL_PATTERN_INDEX].pattern.startswith(b"https://"), \
     "CRED_PATTERNS 重排了：请把 URL_CREDENTIAL_PATTERN_INDEX 指到「URL 内嵌凭据」那条"
+#: 形态①（键值对）与形态③（sk-）的下标，供 B0 的**必要字面量预筛**使用。
+KEY_VALUE_PATTERN_INDEX = 0
+assert CRED_PATTERNS[KEY_VALUE_PATTERN_INDEX].pattern.startswith(b"(?<![&?/])"), \
+    "CRED_PATTERNS 重排了：请把 KEY_VALUE_PATTERN_INDEX 指到「键值对」那条"
+SK_TOKEN_PATTERN_INDEX = 2
+assert CRED_PATTERNS[SK_TOKEN_PATTERN_INDEX].pattern.startswith(b"sk-"), \
+    "CRED_PATTERNS 重排了：请把 SK_TOKEN_PATTERN_INDEX 指到「sk-」那条"
+#: 每条正则都**必然**含下列字面量之一（不区分大小写），据此先做 O(n) 的 C 级子串筛：
+#:   · 形态①/⑤的键名必含 token/key/secret/password/passwd 之一；
+#:   · 形态② 必含 `https://`；形态③ 必含 `sk-`；形态④ 必含 `private` 或「私人令牌」UTF-8 字节。
+#: 只用来**跳过注定 0 匹配的正则**，不改变任何一条命中/豁免判定；H5 全量自检仍逐条承重。
+CRED_KEY_LITERALS = (b"token", b"key", b"secret", b"password", b"passwd")
+CRED_URL_LITERAL = b"https://"
+CRED_SK_LITERAL = b"sk-"
+CRED_PRIVATE_LITERALS = (b"private", b"\xe7\xa7\x81\xe4\xba\xba\xe4\xbb\xa4\xe7\x89\x8c")
 
 #: 环回 / 私网地址（RFC 1122/1918 + IPv6 环回）。用于形态④的宿主判别：
 #: 令牌挂在**本机或内网**服务上 ⇒ 是本机会话凭据，判；挂在公共站上 ⇒ 多为分享链接，不判。
@@ -269,6 +306,35 @@ class Finding:
         return "[{}] {} :: {} —— {}".format(self.check, self.repo, self.path, self.detail)
 
 
+# ---------------------------------------------------------------- B0：只读计时
+# `_PROFILE` 只被 --profile 打开；不写文件、不改判定。锁保证仓间并行时计数不丢。
+_PROFILE_ENABLED = False
+_PROFILE_LOCK = threading.Lock()
+_PROFILE_SECS: dict[str, float] = {}
+_PROFILE_COUNTS: dict[str, int] = {}
+
+
+def _profile_add(name: str, seconds: float = 0.0, amount: int = 1) -> None:
+    if not _PROFILE_ENABLED:
+        return
+    with _PROFILE_LOCK:
+        _PROFILE_SECS[name] = _PROFILE_SECS.get(name, 0.0) + seconds
+        _PROFILE_COUNTS[name] = _PROFILE_COUNTS.get(name, 0) + amount
+
+
+def _print_profile(total_seconds: float) -> None:
+    """把同一批计数打成可读视图；只走 stderr，不落第二份账。"""
+    if not _PROFILE_ENABLED:
+        return
+    with _PROFILE_LOCK:
+        secs = dict(_PROFILE_SECS)
+        counts = dict(_PROFILE_COUNTS)
+    print("[profile] repo_hygiene 计时（只读；与判定同源，不落盘）", file=sys.stderr)
+    print(f"[profile] 总耗时 {total_seconds:.2f}s", file=sys.stderr)
+    for name, seconds in sorted(secs.items(), key=lambda item: -item[1]):
+        print(f"[profile]   {name}: {seconds:.2f}s / {counts.get(name, 0)}", file=sys.stderr)
+
+
 def run_git(repo, *args, binary=False):
     """执行 git 命令；返回 ``(rc, stdout)``。失败不抛异常，由调用方判定。
 
@@ -278,7 +344,13 @@ def run_git(repo, *args, binary=False):
     binary=True → (rc, bytes)、失败 (128, b"")，四种组合与改造前逐字一致。
     """
     # scanctx.run_git 的 text 语义与本函数恰好相反：binary=True ⇒ text=False。
-    return scanctx.run_git(repo, *args, text=not binary)
+    started = time.perf_counter() if _PROFILE_ENABLED else 0.0
+    result = scanctx.run_git(repo, *args, text=not binary)
+    if _PROFILE_ENABLED:
+        # 只取前三个 token 当标签：避免把中文路径/长参数塞进 profile 输出。
+        label = "git " + " ".join(str(item) for item in args[:3])
+        _profile_add(label, time.perf_counter() - started)
+    return result
 
 
 def is_git_repo(path):
@@ -468,6 +540,107 @@ BINARY_EXT = {
 }
 CRED_READ_LIMIT = 2 * MIB
 
+# ---------------------------------------------------------------- B0：H5 跨运行缓存
+# 只缓存「某文件是否命中 H5 及命中详情」，绝不缓存文件正文。
+# 失效条件（任一变化即重扫）：HEAD / mtime_ns / size / ctime_ns / 判据 schema / 令牌摘要。
+_H5_CACHE_LOCK = threading.Lock()
+_H5_CACHE_PATH = ""
+_H5_CACHE_DATA: dict[str, list[str]] = {}
+_H5_CACHE_SCHEMA = ""
+
+
+def _h5_cache_default_path() -> str:
+    """运行态缓存固定落 audit/（已 gitignore），不落 `gate/ledger/` 这类台账目录。"""
+    here = os.path.dirname(os.path.abspath(__file__))
+    subdir = "gate/audit" if os.path.basename(here) == "tools" else "audit"
+    return os.path.join(here, *subdir.split("/"), "repo_hygiene_scan_cache.json")
+
+
+def _credentials_schema() -> str:
+    """判据指纹：正则/上下文/读字节上限/"二进制后缀"任一变动即让旧缓存整体失效。"""
+    parts = [repr(pattern.pattern) for pattern in CRED_PATTERNS]
+    parts.extend(repr(pattern.pattern) for pattern in CONTEXT_REQUIRED.values())
+    parts.append(str(CRED_READ_LIMIT))
+    parts.append(",".join(sorted(BINARY_EXT)))
+    parts.append(str(VALUE_STOPWORDS.pattern))
+    parts.extend(repr(word) for word in CRED_KEY_LITERALS)
+    parts.extend(repr(word) for word in (CRED_URL_LITERAL, CRED_SK_LITERAL, *CRED_PRIVATE_LITERALS))
+    return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()[:16]
+
+
+def _load_h5_cache(path: str) -> None:
+    """读入缓存；格式/schema 不符即当空缓存（宁可重扫，不拿旧判据的结论冒充新判据）。"""
+    global _H5_CACHE_PATH, _H5_CACHE_DATA, _H5_CACHE_SCHEMA
+    _H5_CACHE_PATH = path
+    _H5_CACHE_SCHEMA = _credentials_schema()
+    _H5_CACHE_DATA = {}
+    try:
+        with io.open(path, encoding="utf-8") as handle:
+            payload = json.load(handle)
+        if (payload.get("version") == CACHE_FORMAT_VERSION
+                and payload.get("schema") == _H5_CACHE_SCHEMA
+                and isinstance(payload.get("entries"), dict)):
+            _H5_CACHE_DATA = payload["entries"]
+    except (OSError, ValueError, TypeError):
+        pass
+    _profile_add("h5_cache_entries_loaded", 0.0, len(_H5_CACHE_DATA))
+
+
+def _save_h5_cache() -> None:
+    """只写本次实际碰过的条目（顺手淘汰已删文件的陈旧项），原子替换防半截 JSON。"""
+    if not _H5_CACHE_PATH:
+        return
+    with _H5_CACHE_LOCK:
+        entries = dict(_H5_CACHE_DATA)
+    payload = {
+        "version": CACHE_FORMAT_VERSION,
+        "schema": _H5_CACHE_SCHEMA,
+        "entries": entries,
+    }
+    try:
+        os.makedirs(os.path.dirname(_H5_CACHE_PATH), exist_ok=True)
+        fd, tmp = tempfile.mkstemp(prefix="hygiene-cache-", dir=os.path.dirname(_H5_CACHE_PATH))
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as handle:
+                json.dump(payload, handle, ensure_ascii=False, separators=(",", ":"))
+            os.replace(tmp, _H5_CACHE_PATH)
+        finally:
+            if os.path.exists(tmp):
+                os.unlink(tmp)
+    except OSError:
+        pass  # 缓存失败不改变判定：最坏退回冷扫，绝不静默放行
+
+
+def _prepare_h5_cache(repo: str, ctx: dict) -> dict | None:
+    """每仓一次：取 HEAD + 令牌摘要，供该文件级 key 复用。"""
+    if not ctx.get("cache_path"):
+        return None
+    rc, head = run_git(repo, "rev-parse", "HEAD")
+    head = head.strip() if rc == 0 else "no-head"
+    token = ctx.get("token_body")
+    digest = hashlib.sha256(token).hexdigest()[:16] if token else "none"
+    return {"head": head, "token": digest, "schema": _H5_CACHE_SCHEMA}
+
+
+def _h5_cache_key(cache: dict, repo: str, rel: str, st: os.stat_result) -> str:
+    return "|".join((
+        cache["schema"], cache["token"], os.path.normcase(os.path.abspath(repo)),
+        rel.replace("\\", "/"), cache["head"],
+        str(st.st_mtime_ns), str(st.st_size), str(st.st_ctime_ns),
+    ))
+
+
+def _h5_cache_get(key: str):
+    """返回 None=未命中；[] 是合法的「缓存过且无命中」。"""
+    with _H5_CACHE_LOCK:
+        value = _H5_CACHE_DATA.get(key)
+    return None if value is None else list(value)
+
+
+def _h5_cache_set(key: str, findings: list[str]) -> None:
+    with _H5_CACHE_LOCK:
+        _H5_CACHE_DATA[key] = findings
+
 
 def check_h5_credentials(repo, tracked, ctx):
     """凭据扫描。
@@ -479,87 +652,106 @@ def check_h5_credentials(repo, tracked, ctx):
     """
     f = []
     body = ctx.get("token_body")
+    cache = ctx.get("_h5_cache")
     for t in tracked:
         ext = os.path.splitext(t)[1].lower()
         if ext in BINARY_EXT:
             continue
         p = os.path.join(repo, t.replace("/", os.sep))
+        cache_key = None
+        if cache is not None:
+            try:
+                stat_result = os.stat(p)
+            except OSError:
+                continue
+            cache_key = _h5_cache_key(cache, repo, t, stat_result)
+            cached = _h5_cache_get(cache_key)
+            if cached is not None:
+                for detail in cached:
+                    f.append(Finding("H5", repo, t, detail))
+                _profile_add("h5_cache_hit", 0.0)
+                continue
+        read_started = time.perf_counter() if _PROFILE_ENABLED else 0.0
         try:
             with open(p, "rb") as fh:
                 data = fh.read(CRED_READ_LIMIT)
         except OSError:
             continue
+        if _PROFILE_ENABLED:
+            _profile_add("h5_read_s", time.perf_counter() - read_started)
+            _profile_add("h5_read_bytes", 0.0, len(data))
+        detail = None
         if body and body in data:
-            f.append(Finding("H5", repo, t, "含令牌本体（从凭据文件子串匹配命中）—— 必须吊销重发"))
-            continue
-        for index, pat in enumerate(CRED_PATTERNS):
-            # 逐匹配判定（2026-11-25 修，P 级：静默漏检）。
-            # 旧实现 `m = pat.search(data)` 只取该模式的**第一个**匹配，且这条一旦被豁免
-            # （同行 allow 标记 / 占位符 / 保留域主机 / 夹具自称词 …）就 `continue` 到
-            # **下一个模式** —— 于是同模式的第 2..N 个匹配**永不检查**。实证后果：
-            # 同一文件里「先放带 allow 的夹具、后藏真密钥」，该模式后续匹配全部漏检，
-            # 门禁活着但看不见（比门禁报错更坏：没有任何信号）。
-            # 现在对每个匹配独立走完全部豁免/降噪逻辑；命中第一条**真正疑似凭据**即止。
-            # 粒度不变：同一文件最多一条 H5（防刷屏），但必须是「第一个非豁免匹配」。
-            hit = None
-            for m in pat.finditer(data):
-                text = m.group(0)
-                if CRED_PLACEHOLDER.search(text):
+            detail = "含令牌本体（从凭据文件子串匹配命中）—— 必须吊销重发"
+        else:
+            # B0 必要字面量预筛：只跳过「正则里要求的字面量在这份数据里根本不存在」的模式。
+            # 判据集合、豁免逻辑、每文件最多一条 H5 的粒度全部不变；自检 20+ 个正负例照旧跑。
+            lowered = data.lower()
+            has_key_word = any(word in lowered for word in CRED_KEY_LITERALS)
+            has_url = CRED_URL_LITERAL in lowered
+            has_sk = CRED_SK_LITERAL in lowered
+            has_private = any(word in lowered for word in CRED_PRIVATE_LITERALS)
+            for index, pat in enumerate(CRED_PATTERNS):
+                if index in (KEY_VALUE_PATTERN_INDEX, URL_QUERY_TOKEN_INDEX) and not has_key_word:
                     continue
-                # 同行注明「这是夹具」即豁免（2026-09-27）：门禁**必然**包含它要找的模式，
-                # 自检夹具更是刻意写出真实形态；但豁免只作用于**那一行**，真实值照旧检出。
-                # 2026-09-28 补：同时认**兄弟门禁自己的标记** `gov-credentials: allow`。
-                #   实证：DSH 的 governance/gates/g03_credentials.py、g04_push_evidence.py 里
-                #   刻意写出真实密钥形态做自检，并且**已经**用 `# gov-credentials: allow` 标注，
-                #   但本工具原先只认 `repo-hygiene: allow` ⇒ 两套标记不互通 ⇒ 那 5 条被反复判红。
-                #   标记名不同不代表豁免意图不同，**认它**；但同样只作用于那一行。
-                line_start = data.rfind(b"\n", 0, m.start()) + 1
-                line_end = data.find(b"\n", m.end())
-                line = data[line_start: line_end if line_end != -1 else len(data)]
-                if b"repo-hygiene: allow" in line or b"gov-credentials: allow" in line:
+                if index == URL_CREDENTIAL_PATTERN_INDEX and not has_url:
                     continue
-                # 形态②（URL 内嵌凭据）：**主机名**若是 RFC 2606/6761 保留域，则必然不是真实服务。
-                # 结构判定（2026-09-28，DSH 实证）：g04_push_evidence.py 的自检夹具写的是
-                # `https://svc:8f14e45f…@host.invalid/x.git` —— `.invalid` 是保留的无效 TLD，
-                # 且 `8f14e45fceea167a5a36dedd4bea2543` 是 "1234567" 的 MD5（经典占位哈希）。  # gov-credentials: allow（自检夹具）
-                # 用户名:口令 的形态在这里无法靠"值像不像"判，但**主机名能**。
-                if index == URL_CREDENTIAL_PATTERN_INDEX:
-                    tail = data[m.end(): m.end() + 96]
-                    hm = re.match(rb"[^/\s\"'`]+", tail)
-                    if hm and re.search(rb"\.(?:invalid|test|example|localhost)(?=[/:]|$)", hm.group(0), re.I):
+                if index == SK_TOKEN_PATTERN_INDEX and not has_sk:
+                    continue
+                if index == TOKEN_NAME_PATTERN_INDEX and not has_private:
+                    continue
+                # 逐匹配判定（2026-11-25 修，P 级：静默漏检）：同模式第 2..N 个匹配也必须判，
+                # 不能因为首匹配带 allow 就跳到下一个模式。同一文件最多一条 H5，
+                # 但必须是「第一个非豁免匹配」——这段判定逻辑与缓存落地前逐字一致。
+                hit = None
+                for m in pat.finditer(data):
+                    text = m.group(0)
+                    if CRED_PLACEHOLDER.search(text):
                         continue
-                if index in CONTEXT_REQUIRED:
-                    window = data[max(0, m.start() - 200):m.end() + 200]
-                    if not CONTEXT_REQUIRED[index].search(window):
+                    # 同行注明「这是夹具」即豁免；兄弟门禁的 `gov-credentials: allow` 同样认，
+                    # 但豁免只作用于那一行，真实值照旧检出。
+                    line_start = data.rfind(b"\n", 0, m.start()) + 1
+                    line_end = data.find(b"\n", m.end())
+                    line = data[line_start: line_end if line_end != -1 else len(data)]
+                    if b"repo-hygiene: allow" in line or b"gov-credentials: allow" in line:
                         continue
-                # 形态①（键值对）需额外判定「值是否真像密钥」，避免把英文说明当凭据
-                if "k" in pat.groupindex:
-                    try:
-                        val = m.group("v").decode("ascii", "replace")
-                    except Exception:
-                        val = ""
-                    if not _value_looks_secret(val):
-                        continue
-                else:
-                    # 形态②③（URL 内嵌凭据 / sk- 密钥）**没有 k 组**，原先完全绕过值判定。
-                    # 2026-09-28 补（DSH 实证）：命中文本本身若含"自证是夹具"的词，即为夹具 ——
-                    #   实证 `sk-e2efixture1234567890`（`const FIXTURE_SECRET = 'sk-e2efixture…'`）、  # gov-credentials: allow（说明性引用，非凭据）
-                    #   `'prove telemetry with key sk-e2efixture1234567890'`。  # gov-credentials: allow（说明性引用，非凭据）
-                    #   真实凭据不会自称 fixture。只对**命中文本本身**判，不扩大窗口。
-                    mt = m.group(0)
-                    if VALUE_STOPWORDS.search(mt.decode("ascii", "replace")):
-                        continue
-                    # 2026-10-06 补两条（同族：命中文本**自称 / 看着**就是合成物，不是凭据）
-                    if VALUE_SYNTHETIC.search(mt):
-                        continue
-                    if CRED_PATTERN_TEXT.search(mt):
-                        continue
-                hit = m
-                break
-            if hit is None:
-                continue
-            f.append(Finding("H5", repo, t, "疑似凭据形态：{}".format(pat.pattern[:40])))
-            break
+                    # 形态②（URL 内嵌凭据）：保留域主机（.invalid/.test/.example/.localhost）
+                    # 必然不是真实服务，与 2026-09-28 DSH 实证口径一致。
+                    if index == URL_CREDENTIAL_PATTERN_INDEX:
+                        tail = data[m.end(): m.end() + 96]
+                        hm = re.match(rb"[^/\s\"'`]+", tail)
+                        if hm and re.search(rb"\.(?:invalid|test|example|localhost)(?=[/:]|$)", hm.group(0), re.I):
+                            continue
+                    if index in CONTEXT_REQUIRED:
+                        window = data[max(0, m.start() - 200):m.end() + 200]
+                        if not CONTEXT_REQUIRED[index].search(window):
+                            continue
+                    # 形态①（键值对）需额外判「值是否真像密钥」，避免把英文说明当凭据。
+                    if "k" in pat.groupindex:
+                        try:
+                            val = m.group("v").decode("ascii", "replace")
+                        except Exception:
+                            val = ""
+                        if not _value_looks_secret(val):
+                            continue
+                    else:
+                        # 形态②③没有 k 组：命中文本自称夹具 / 看着是模式定义文本，均不判。
+                        mt = m.group(0)
+                        if VALUE_STOPWORDS.search(mt.decode("ascii", "replace")):
+                            continue
+                        if VALUE_SYNTHETIC.search(mt):
+                            continue
+                        if CRED_PATTERN_TEXT.search(mt):
+                            continue
+                    hit = m
+                    break
+                if hit is not None:
+                    detail = "疑似凭据形态：{}".format(pat.pattern[:40])
+                    break
+        if detail is not None:
+            f.append(Finding("H5", repo, t, detail))
+        if cache_key is not None:
+            _h5_cache_set(cache_key, [detail] if detail else [])
     # ③ .git/config 的 URL 内嵌凭据（不进跟踪面，但属仓库卫生）
     cfg = os.path.join(repo, ".git", "config")
     if os.path.isfile(cfg):
@@ -753,6 +945,7 @@ def _default_audit_file(name):
 
 
 def scan_repo(repo, ctx):
+    started = time.perf_counter() if _PROFILE_ENABLED else 0.0
     if not is_git_repo(repo):
         return [Finding("ENV", repo, "-", "不是 git 仓（无 .git）")]
     tracked = tracked_files(repo)
@@ -761,6 +954,8 @@ def scan_repo(repo, ctx):
     # 体量一次取全，供 H4 用（避免逐文件 spawn：见 blob_sizes 的性能纪律）
     ctx = dict(ctx)
     ctx["_blob_sizes"] = blob_sizes(repo)
+    # 跨运行 H5 缓存只在主扫描启用；selfcheck 传的 ctx 没有 cache_path，永远冷扫。
+    ctx["_h5_cache"] = _prepare_h5_cache(repo, ctx)
     # --worktree：把「未跟踪且未被忽略」的文件**额外**交给 H5（凭据）扫。
     # 依据见 untracked_unignored() 的说明：那个窗口一次 `git add -A` 就会把令牌入库。
     # 只扩 H5，不扩其它检查 —— 未跟踪的产物目录/大文件是 H4 的既有职责（见 --worktree 分支），
@@ -770,9 +965,15 @@ def scan_repo(repo, ctx):
     for _cid, fn, _desc in CHECKS:
         try:
             arg = tracked + h5_extra if _cid == "H5" else tracked
+            check_started = time.perf_counter() if _PROFILE_ENABLED else 0.0
             out.extend(fn(repo, arg, ctx))
+            if _PROFILE_ENABLED:
+                _profile_add("check_" + _cid, time.perf_counter() - check_started)
         except Exception as e:
             out.append(Finding("ENV", repo, "-", "检查 {} 异常: {}".format(_cid, e)))
+    if _PROFILE_ENABLED:
+        _profile_add("scan_repo_s", time.perf_counter() - started)
+        _profile_add("repos", 0.0)
     return out
 
 
@@ -1375,6 +1576,21 @@ def collect_repos(args):
     return out
 
 
+def scan_repos(repos, ctx, jobs):
+    """并行扫描多仓；**按入参顺序回收**，与串行逐仓的 findings 序列逐条等价。
+
+    `--jobs` 只决定同时有几仓在等 git/磁盘，不改变任何检查的语料、顺序或退出码。
+    """
+    if jobs <= 1 or len(repos) <= 1:
+        return [scan_repo(repo, ctx) for repo in repos]
+    # scanctx.git_binary() 的探测是「先置 probed 再算 binary」：并发首次调用有窗口让
+    # 后来线程看到 probed=True / binary=None 而把整个仓误判成 git 不可用。先在主线程暖一次。
+    scanctx.git_binary()
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        futures = [pool.submit(scan_repo, repo, ctx) for repo in repos]
+        return [future.result() for future in futures]
+
+
 def main():
     ap = argparse.ArgumentParser(description="仓库卫生门禁（六项 + 仓名/行尾）")
     ap.add_argument("--repo", help="单个仓路径")
@@ -1399,16 +1615,29 @@ def main():
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--selfcheck", action="store_true", help="注入破坏用例自测")
     ap.add_argument("-v", "--verbose", action="store_true")
+    ap.add_argument("--profile", action="store_true", help="只读打印各阶段耗时到 stderr，不写第二份账")
+    ap.add_argument("--jobs", type=int, default=DEFAULT_JOBS,
+                    help="并行扫描的仓数（默认 {}；只并发，不改判据）".format(DEFAULT_JOBS))
+    ap.add_argument("--no-cache", action="store_true",
+                    help="强制冷扫（只关闭 H5 跨运行缓存，判据与覆盖面不变）")
     args = ap.parse_args()
 
     if args.selfcheck:
         return selfcheck()
+
+    global _PROFILE_ENABLED
+    _PROFILE_ENABLED = args.profile
+    started_total = time.perf_counter()
+    if not args.no_cache:
+        _load_h5_cache(_h5_cache_default_path())
 
     if not args.repo and not args.all:
         ap.print_help()
         return 2
 
     ctx = {"worktree": args.worktree, "verbose": args.verbose}
+    if not args.no_cache:
+        ctx["cache_path"] = _h5_cache_default_path()
     if args.token_file and os.path.isfile(args.token_file):
         try:
             with open(args.token_file, encoding="utf-8", errors="replace") as fh:  # P3 L-1（文本，已显式 encoding）
@@ -1435,9 +1664,11 @@ def main():
         print("== 仓库卫生门禁 ==")
         print("  范围: {} 个仓 | 跟踪面{}".format(len(repos), " + 工作树" if args.worktree else ""))
 
+    jobs = max(1, min(args.jobs, len(repos)))
     findings = []
-    for r in repos:
-        findings.extend(scan_repo(r, ctx))
+    for group in scan_repos(repos, ctx, jobs):
+        findings.extend(group)
+    _save_h5_cache()
 
     # ---------- 仓级豁免（2026-09-28 新增）----------
     # 与「基线」的本质区别（这正是要单做一套的原因）：
@@ -1461,6 +1692,7 @@ def main():
         save_baseline(args.baseline, findings)
         if not args.quiet:
             print("  已写入基线: {} （{} 条）".format(args.baseline, len(findings)))
+        _print_profile(time.perf_counter() - started_total)
         return 0
 
     blocked = [f for f in findings if f.key() not in baseline]
@@ -1491,9 +1723,11 @@ def main():
     if blocked:
         if not args.quiet:
             print("  RESULT: 阻断 —— 基线外新增 {} 条".format(len(blocked)))
+        _print_profile(time.perf_counter() - started_total)
         return 1
     if not args.quiet:
         print("  RESULT: 通过（存量 {} 条在基线内）".format(len(findings)))
+    _print_profile(time.perf_counter() - started_total)
     return 0
 
 

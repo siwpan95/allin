@@ -158,6 +158,32 @@ python "<REPO_ROOT>\tools\deploy\monthly_audit.py" --repo-root "<REPO_ROOT>" --f
 
 **回归**：`python tools/brief.py --selfcheck`（29 个探针，含 `--out` 原子写 / 覆盖语义 / 失败不留半成品、`--append-log` 只追加 / 字段齐、解释层成功（注入假响应，正文逐字比对）/ 失败（连接被拒 → `服务未启动`，磁盘上不产生文件）/ 超时分类 / `OLLAMA_HOST` 归一 —— 全部**不联网**）。
 
+## B0：全量门禁提速（2026-12-11）
+
+本机实测原跑批按标签最大值约 967s（>16min，常被超时杀）。逐项取证后的两个大头：
+
+- `tools/repo_hygiene.py --all`：421.57s。逐项计时 H5 凭据扫描独占 389.54s（92.4%），
+  git 子进程 343 次仅 31.23s；根因是 68 仓 / 79,326 个候选文本文件逐字节读约 1.97 GiB。
+  改动：①默认 8 路仓间并行（结果按仓序回收，顺序与串行逐条等价）；
+  ②H5 每条正则的**必要字面量**预筛（token/key/secret/https:// / sk- / private 等不存在时
+  只跳过注定 0 匹配的正则）；③跨运行缓存只存「某文件是否有 H5 命中 + 命中详情」，
+  落 `tools/gate/audit/repo_hygiene_scan_cache.json`（gitignore 运行态）。
+  **失效条件**：HEAD / `mtime_ns` / `size` / `ctime_ns` / 判据 schema / 令牌摘要任一变化；
+  缓存损坏或版本不符即整体作废重扫，`--no-cache` 可强制冷扫（只关缓存、不关判据）。
+- `tools/gate/check_blind_gates.py`：主判定 175.55s（g00-meta 76.38s + g09 61.86s），
+  两半自检 68.33s。改动：并行等待 23 道互不相干的子进程，`--jobs` 只改并发度；
+  results / 表格 / 留痕仍按 registry 顺序，超时、输出、退出码与逐道判定逐字不变。
+
+`--profile`（两个脚本与 `scripts/run_all_gates.sh` 均有）只读打印阶段耗时：
+脚本侧直接复用 `GateResult.ms` / 同一份计时器，shell 侧复用 `log_run` 的 `ms`，
+**不新增第二套审计账本、不写 profile 文件**。实测改后：repo_hygiene 冷扫 282.74s、
+热缓存 11.21s（两次均 243 条阻断，与原版逐条一致）、check_blind 主判定 91s、
+两半自检 25s，三项汇总判定（`BLIND_GATES_SUMMARY` / `TWO_HALVES_SUMMARY`）
+与改前完全相同。完整 `bash scripts/run_all_gates.sh --profile`（清缓存冷跑）本机
+737s（12m17s，profile 各步合计 703.5s），已落到 15min 预算内；该批 status=failed
+是仓库既有 5 项红（其中 4 项在提速前的 09:06/09:37 跑批里已是 exit≠0），
+提速未放宽任何一条判据。
+
 ## 已知边界
 
 - 计划任务为「登录/定时触发 + 当前用户」形态：不登录不运行（拍板：单用户本机交互式使用；NSSM 服务级自启仅备选不落地）。

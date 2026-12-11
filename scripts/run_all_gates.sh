@@ -9,11 +9,22 @@
 # 行为：任一失败继续跑完其余，最后汇总并以非 0 退出码收尾，便于 agent 判定。
 # 用法：bash scripts/run_all_gates.sh
 # 可选：bash scripts/run_all_gates.sh --with-platform   （额外跑 platform 的 check/test/harness）
+# 可选：bash scripts/run_all_gates.sh --profile          （只读打印各步耗时；数字直接取 log_run 的 ms）
 
 set -u
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT" || exit 1
+
+# 只读性能视图开关：不新增计时器、不写第二份账 —— 打印的就是 run() 传给 log_run 的同一个 ms。
+WITH_PLATFORM=0
+PROFILE=0
+for _gate_arg in "$@"; do
+  case "$_gate_arg" in
+    --with-platform) WITH_PLATFORM=1 ;;
+    --profile) PROFILE=1 ;;
+  esac
+done
 
 # 解释器不写死机器路径（g01 判据）：ALLIN_PYTHON 显式指定优先，其次仓内 .venv，
 # 最后才按 PATH 探测 python3 / python。
@@ -80,6 +91,7 @@ fi
 # 正确做法：由具体脚本自己 reconfigure stdio（见 check_gate_drift.py），别动全局环境。
 fail=0
 failures=()
+PROFILE_STEPS=()
 # SKIP 计数（2026-11-07）：SKIP ≠ 通过，但此前它只散落在各步的 echo 里，
 # 汇总段完全不可见 —— 「长期 SKIP 变默认绿灯」的评审意见正中这里。
 # note_skip() 统一三件事：echo 留痕、log_run 记账（标签口径与历史完全一致，
@@ -169,6 +181,7 @@ note_skip() {
   # 注意：SKIP 行**不丢弃** —— 丢了就没法单列计数，逃逸率分母与 p95 的口径
   # 由 tools/gate/gate_metrics.py 统一排除（见该文件 is_skipped / real_runs）。
   log_run "$1" 0 0 true
+  PROFILE_STEPS+=("0 $1")
   if is_environmental_skip "$1"; then
     not_applicable+=("$1")
   else
@@ -330,7 +343,10 @@ run() {
   cat "$out"
   # 第 5 参数把本次输出文件交给留痕：exit=0 时它不会被读（见 log_run 分支），
   # 失败时由它截出 tail。$out 在下面的 rm 之前仍存在，顺序不能调。
-  log_run "$*" "$rc" "$(( $(now_ms) - t0 ))" false "$out"
+  # ms 只算一次：同一数值既进 gate-runs.jsonl，也进 --profile 视图（不是第二套账）。
+  local ms=$(( $(now_ms) - t0 ))
+  log_run "$*" "$rc" "$ms" false "$out"
+  PROFILE_STEPS+=("$ms $*")
   if [ "$rc" -eq 0 ]; then
     echo "    [ok]"
   else
@@ -842,7 +858,7 @@ fi
 # 但 log_run 照常留痕，所以「接没接」这件事在 gate-runs.jsonl 里查得到。
 run "$PY" tools/brief.py --json > /dev/null
 
-if [ "${1:-}" = "--with-platform" ]; then
+if [ "$WITH_PLATFORM" -eq 1 ]; then
   echo "----------------------------------------"
   echo "[with-platform] 额外跑 platform 门禁（需先 cd platform && npm install）"
   # 三项各自 run：原写法 ( cd platform && npm run check && npm test && npm run harness )
@@ -857,6 +873,19 @@ if [ "${1:-}" = "--with-platform" ]; then
   else
     note_skip "platform:skip(no-platform-dir)" "未找到 platform/ 目录"
   fi
+fi
+
+if [ "$PROFILE" -eq 1 ]; then
+  echo "----------------------------------------"
+  echo "[profile] 各步耗时（与 gate-runs.jsonl 的 ms 同源，未另计时）"
+  local_profile_total=0
+  for _step in "${PROFILE_STEPS[@]}"; do
+    _step_ms="${_step%% *}"
+    _step_label="${_step#* }"
+    local_profile_total=$((local_profile_total + _step_ms))
+    printf '  %8d ms  %s\n' "$_step_ms" "$_step_label"
+  done
+  printf '  %8d ms  %s\n' "$local_profile_total" "(合计；不含本脚本自身启动/汇总开销)"
 fi
 
 echo "----------------------------------------"

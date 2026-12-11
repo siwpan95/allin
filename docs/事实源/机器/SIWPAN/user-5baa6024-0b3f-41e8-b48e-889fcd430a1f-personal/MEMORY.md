@@ -108,7 +108,7 @@
   **现口径**：统一在 `D:\projects\repos\<repo>` 开发，不再分两区；「建仓→推送→搬迁」的搬迁环节已无对应磁盘，建仓流程仍见 skill `gitee-repo-and-release-flow`。
   搬迁用同卷 `os.rename`（瞬时原子；执行前必须 `cd` 离开目录，否则 Windows 目录锁会失败），搬完必须重新验收（测试 / 断点续爬缓存 / 真实推送探针 / 文档路径已同步）。
 - **Gitee 工具箱（⚠️ 令牌路径已迁移）**：令牌不再在 `G:\私人令牌.txt`（随盘消失），改由 `C:\Users\13122\.git-credentials`（credential store）+ 按需 `--token-file` 指定任意备份路径；
-  建仓/转公开/发版脚本 = skill `gitee-repo-and-release-flow` 自带 `tools/gitee_release.py`。用法：`--token-file` 等**全局参数必须写在子命令之前**。
+  建仓/转公开/发版脚本 = skill `gitee-repo-and-release-flow` 自带 `<skill-root>/tools/gitee_release.py`。用法：`--token-file` 等**全局参数必须写在子命令之前**。
 
 ## Python 环境要点（重要）
 ### ⚠️ 跨项目环境铁律（2026-09-25 实测，踩过一次就够）
@@ -216,7 +216,7 @@
 ## 工具可靠性铁律（跨项目）
 - **Bash/PowerShell 输出捕获可能静默失效**（Stdout 空但退出码正常）→ 曾把"空输出"误判为"零命中"写进审计报告。
 - 铁律：**工具静默失败 ≠ 否定性证据**。结论须有锚点（哨兵字符串 / 落盘文件 / grep 反查）。绕法：用 Grep/Read 专用工具，或重定向到临时文件再读。
-- **2026-08-24 增**：WorkBuddy 某类会话下，**Bash + PowerShell 工具调用会持续**报 `TypeError: Cannot read properties of undefined (reading 'split')`（参数序列化层就挂），连 `node --version` 都通不过。**绝不死缠重试**——同一下会话里同一工具连续失败 ≥2 次立刻止损，改用 Write/Read/Edit 完成离线工作 + 写一键本地验证脚本 + 明确告知用户本地验收。一旦发现首次失败，下一个回合直接尝试 Write/Edit，不要再"等一下让我再试一次"。例：E:\docs\snake-game 扩展时此故障让我连跑 26 个自测断言的能力都失去，最终靠 `scripts/verify-all.mjs` 兜底。
+- **2026-08-24 增**：WorkBuddy 某类会话下，**Bash + PowerShell 工具调用会持续**报 `TypeError: Cannot read properties of undefined (reading 'split')`（参数序列化层就挂），连 `node --version` 都通不过。**绝不死缠重试**——同一下会话里同一工具连续失败 ≥2 次立刻止损，改用 Write/Read/Edit 完成离线工作 + 写一键本地验证脚本 + 明确告知用户本地验收。一旦发现首次失败，下一个回合直接尝试 Write/Edit，不要再"等一下让我再试一次"。例：当时在 @SIWPAN 上扩展 `<host-root>/docs/snake-game` 时此故障让我连跑 26 个自测断言的能力都失去，最终靠 `<project-root>/scripts/verify-all.mjs` 兜底。
 - **2026-09-13 增：bash 会话 PATH 损坏型假阴性**（比上面更隐蔽）。症状：stderr 刷 `dirname: command not found` / `cd: null directory`，`ls`、`head`、`rm`、`dirname` 等**外部命令全部不可用**（被 `shell-runtime-bash-env.sh` shim 拖死），但 `cd` + 直接调用绝对路径 exe 仍然有效、退出码仍是 0。
   - 致命后果：`ls X || echo MISSING` → 因 `ls` 不存在而输出 MISSING；`X --version | head -1` → 因 `head` 不存在管道断裂、输出空且退出码 127。**两者都会被误读成"目标文件不存在"**，而实际上文件好好的（本次误判 `F:/node/node.exe` 缺失，实测存在 103MB / v26.7.0）。
   - 判据：看到 `dirname: command not found` 就认定该 bash 不可信，**不要用它做任何存在性/否定性判断**。
@@ -392,7 +392,7 @@
 - 架构：`core/paths.py`(常量) `core/registry.py`(游戏/角色/属性单一真相) `core/balance.py`(HP_SCALE=10/DAMAGE_SCALE=0.35) `core/config.py`(外观层仅 re-export) `core/catalog.py`(filter_cards/describe_card) `core/simulator.py`(D&D 骰/effects/saving_throw，DND_DAMAGE_SCALE=5.5)。
 - 易踩坑：①技能真实格式=per-hero 文件 `data/skills/<ip>/<英雄>.json`（4 技能 dict list），文档"单文件 game_id.json"已过期；②game_id 小写 snake_case 带后缀(egyptian_mythology)；③骨肉分离 ADR-005：卡存"骨头"，loader._inject_skills 按 stem→name→name_en JOIN per-hero 文件，per-hero 优先于卡内嵌 skills；④角色字段在 game.native_role/universal_role 非顶层 role；⑤配额带=单英雄 4 技能骰期望总和（tank24-27/fighter27-30/assassin32-34/mage30-33/marksman29-32/support24-27），骰期望=dice_count×(dice_size+1)/2。
 - 运行：`E:\Python314/python.exe` + ._pth/PYTHONSAFEPATH shim，跑脚本走 `python.exe tools/...` 非 `python -m`。模板检测正则 `^(战士|法师|坦克|刺客|射手|辅助)\s*[·.]\s*`。
-- 已 git init(main, e4a67b2)；GitHub 推送需手动（connector 断）。git dubious ownership 用 GIT_CONFIG_COUNT=1 绕过，勿改全局配置。测试 38 例；CI 门禁 tools/check_cards.py(1659 卡 0 违例)。
+- 已 git init(main, e4a67b2)；GitHub 推送需手动（connector 断）。git dubious ownership 用 GIT_CONFIG_COUNT=1 绕过，勿改全局配置。测试 38 例；CI 门禁 `<project-root>/tools/check_cards.py`(1659 卡 0 违例)。
 - 已知债务(2026-08-07)：9 IP 合计 26.5% 模板/样板描述；32 support 英雄骰总和 29.5>上限 27；射手占比最低≈11%。
 
 ## allin 仓库（旧址 `G:\`；现 `D:\projects\repos\allin`，Gitee 组织 `siwpan/allin` + GitHub `siwpan95/allin`）
@@ -447,7 +447,7 @@
 - **`forum` 子命令**可抓 IPB 类论坛：列表翻页 + 主题二级页翻页 + 断点续传（checkpoint.json）+ 索引（index.json/csv、corpus.jsonl）。
   preset 支持 `trow` / `ipb2`；调 `--preset ipb2 --board-base <url>` 即可适配新站。
 - Python 用项目内 `.venv`（3.14.7），依赖含 brotli；已验证可抓 trow.cc 四版块共 954 个主题。
-- 校验脚本：`python tools/verify_forum_crawl.py output\trow`。
+- 校验脚本：`python <project-root>/tools/verify_forum_crawl.py output\trow`。
 - **已抓成果（可直接复用，别重抓）**：`D:\webcopier\output` 下
   `trow`(954 帖/19MB) + `trow2`(2357 帖/29MB) + `trow3`(22209 帖/369MB)
   = **T.R.O.W. 最深的地下城 25520 帖 / 417 MB**，每个目录带 `index.csv`

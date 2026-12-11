@@ -27,6 +27,19 @@
       "blocking": false,
       "ask": "全哥",
       "context": "实测命令：`python -m allin_governance._gatesuite.gates.g06_numbering` → `scanned 0 file(s); blocking 1`，BLOCK 原文：`scope-claim-expired: empty_scope 对「ordinal_series」已失效：witness ['v[0-9]*'] 在图索引里命中 1 个文件（.workbuddy/skills/cangjie-skill/docs/releases/v2.5.0.md），而 g06-numbering 这一面仍然 0 个对象`。即：判据本身没错（它抓的正是「声明无适用对象、其实有」这类假绿），问题在 witness 的搜索面跨到了仓外本地目录 .workbuddy/（该目录不属于本仓跟踪面）。它同时说明 g06 在本仓 scanned=0 —— 「跑绿了」与「什么都没量」在这里本来就要分开看（见 check_blind_gates.py 的盲门判据）。"
+    },
+    {
+      "id": "facts-autolog-hook",
+      "opened": "2026-12-11",
+      "question": "PostToolUse 钩子 facts_autolog 实测未被宿主调用，自动记账实际是关的。是否改为用户级 hooks，或维持手工 --write？",
+      "options": [
+        "A 维持现状：不依赖钩子，改事实面后手工 fact_tokens --write --by/--reason，靠 --check 红兜底（已实测兜底成立）",
+        "B 把 PostToolUse 配置挪到用户级 ~/.codebuddy/settings.json（改全局环境，需全哥批准）",
+        "C 在以 allin 为 workspace 的全新主交互会话重做探针，先区分「teammate 子会话不触发」还是「配置没被读」"
+      ],
+      "blocking": false,
+      "ask": "全哥",
+      "context": "2026-12-11 B6 实测：基线日志 9 行；用 Edit 真改 docs/记录/README.md 后日志仍 9 行、mtime 未变、fact_tokens --check 变红（大小变 2787→2854 + 生成物过期）；撤销后复绿。直接喂 payload 给 .codebuddy/hooks/facts_autolog.py 则 rc=0、自检 11/11 通过 ⇒ 脚本没坏，是宿主没调用。控制实验：在本会话 workspace 放等价 settings.json + Write 建文件，标记文件未出现。"
     }
   ]
 }
