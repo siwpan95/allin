@@ -1,12 +1,1 @@
 # docs_index 基线（存量一次性固化；清完后应重写为空）
-D14|事实源/机器/SIWPAN/user-5baa6024-0b3f-41e8-b48e-889fcd430a1f-personal/MEMORY.md:25 的裸 §0 按书写规范应指本文件的节，但本文件没有这一节
-D14|事实源/机器/SIWPAN/user-5baa6024-0b3f-41e8-b48e-889fcd430a1f-personal/MEMORY.md:29 的裸 §0 按书写规范应指本文件的节，但本文件没有这一节
-D14|事实源/机器/SIWPAN/user-5baa6024-0b3f-41e8-b48e-889fcd430a1f-personal/MEMORY.md:399 的裸 §0 按书写规范应指本文件的节，但本文件没有这一节
-D14|事实源/机器/SIWPAN/user-5baa6024-0b3f-41e8-b48e-889fcd430a1f-personal/MEMORY.md:5 的裸 §0 按书写规范应指本文件的节，但本文件没有这一节
-D14|事实源/机器/SIWPAN/user-5baa6024-0b3f-41e8-b48e-889fcd430a1f-personal/MEMORY.md:607 的裸 §八 按书写规范应指本文件的节，但本文件没有这一节
-D14|事实源/机器/SIWPAN/user-5baa6024-0b3f-41e8-b48e-889fcd430a1f-personal/MEMORY.md:640 的裸 §5.2 按书写规范应指本文件的节，但本文件没有这一节
-D14|事实源/机器/SIWPAN/user-5baa6024-0b3f-41e8-b48e-889fcd430a1f-personal/MEMORY.md:640 的裸 §7.3 按书写规范应指本文件的节，但本文件没有这一节
-D14|事实源/机器/SIWPAN/user-5baa6024-0b3f-41e8-b48e-889fcd430a1f-personal/MEMORY.md:640 的裸 §7.4 按书写规范应指本文件的节，但本文件没有这一节
-D14|事实源/机器/SIWPAN/user-5baa6024-0b3f-41e8-b48e-889fcd430a1f-personal/MEMORY.md:661 的裸 §266 按书写规范应指本文件的节，但本文件没有这一节
-D14|事实源/机器/SIWPAN/user-5baa6024-0b3f-41e8-b48e-889fcd430a1f-personal/MEMORY.md:7 的裸 §0 按书写规范应指本文件的节，但本文件没有这一节
-D14|事实源/机器/SIWPAN/user-5baa6024-0b3f-41e8-b48e-889fcd430a1f-personal/MEMORY.md:71 的裸 §0 按书写规范应指本文件的节，但本文件没有这一节
