@@ -504,6 +504,9 @@ run "$PY" tools/sync_counts.py --selfcheck
 #   属 SPEC-207 §2.1 的「慢判据」，塞进 pre-commit 会把人逼成 --no-verify。
 run "$PY" tools/fact_tokens.py --check
 run "$PY" tools/fact_tokens.py --selfcheck
+
+# A/B 覆盖矩阵（慢判据：每次复制 6 份事实源；只判盲区，不生成报告）
+run "$PY" tools/ab_facts.py
 # SPEC-007 产品版本 BOM（2026-11-30）：两条同源——① 实测四仓 BOM 的 commit/版本
 #   与现场一致；② --selfcheck 证明空 BOM / 伪造 commit 仍会判红（护栏自身不失效）。
 #   整体打包要一个产品版本做回滚锚点，BOM 一旦过期就等于没有定位点。

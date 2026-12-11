@@ -45,13 +45,34 @@
 洗白路径没有被消灭，只是从「零成本」变成「必须留下可复核的 who/why，并与语义判据
 并跑」——这一步恰好把「顺手重跑生成器」从静默动作变成了可追溯动作。
 
-## 范围口径
+## 范围口径（2026-12-12 起：三棵树）
 
-`docs/事实源/**` 下的 `.md/.json/.yaml/.yml`，**排除 `机器/`**：
+`COVERED_ROOTS = ("docs/事实源", "docs/规范", "docs/记录")` 下的 `.md/.json/.yaml/.yml`，
+**排除 `机器/`**：
 
+- 原先只覆盖 `docs/事实源`：那一棵是「值」，规范与记录是「规则」与「流水」，三者的
+  字节同样会被顺手改掉，只护一棵等于承诺只兑现三分之一；
 - `机器/` 是各机自持的个人记忆，由 WorkBuddy 直接落盘、会被同步覆盖（`D1-machine-fact`
   已同样豁免）。把会自我改写的目录纳入字节承诺，等于让这条判据天天红 —— 判据一旦
   长期红就被 --no-verify 绕过，那比没有判据更坏。
+
+`--check` 的通过行按根分别报文件数（`docs/事实源 51 · docs/规范 22 · docs/记录 96`），
+这样「某一棵树被整体扫漏」不会伪装成「一致」。
+
+## 自动记账：who/why 由宿主给，不由人手打（2026-12-12）
+
+手打 `--by/--reason` 的结局是「记一次，然后开始复制上一条」—— 留痕变成仪式就没有
+鉴别力了。所以两项参数都支持**环境回退**（显式参数永远优先）：
+
+| 字段 | 取值顺序 |
+| --- | --- |
+| `by` | `--by` → 环境 `TNT_ACTOR` → `git config user.name` → `unknown` |
+| `reason` | `--reason` → 环境 `TNT_REASON` → `auto: regenerate by tools/fact_tokens.py` |
+
+**回退不是放宽**：清单有变化而最终 `by` 仍是 `unknown` ⇒ 照旧 exit 2 且一个文件都不写。
+身份不可为空 —— 宁可失败，也不接受一条「谁都没认账」的新清单。宿主侧（编辑器
+`PostToolUse` 钩子）只需注入 `TNT_ACTOR=session:<会话>` 与 `TNT_REASON=auto: <工具> <路径>`，
+人不用记住任何参数。
 
 ## 生成物（首行必须是 GENERATED 横幅）
 
@@ -99,7 +120,7 @@
 | --- | --- | --- |
 | `--check`（默认） | 重算并与清单逐条比；再核 jsonl/tnt 新鲜度与留痕日志（**逐条自校验** + 链 + 末条 manifest） | 0 一致 / 1 漂移 / 3 结构或口径问题 |
 | `--write` | 重写两份生成物；**有变化时必须给 `--by`/`--reason`** 才记账落盘；无变化幂等 | 0 / 2 缺留痕 / 3 |
-| `--selfcheck` | 临时夹具自证 16 例 | 0 / 1 |
+| `--selfcheck` | 临时夹具自证 22 例（含三棵树的覆盖与边界、环境回退） | 0 / 1 |
 | `--json` | 机读输出（可配合上面任一模式） | 同上 |
 
 ## locator 可表达性
@@ -112,6 +133,7 @@ locator 要进 `tnt"..."` 字符串字面量。**空格与中文可用**（实�
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime
 import hashlib
 import io
@@ -119,6 +141,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 from dataclasses import dataclass, field
@@ -133,10 +156,23 @@ for _stream in (sys.stdout, sys.stderr):
 EXIT_OK, EXIT_DRIFT, EXIT_USAGE, EXIT_ENV = 0, 1, 2, 3
 
 # ---------------------------------------------------------------- 范围与落点
-SCOPE_REL = "docs/事实源"
+#: 三棵被字节承诺覆盖的树（2026-12-12 由「事实源一棵」扩到三棵，理由见模块 docstring）。
+COVERED_ROOTS = ("docs/事实源", "docs/规范", "docs/记录")
+#: 首棵树的别名：夹具与报错文案里仍需要一个「主根」，语义见 `COVERED_ROOTS`。
+SCOPE_REL = COVERED_ROOTS[0]
 #: 会被同步覆盖、属个人记忆，不纳入字节承诺（理由见模块 docstring）。
 EXCLUDE_DIR_NAMES = frozenset({"机器"})
 SUFFIXES = frozenset({".md", ".json", ".yaml", ".yml"})
+
+#: 自动记账的环境入口（宿主钩子注入这两项，人不用记参数）。
+ENV_ACTOR = "TNT_ACTOR"
+ENV_REASON = "TNT_REASON"
+#: 身份回退的终点：仍是它 ⇒ 有变化时 exit 2（宁可失败，也不记一条谁都没认账的清单）。
+UNKNOWN_ACTOR = "unknown"
+#: 原因回退的终点：指向本脚本，读日志的人一眼看出「这是生成器自己填的」。
+DEFAULT_REASON = "auto: regenerate by tools/fact_tokens.py"
+#: `git config user.name` 的探针超时：钩子链路上不允许卡住编辑器。
+GIT_TIMEOUT_SEC = 5
 
 JSONL_REL = "facts/fact-tokens.jsonl"
 TNT_REL = "verify/fact-tokens.tnt"
@@ -213,10 +249,15 @@ class Issue:
 
 @dataclass
 class Scan:
-    """一次扫描的结果：事实表 + 被排除项的显式记账。"""
+    """一次扫描的结果：事实表 + 逐根计数 + 被排除项的显式记账。
+
+    `roots` 是每个覆盖根的文件数（键序即 `COVERED_ROOTS`）—— 只报总数会让「某一棵树
+    整体扫漏」看起来和「一致」别无二致，所以逐根报。
+    """
 
     facts: list[Fact] = field(default_factory=list)
     excluded: list[tuple[str, str]] = field(default_factory=list)   # (path, 理由)
+    roots: dict[str, int] = field(default_factory=dict)             # 覆盖根 → 文件数
 
 
 @dataclass(frozen=True)
@@ -369,7 +410,7 @@ class Evaluation:
 
 @dataclass(frozen=True)
 class WriteOutcome:
-    """`--write` 的结果：写了几份、差异是什么、有没有记账。"""
+    """`--write` 的结果：写了几份、差异是什么、有没有记账、记在谁名下。"""
 
     facts: int
     written: int
@@ -377,6 +418,8 @@ class WriteOutcome:
     logged: bool
     manifest_sha256: str
     log_lines: int
+    by: str = ""
+    reason: str = ""
 
 
 # ---------------------------------------------------------------- 读写
@@ -452,47 +495,62 @@ def _locator_problem(rel: str) -> str | None:
 
 
 def scan(root: str) -> Scan:
-    """枚举范围内的事实文件并算字节摘要；排序决定生成物字节，必须稳定。"""
-    scope = _path(root, SCOPE_REL)
-    if not os.path.isdir(scope):
-        raise EnvError("找不到事实源目录：%s" % SCOPE_REL)
+    """枚举三棵覆盖根下的事实文件并算字节摘要；排序决定生成物字节，必须稳定。
+
+    某一棵树整体缺失**不**报环境错：那会表现为清单里该树的路径全部「缺文件」，红得
+    明明白白（真正的错是「悄悄少承诺一半而清单看起来完整」）。但一棵都不在就是口径错了，
+    直接 EnvError —— 盲门最经典的死法就是「范围扫成空 → 全部一致」。
+    """
+    present = [_path(root, rel) for rel in COVERED_ROOTS]
+    if not any(os.path.isdir(p) for p in present):
+        raise EnvError("找不到任何覆盖根（%s）—— 口径可疑，拒绝给出「一致」"
+                       % " / ".join(COVERED_ROOTS))
     out = Scan()
-    for cur, dirs, files in os.walk(scope, followlinks=False):
-        # 排除目录按名字剪枝（junction/符号链接目录也会落进 dirs，一律不跟进）。
-        keep_dirs = []
-        for d in sorted(dirs):
-            full = os.path.join(cur, d)
-            rel_dir = os.path.relpath(full, root).replace("\\", "/")
-            if d in EXCLUDE_DIR_NAMES:
-                out.excluded.append((rel_dir + "/", "排除目录（会被同步覆盖）"))
-                continue
-            if os.path.islink(full):
-                out.excluded.append((rel_dir + "/", "符号链接/junction，不跟进"))
-                continue
-            keep_dirs.append(d)
-        dirs[:] = keep_dirs
-        for fn in sorted(files):
-            full = os.path.join(cur, fn)
-            rel = os.path.relpath(full, root).replace("\\", "/")
-            if os.path.splitext(fn)[1].lower() not in SUFFIXES:
-                out.excluded.append((rel, "扩展名不在范围"))
-                continue
-            if os.path.islink(full):
-                out.excluded.append((rel, "符号链接，不跟进"))
-                continue
-            if not os.path.isfile(full):
-                out.excluded.append((rel, "不是普通文件"))
-                continue
-            problem = _locator_problem(rel)
-            if problem:
-                raise EnvError("%s %s" % (rel, problem))
-            data = _read_bytes(full)
-            out.facts.append(Fact(rel, hashlib.sha256(data).hexdigest(), len(data)))
+    for rel_root in COVERED_ROOTS:
+        scope = _path(root, rel_root)
+        if not os.path.isdir(scope):
+            out.roots[rel_root] = 0
+            out.excluded.append((rel_root + "/", "覆盖根不存在（该树若应有内容，会表现为「缺文件」）"))
+            continue
+        before = len(out.facts)
+        for cur, dirs, files in os.walk(scope, followlinks=False):
+            # 排除目录按名字剪枝（junction/符号链接目录也会落进 dirs，一律不跟进）。
+            keep_dirs = []
+            for d in sorted(dirs):
+                full = os.path.join(cur, d)
+                rel_dir = os.path.relpath(full, root).replace("\\", "/")
+                if d in EXCLUDE_DIR_NAMES:
+                    out.excluded.append((rel_dir + "/", "排除目录（会被同步覆盖）"))
+                    continue
+                if os.path.islink(full):
+                    out.excluded.append((rel_dir + "/", "符号链接/junction，不跟进"))
+                    continue
+                keep_dirs.append(d)
+            dirs[:] = keep_dirs
+            for fn in sorted(files):
+                full = os.path.join(cur, fn)
+                rel = os.path.relpath(full, root).replace("\\", "/")
+                if os.path.splitext(fn)[1].lower() not in SUFFIXES:
+                    out.excluded.append((rel, "扩展名不在范围"))
+                    continue
+                if os.path.islink(full):
+                    out.excluded.append((rel, "符号链接，不跟进"))
+                    continue
+                if not os.path.isfile(full):
+                    out.excluded.append((rel, "不是普通文件"))
+                    continue
+                problem = _locator_problem(rel)
+                if problem:
+                    raise EnvError("%s %s" % (rel, problem))
+                data = _read_bytes(full)
+                out.facts.append(Fact(rel, hashlib.sha256(data).hexdigest(), len(data)))
+        out.roots[rel_root] = len(out.facts) - before
     out.facts.sort(key=lambda f: f.path)
     out.excluded.sort()
     if not out.facts:
         # 空集合全过是盲门最常见的死法：范围里一个文件都没扫到，多半是路径口径错了。
-        raise EnvError("范围 %s 下扫到 0 个事实文件 —— 口径可疑，拒绝给出「一致」" % SCOPE_REL)
+        raise EnvError("覆盖根 %s 下扫到 0 个事实文件 —— 口径可疑，拒绝给出「一致」"
+                       % " / ".join(COVERED_ROOTS))
     return out
 
 
@@ -741,6 +799,40 @@ def _validate_meta(by: str, reason: str) -> None:
                              % (name, MACHINE_PATH_RE.search(text).group(0)))
 
 
+def _git_user_name(cwd: str = "") -> str:
+    """`git config user.name`；未配置/无 git/超时一律返回空串（永不抛）。
+
+    这是自动记账的**最后一道**回退：钩子注入 `TNT_ACTOR` 时根本走不到这里。返回空串
+    不是「猜一个名字」，而是把「身份未知」如实交给上层 —— 由 `write_all` 决定 exit 2。
+    """
+    cmd = ["git", "config", "user.name"]
+    try:
+        proc = subprocess.run(cmd, cwd=cwd or None, capture_output=True, text=True,
+                              encoding="utf-8", errors="replace", timeout=GIT_TIMEOUT_SEC)
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    if proc.returncode != 0:
+        return ""
+    return (proc.stdout or "").strip()
+
+
+def resolve_identity(cli_by: str = "", cli_reason: str = "", cwd: str = "") -> tuple[str, str]:
+    """把显式参数 / 环境 / git 合成一对 (by, reason)；显式参数永远优先。
+
+    顺序即契约（见模块 docstring 的表）：回退只解决「谁去填」，不解决「可以空着」——
+    `by` 落到 `UNKNOWN_ACTOR` 时，`write_all` 在有变化的情况下照样 exit 2。
+    """
+    env = os.environ
+    actor = ((cli_by or "").strip()
+             or (env.get(ENV_ACTOR) or "").strip()
+             or _git_user_name(cwd).strip()
+             or UNKNOWN_ACTOR)
+    reason = ((cli_reason or "").strip()
+              or (env.get(ENV_REASON) or "").strip()
+              or DEFAULT_REASON)
+    return actor, reason
+
+
 def _append_log(root: str, entry: LogEntry) -> int:
     """追加一条日志；追加前先确认既有记录逐条自洽（往被改过的日志上再接一段，等于把改动静音）。"""
     entries, _lines = load_log(root)
@@ -756,10 +848,12 @@ def write_all(root: str, by: str = "", reason: str = "") -> WriteOutcome:
     """重写两份生成物；清单有变化时**先要留痕、后落盘**（顺序本身就是判据）。
 
     1. 扫描 → 渲染 → 与旧清单算差异；
-    2. 有变化：`--by`/`--reason` 缺一 ⇒ UsageError（exit 2），**一个文件都不写**
+    2. 合成身份：`--by` → `TNT_ACTOR` → `git config user.name` → `unknown`；
+       `--reason` → `TNT_REASON` → `DEFAULT_REASON`（显式参数优先，见模块 docstring）；
+    3. 有变化而身份仍是 `unknown` ⇒ UsageError（exit 2），**一个文件都不写**
        （「先写后报错」会留下一个没人记账的新清单，正是要堵的路）；
-    3. 只在内容真的不同时才写盘（幂等运行不碰 mtime）；
-    4. 有变化 ⇒ 追加一条日志；无变化且给了 by/reason 且当前清单还没有对应条目
+    4. 只在内容真的不同时才写盘（幂等运行不碰 mtime）；
+    5. 有变化 ⇒ 追加一条日志；无变化但身份已知且当前清单还没有对应条目
        ⇒ 追加一条**基线**条目（全空差异），首次建立留痕用，不产生噪音。
     """
     scan_result = scan(root)
@@ -770,20 +864,22 @@ def write_all(root: str, by: str = "", reason: str = "") -> WriteOutcome:
 
     change = diff_facts(_manifest_facts(root), scan_result.facts)
 
-    has_by = bool(by.strip())
-    has_reason = bool(reason.strip())
-    if has_by != has_reason:
-        raise UsageError("--by 与 --reason 必须同时提供（只给一个不算留痕）")
-    if has_by:
-        _validate_meta(by, reason)
-    if not change.empty and not has_by:
+    # 自动记账：who/why 由参数/环境/git 合成。显式参数一旦给出就不再回退，
+    # 所以「宿主注入 TNT_ACTOR 而人又手打了 --by」时以人为准。
+    actor, why = resolve_identity(by, reason, cwd=root)
+    known_actor = actor != UNKNOWN_ACTOR
+    if not change.empty and not known_actor:
         raise UsageError(
-            "清单有变化（%s），但没有留痕：必须同时给 --by <谁> 与 --reason <为什么>。"
-            "本次未写任何文件。" % change.render())
+            "清单有变化（%s），但没有可用的责任人：--by 未给、环境 %s 未设、"
+            "`git config user.name` 也读不到。本次未写任何文件。"
+            "（自动记账由宿主钩子注入 %s/%s；手工重生成请用 --by <谁> --reason <为什么>）"
+            % (change.render(), ENV_ACTOR, ENV_ACTOR, ENV_REASON))
+    need_log = (not change.empty) or known_actor
+    if need_log:
+        _validate_meta(actor, why)
 
     # 记账前的可读性检查放在落盘之前：日志读不懂就不该产生「无人记账的新清单」。
     log_path = _path(root, LOG_REL)
-    need_log = (not change.empty) or has_by
     if need_log:
         entries, _lines = load_log(root)
         defects = _log_defects(entries)
@@ -808,14 +904,14 @@ def write_all(root: str, by: str = "", reason: str = "") -> WriteOutcome:
     logged = False
     if not change.empty:
         prev = entries[-1].entry_sha256 if entries else ""
-        entry = LogEntry.build(by=by.strip(), reason=reason.strip(), change=change,
+        entry = LogEntry.build(by=actor, reason=why, change=change,
                                manifest_sha256=manifest_sha, prev=prev)
         _append_log(root, entry)
         logged = True
-    elif has_by and not logged_already and os.path.isfile(jsonl_path):
+    elif known_actor and not logged_already and os.path.isfile(jsonl_path):
         # 基线条目：内容没变，但这条清单此前没有任何记账 —— 补一条 why，不产生噪音。
         prev = entries[-1].entry_sha256 if entries else ""
-        entry = LogEntry.build(by=by.strip(), reason=reason.strip(), change=ChangeSet(),
+        entry = LogEntry.build(by=actor, reason=why, change=ChangeSet(),
                                manifest_sha256=manifest_sha, prev=prev)
         _append_log(root, entry)
         logged = True
@@ -823,13 +919,15 @@ def write_all(root: str, by: str = "", reason: str = "") -> WriteOutcome:
     # 条数按**落盘后**的日志实读：无变化时不加载日志，用缓存值会报成 0 条。
     return WriteOutcome(facts=len(scan_result.facts), written=written, change=change,
                         logged=logged, manifest_sha256=manifest_sha,
-                        log_lines=len(load_log(root)[0]))
+                        log_lines=len(load_log(root)[0]), by=actor, reason=why)
 
 
 # ---------------------------------------------------------------- 输出
 def _summary(scan_result: Scan) -> str:
+    """通过行的人读摘要：总数 + 逐根文件数（某一棵树扫漏了不能伪装成「一致」）。"""
     total = sum(f.size for f in scan_result.facts)
-    return "%d 个事实文件 / %d 字节" % (len(scan_result.facts), total)
+    per_root = " · ".join("%s %d" % (rel, scan_result.roots.get(rel, 0)) for rel in COVERED_ROOTS)
+    return "%d 个事实文件 / %d 字节（%s）" % (len(scan_result.facts), total, per_root)
 
 
 def _payload(ev: Evaluation) -> dict:
@@ -837,6 +935,7 @@ def _payload(ev: Evaluation) -> dict:
         "ok": not ev.failed,
         "facts": len(ev.scan.facts),
         "bytes": sum(f.size for f in ev.scan.facts),
+        "covered": {rel: ev.scan.roots.get(rel, 0) for rel in COVERED_ROOTS},
         "drift": [{"kind": i.kind, "path": i.path, "note": i.note} for i in ev.drift],
         "stale": [{"kind": i.kind, "path": i.path, "note": i.note} for i in ev.stale],
         "log": {"lines": ev.log_lines, "last_manifest_sha256": ev.log_last_manifest},
@@ -896,7 +995,7 @@ def _do_write(root: str, as_json: bool, by: str, reason: str) -> int:
     if as_json:
         payload = {"ok": True, "facts": out.facts, "written": out.written,
                    "manifest_sha256": out.manifest_sha256, "log_appended": out.logged,
-                   "log_lines": out.log_lines}
+                   "log_lines": out.log_lines, "by": out.by, "reason": out.reason}
         payload.update(out.change.to_json())
         print(json.dumps(payload, ensure_ascii=False))
     else:
@@ -908,20 +1007,30 @@ def _do_write(root: str, as_json: bool, by: str, reason: str) -> int:
         print("wrote %d file(s)（%s / %s，%d facts）"
               % (out.written, JSONL_REL, TNT_REL, out.facts))
         if out.logged:
-            print("log: +1 -> %s（%d 条，manifest %s）"
-                  % (LOG_REL, out.log_lines, out.manifest_sha256[:19] + "…"))
+            print("log: +1 -> %s（%d 条，manifest %s，by=%s reason=%s）"
+                  % (LOG_REL, out.log_lines, out.manifest_sha256[:19] + "…",
+                     out.by, out.reason[:60]))
         else:
             print("log: 未追加（无变化，幂等）—— %s 仍是 %d 条" % (LOG_REL, out.log_lines))
     return EXIT_OK
 
 
 # ---------------------------------------------------------------- selfcheck
-#: 夹具 3 文件：故意含空格与中文（locator 原样写入能否被 tnt 接受，是这层的边界之一）。
+#: 夹具文件（**仓内相对路径**）：故意含空格与中文（locator 原样写入能否被 tnt 接受，
+#: 是这层的边界之一）。三棵覆盖根各放至少一份 —— 扩面后的判据必须在夹具里就有判定对象；
+#: `docs/报告/` 与 `docs/根.md` 是刻意放的**范围外**对照，用来钉住「边界没有跟着一起放大」。
 SELFCHECK_FILES = {
-    "a.md": "# 甲\n\nASCII 内容。\n",
-    "b.json": '{"k": 1}\n',
-    "子目录/中文 名.yaml": "键: 值\n",
+    "docs/事实源/a.md": "# 甲\n\nASCII 内容。\n",
+    "docs/事实源/b.json": '{"k": 1}\n',
+    "docs/事实源/子目录/中文 名.yaml": "键: 值\n",
+    "docs/规范/规则.md": "# 规则\n\n一、正文。\n",
+    "docs/记录/流水.md": "# 流水\n\n> 2026-12-12 一条。\n",
+    "docs/报告/结论.md": "# 结论\n\n> 夹具：报告不在覆盖范围。\n",
+    "docs/根说明.md": "# 根说明\n\n> 夹具：docs 根不在覆盖范围。\n",
 }
+
+#: 被排除的子树（会自我改写，纳入就等于让判据天天红）：夹具里要有一份来证明它真被跳过。
+SELFCHECK_MACHINE_FILE = "docs/事实源/机器/fixture.md"
 
 #: 自检用的留痕身份：`at` 由 `_now_utc()` 生成（夹具里不判时间，只判结构与链）。
 SELFCHECK_BY = "selfcheck"
@@ -929,13 +1038,54 @@ SELFCHECK_REASON = "夹具初始承诺（自检专用，不入仓）"
 
 
 def build_fixture(base: str) -> str:
-    """在 base 下造最小事实源夹具；返回 base。"""
-    scope = os.path.join(base, SCOPE_REL.replace("/", os.sep))
+    """在 base 下造最小夹具（三棵树 + 范围外对照 + 排除目录）；返回 base。"""
     for rel, text in SELFCHECK_FILES.items():
-        full = os.path.join(scope, rel.replace("/", os.sep))
+        full = _path(base, rel)
         os.makedirs(os.path.dirname(full), exist_ok=True)
         _write_text(full, text)
+    machine = _path(base, SELFCHECK_MACHINE_FILE)
+    os.makedirs(os.path.dirname(machine), exist_ok=True)
+    _write_text(machine, "# 机器记忆（夹具）\n")
     return base
+
+
+@contextlib.contextmanager
+def _no_ambient_identity():
+    """把「环境/git 能提供身份」这条通道临时堵死，用于测「身份未知必须 exit 2」。
+
+    自动记账落地后，身份有三个来源：参数、环境、git。要证明「三者都没有时必须失败」，
+    就必须把后两条也按住 —— 否则这条自检在配了 `git config user.name` 的机器上会
+    直接变成「通过」，而它测的东西一条都没测到。
+    """
+    saved_env = {name: os.environ.pop(name, None) for name in (ENV_ACTOR, ENV_REASON)}
+    saved_fn = globals()["_git_user_name"]
+    globals()["_git_user_name"] = lambda *_a, **_k: ""
+    try:
+        yield
+    finally:
+        globals()["_git_user_name"] = saved_fn
+        for name, value in saved_env.items():
+            if value is not None:
+                os.environ[name] = value
+
+
+@contextlib.contextmanager
+def _ambient_identity(actor: str, reason: str | None = None):
+    """注入宿主那条通道（`TNT_ACTOR` / `TNT_REASON`），退出时还原 —— 自检不许污染进程。"""
+    saved = {name: os.environ.get(name) for name in (ENV_ACTOR, ENV_REASON)}
+    os.environ[ENV_ACTOR] = actor
+    if reason is None:
+        os.environ.pop(ENV_REASON, None)
+    else:
+        os.environ[ENV_REASON] = reason
+    try:
+        yield
+    finally:
+        for name, value in saved.items():
+            if value is None:
+                os.environ.pop(name, None)
+            else:
+                os.environ[name] = value
 
 
 def _rc(root: str) -> tuple[int, list[Issue]]:
@@ -1079,14 +1229,19 @@ def selfcheck() -> int:
 
     # ---- 留痕（2026-12-12）：七例，覆盖「洗白路径」的六个关键点 -------------------
     def case_write_without_meta(base: str):
-        """有变化、缺 --by/--reason ⇒ exit 2，且**一个字节都没写**（不许先写后报错）。"""
+        """有变化、且**三条身份通道全空**（参数/环境/git）⇒ exit 2，且一个字节都没写。
+
+        自动记账落地后身份有回退链；本例如不按住环境与 git，在配了 `git config
+        user.name` 的机器上会「通过」得莫名其妙 —— 它测的是「三者皆无时必须失败」。
+        """
         _patch_byte(base, "docs/事实源/a.md", 2, b"A")
         before = {
             "jsonl": _read_bytes(_path(base, JSONL_REL)),
             "tnt": _read_bytes(_path(base, TNT_REL)),
             "log": _read_bytes(_path(base, LOG_REL)),
         }
-        rc, out = _cli(base, "--write")
+        with _no_ambient_identity():
+            rc, out = _cli(base, "--write")
         after = {
             "jsonl": _read_bytes(_path(base, JSONL_REL)),
             "tnt": _read_bytes(_path(base, TNT_REL)),
@@ -1182,6 +1337,65 @@ def selfcheck() -> int:
         ok = rc == EXIT_OK and after == before and same
         return ok, "rc=%d log %d→%d jsonl未变=%s" % (rc, before, after, same)
 
+    # ---- 覆盖面 + 自动记账（2026-12-12）：六例 -----------------------------------
+    def _byte_changed_at(base: str, rel: str):
+        """把 rel 的第 0 个字节换成 `Z`（大小不变的「改了一处」形态），再判是否点名。"""
+        _patch_byte(base, rel, 0, b"Z")
+        rc, issues = _rc(base)
+        named = any(i.kind == "字节变" and i.path == rel for i in issues)
+        return rc == EXIT_DRIFT and named, "rc=%d issues=%s" % (rc, kinds(issues))
+
+    def case_rule_tree_covered(base: str):
+        """`docs/规范/` 已进覆盖：改它的一个字节必须点名 `字节变`（扩面的正面例）。"""
+        return _byte_changed_at(base, "docs/规范/规则.md")
+
+    def case_record_tree_covered(base: str):
+        """`docs/记录/` 已进覆盖：同上（第二棵新树单独验，避免只验了第一棵）。"""
+        return _byte_changed_at(base, "docs/记录/流水.md")
+
+    def case_out_of_scope_untouched(base: str):
+        """`docs/报告/` 与 `docs/` 根**不在**范围：改它们的字节仍应绿（边界没跟着放大）。"""
+        _patch_byte(base, "docs/报告/结论.md", 0, b"Z")
+        _patch_byte(base, "docs/根说明.md", 0, b"Z")
+        rc, issues = _rc(base)
+        return rc == EXIT_OK and not issues, "rc=%d issues=%s" % (rc, kinds(issues))
+
+    def case_machine_dir_excluded(base: str):
+        """`机器/` 必须仍被排除：往那里新增文件不改判决，且 `SKIP` 里有它。"""
+        _write_text(_path(base, "docs/事实源/机器/新记忆.md"), "# 新记忆（夹具）\n")
+        rc, issues = _rc(base)
+        skipped = any(path.endswith("机器/") for path, _why in scan(base).excluded)
+        return rc == EXIT_OK and not issues and skipped, \
+            "rc=%d issues=%s 机器/在SKIP=%s" % (rc, kinds(issues), skipped)
+
+    def case_env_fallback(base: str):
+        """宿主只注入 `TNT_ACTOR`（不给 `TNT_REASON`）⇒ 照样记账：by=宿主身份、reason=默认值。"""
+        _patch_byte(base, "docs/事实源/a.md", 0, b"Z")
+        before = _log_line_count(base)
+        with _ambient_identity("session:s-selfcheck", None):
+            rc, out = _cli(base, "--write")
+        after = _log_line_count(base)
+        entries = load_log(base)[0]
+        last = entries[-1] if entries else None
+        ok = (rc == EXIT_OK and after == before + 1 and last is not None
+              and last.by == "session:s-selfcheck" and last.reason == DEFAULT_REASON)
+        check_rc, _check_out = _cli(base, "--check")
+        return ok and check_rc == EXIT_OK, \
+            "write_rc=%d log %d→%d by=%r reason=%r check_rc=%d" \
+            % (rc, before, after, last.by if last else None, last.reason if last else None, check_rc)
+
+    def case_cli_beats_env(base: str):
+        """显式 `--by/--reason` 优先于环境：宿主注入不能盖掉人的明确署名。"""
+        _patch_byte(base, "docs/事实源/a.md", 0, b"Z")
+        with _ambient_identity("session:must-not-win", "env:must-not-win"):
+            rc, _out = _cli(base, "--write", "--by", "cli-wins", "--reason", "cli 显式优先")
+        entries = load_log(base)[0]
+        last = entries[-1] if entries else None
+        ok = rc == EXIT_OK and last is not None and last.by == "cli-wins" \
+            and last.reason == "cli 显式优先"
+        return ok, "write_rc=%d by=%r reason=%r" % (
+            rc, last.by if last else None, last.reason if last else None)
+
     run_case("clean", case_clean)
     run_case("byte-changed", case_byte_changed)
     run_case("size-changed", case_size_changed)
@@ -1198,6 +1412,12 @@ def selfcheck() -> int:
     run_case("log-entry-by-tampered", case_log_entry_by_tampered)
     run_case("log-entry-sha-tampered", case_log_entry_sha_tampered)
     run_case("write-no-change-no-args", case_write_no_change_no_args)
+    run_case("rule-tree-covered", case_rule_tree_covered)
+    run_case("record-tree-covered", case_record_tree_covered)
+    run_case("out-of-scope-untouched", case_out_of_scope_untouched)
+    run_case("machine-dir-excluded", case_machine_dir_excluded)
+    run_case("env-fallback", case_env_fallback)
+    run_case("cli-beats-env", case_cli_beats_env)
 
     failed = [(n, d) for n, ok, d in cases if not ok]
     for name, ok, detail in cases:
@@ -1211,17 +1431,21 @@ def selfcheck() -> int:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         prog="fact-tokens",
-        description="事实层字节承诺生成器（docs/事实源 的 path#sha256，排除 机器/）")
+        description="事实层字节承诺生成器（%s 的 path#sha256，排除 机器/）"
+                    % " + ".join(COVERED_ROOTS))
     ap.add_argument("--root", default=os.path.abspath(
         os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")),
         help="仓根（默认由脚本位置反推）")
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="只读核对（默认模式）")
     mode.add_argument("--write", action="store_true",
-                      help="重写 jsonl 与 tnt；清单有变化时必须同时给 --by/--reason")
+                      help="重写 jsonl 与 tnt；清单有变化时必须能确定责任人（--by 或 %s）"
+                           % ENV_ACTOR)
     mode.add_argument("--selfcheck", action="store_true", help="夹具自证：篡改必红 / 干净必绿")
-    ap.add_argument("--by", default="", help="重生成的责任人（--write 有变化时必填，进日志）")
-    ap.add_argument("--reason", default="", help="重生成的原因（--write 有变化时必填，进日志）")
+    ap.add_argument("--by", default=None,
+                    help="重生成的责任人；缺省依次回退 %s / git config user.name" % ENV_ACTOR)
+    ap.add_argument("--reason", default=None,
+                    help="重生成的原因；缺省依次回退 %s / 「%s」" % (ENV_REASON, DEFAULT_REASON))
     ap.add_argument("--json", action="store_true", help="机读输出")
     args = ap.parse_args(argv)
 
@@ -1233,8 +1457,8 @@ def main(argv: list[str] | None = None) -> int:
         print("ENV ERROR: root 不存在：%s" % root)
         return EXIT_ENV
     if args.write:
-        return _do_write(root, args.json, args.by, args.reason)
-    if args.by or args.reason:
+        return _do_write(root, args.json, args.by or "", args.reason or "")
+    if (args.by or "").strip() or (args.reason or "").strip():
         # `--check` 不产生记录；带了这两个参数说明用户以为在 --write —— 明说，不静默吞掉。
         print("USAGE ERROR: --by/--reason 只用于 --write（--check 只读，不记账）",
               file=sys.stderr)

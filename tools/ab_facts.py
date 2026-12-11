@@ -35,6 +35,12 @@
 字节清单留痕日志 `facts/fact-tokens.log.jsonl` 一起复制，再手工造最小
 `INDEX.md` / `SPEC-204` / `SVG` / `PORTFOLIO.md` / `记录/交接` 夹具。四处刻意的设计：
 
+> 2026-12-12 起字节承诺的覆盖从「事实源一棵树」扩到 `事实源` + `规范` + `记录` 三棵
+> （`tools/fact_tokens.py` 的 `COVERED_ROOTS`）。夹具仍然只从真仓**复制** `事实源`，
+> `规范` / `记录` 由夹具自己造最小件 —— 判决的输入必须是夹具能解释的字节，
+> 复制真仓的 96 份记录进来只会让夹具的 INDEX/D7 判定变复杂，而矩阵要判的五类故障一件
+> 都不在记录里。
+
 1. **仓数写 7**（真仓是 60）：任何一格只要偷偷读了真仓的数，会立刻红成夹具故障 —— 而不是
    悄悄给出一个看着合理的判决。
 2. **old 层子进程显式 `--root <夹具根>`**：`docs_index.py` 的 `--root` 缺省值是**由脚本位置
@@ -59,6 +65,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import io
 import json
 import os
@@ -93,6 +100,32 @@ MAX_FIXTURE_BASELINE = 8
 
 SRC_SCOPE_REL = "docs/事实源"
 EXCLUDE_DIR_NAMES = frozenset({"机器"})
+#: 动态载入生成器时用的模块名（进 `sys.modules`：`fact_tokens` 用了 `@dataclass`）。
+_SCOPE_MODULE = "_ab_facts_scope"
+_COVERED_CACHE: tuple[str, ...] | None = None
+
+
+def covered_roots() -> tuple[str, ...]:
+    """从 `tools/fact_tokens.py` 读覆盖根 —— **只用于统计与文案**，判决仍走子进程。
+
+    不在这里抄一份常量：抄一份就是两处漂移的开始，而这份报告的价值恰恰在「口径同源」。
+    读不到就退化成只剩 `SRC_SCOPE_REL`（即旧口径），并在报告里如实写退化后的数 ——
+    但 `fact_tokens --check` 仍是判决的唯一来源，退化不会让任何一格变绿。
+    """
+    global _COVERED_CACHE
+    if _COVERED_CACHE is not None:
+        return _COVERED_CACHE
+    try:
+        spec = importlib.util.spec_from_file_location(_SCOPE_MODULE, FACT_TOKENS)
+        if spec is None or spec.loader is None:
+            raise ImportError("无法从 %s 载入 spec" % FACT_TOKENS)
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[_SCOPE_MODULE] = module
+        spec.loader.exec_module(module)
+        _COVERED_CACHE = tuple(module.COVERED_ROOTS)
+    except Exception:  # noqa: BLE001  退化而不是中断：统计口径不该让矩阵跑不起来
+        _COVERED_CACHE = (SRC_SCOPE_REL,)
+    return _COVERED_CACHE
 
 #: 已提交的字节清单留痕日志：夹具必须带上（见模块 docstring 第 4 点）。
 MANIFEST_LOG_REL = "facts/fact-tokens.log.jsonl"
@@ -126,7 +159,8 @@ class Fixture:
     """夹具元信息（报告里要写清楚「判的是什么」，不写就等于没有夹具）。"""
 
     root: str
-    facts: int = 0                 # 复制过来的事实源文件数（不含 机器/）
+    facts: int = 0                 # 受字节承诺的文件数（三棵树，不含 机器/）
+    copied: int = 0                # 其中从真仓复制过来的 `事实源` 份数
     file_total: int = 0            # docs/ 下全部文件数
     counts: dict[str, int] = field(default_factory=dict)
     excluded: list[str] = field(default_factory=list)
@@ -280,7 +314,8 @@ def build_fixture(dest: str, source_root: str) -> Fixture:
     _write(os.path.join(docs, "INDEX.md"), index)
 
     baseline = _freeze_baseline(dest)
-    return Fixture(root=dest, facts=_count_scope(os.path.join(docs, "事实源")),
+    return Fixture(root=dest, facts=_count_covered(dest),
+                   copied=_count_scope(os.path.join(docs, "事实源")),
                    file_total=len(registered), counts=counts,
                    excluded=sorted(EXCLUDE_DIR_NAMES), baseline=baseline)
 
@@ -321,6 +356,20 @@ def _count_scope(scope: str) -> int:
     for cur, dirs, files in os.walk(scope, followlinks=False):
         dirs[:] = [d for d in dirs if d not in EXCLUDE_DIR_NAMES]
         total += len(files)
+    return total
+
+
+def _count_covered(root: str) -> int:
+    """夹具里**受字节承诺**的文件数：按生成器的覆盖根逐个走（口径同源，见 `covered_roots`）。
+
+    `root` 是**夹具仓根**（不是 `docs/`）—— 覆盖根本身就带 `docs/` 前缀，
+    多拼一层就会静默数出 0 份，那正是「报告写着 A、被判的是 B」的典型口径错误。
+    """
+    total = 0
+    for rel in covered_roots():
+        scope = os.path.join(root, rel.replace("/", os.sep))
+        if os.path.isdir(scope):
+            total += _count_scope(scope)
     return total
 
 
@@ -581,10 +630,13 @@ def render_report(cells: list[Cell], fx_meta: Fixture, source_root: str) -> str:
                % (tally[BOTH_RED], tally[SEMANTIC_ONLY], tally[BYTES_ONLY], tally[BOTH_GREEN]))
     out.append("")
     out.append("## 1. 夹具与口径\n")
-    out.append("- 复制 `%s/**`（排除 %s）：**%d** 份事实文件；`docs/` 下共 %d 份文件。"
+    out.append("- 复制 `%s/**`（排除 %s）：**%d** 份；夹具里受字节承诺的三棵树共 **%d** 份"
+               "（`事实源` 那份 + 夹具自造的 `规范`/`记录` 最小件）；`docs/` 下共 %d 份文件。"
+               "覆盖根由 `tools/fact_tokens.py` 的 `COVERED_ROOTS` 读入（%s），不在此处另抄一份。"
                % (SRC_SCOPE_REL,
                   "、".join("`%s/`" % d for d in fx_meta.excluded) or "（无）",
-                  fx_meta.facts, fx_meta.file_total))
+                  fx_meta.copied, fx_meta.facts, fx_meta.file_total,
+                  " + ".join("`%s`" % r for r in covered_roots())))
     out.append("- 手工造：`INDEX.md`（逐份登记，覆盖行 根 %d + 规范 %d + 事实源 %d + 记录 %d + 报告 %d）· "
                "`规范/SPEC-204-系统架构.md` · `architecture/system-architecture.svg` · "
                "`PORTFOLIO.md` · `记录/交接/2026-11.md`。"
@@ -665,7 +717,9 @@ def render_report(cells: list[Cell], fx_meta: Fixture, source_root: str) -> str:
                "一份内容本身就是错的文件，字节层永远绿。")
     out.append("- **`机器/` 子树**：它会自我改写（各机自持），纳入就会被天天覆盖 ⇒ 显式排除并在"
                "`--check` 输出里 `SKIP` 留痕，不静默跳过。")
-    out.append("- **范围外文件**：`docs/INDEX.md`、`docs/规范/**`、`docs/记录/**` 都不在字节承诺里。"
+    out.append("- **范围外文件**：`docs/` 根那几份（`INDEX.md` / `README.md` / `MEMORY.md` / "
+               "`新人开发上手指南.md`）与 `docs/报告/**` 不在字节承诺里 —— 2026-12-12 起 "
+               "`docs/规范/**` 与 `docs/记录/**` **已纳入**（`COVERED_ROOTS` 三棵树）。"
                "所以第 4 格（改 INDEX 计数）的红**全部**来自计数层，字节层没有贡献 —— 这一格的"
                "红不能算作新增层的功劳。")
     out.append("- **「重生成后的坏字节」**：先改正文再跑 `--write`，字节层就绿了（第 5 格即此形态）。"
