@@ -112,6 +112,9 @@ APOLOGY = """\
 > 本文件由 `python tools/ab_facts.py --report <本路径>` 生成，**无时间戳**：
 > 矩阵是判据的一部分（同一份输入必须产出同一份字节），不是某次跑批的快照。
 >
+> 落点：`docs/报告/`。0.24.x 起报告成为文档枢纽的**第五类**目录（与「记录」并列：
+> 记录是流水证据，报告是结论陈述），此前本文件落在 `记录/审计/` 是因为当时的契约只认四类。
+>
 > 本文**不写**「两层 100% 等价」。等价性只在下面的矩阵里**逐格**声明：
 > 每一格是一个场景，class 是该场景下两层的实际判决组合。
 """
@@ -247,7 +250,10 @@ def build_fixture(dest: str, source_root: str) -> Fixture:
     files = _walk_docs(docs)          # 含刚写进去的三份；INDEX.md 尚未落盘
     # 根文件里 INDEX.md 自己也要登记（D1 对根文件一视同仁），故手工补进来。
     registered = sorted(set(files) | {"INDEX.md"})
-    counts = {"根": 0, "规范": 0, "事实源": 0, "记录": 0}
+    # ⚠ 五类份数（2026-12-12 起「报告」是第五类）：这里的键必须与
+    # `docs_index.check_d8` 的 `actual` 一致，否则夹具的覆盖行会缺一段，
+    # 新口径的 `COUNT_LINE` 定位不到 ⇒ clean 格被计数层误判成红。
+    counts = {"根": 0, "规范": 0, "事实源": 0, "记录": 0, "报告": 0}
     for rel in registered:
         cat = _category(rel)
         if cat in counts:
@@ -259,12 +265,14 @@ def build_fixture(dest: str, source_root: str) -> Fixture:
     index = "\n".join([
         "# 文档总目录（夹具 INDEX）",
         "",
-        "> **覆盖** 根 %d + 规范 %d + 事实源 %d + 记录 %d = **%d 份**"
-        % (counts["根"], counts["规范"], counts["事实源"], counts["记录"], total),
+        "> **覆盖** 根 %d + 规范 %d + 事实源 %d + 记录 %d + 报告 %d = **%d 份**"
+        % (counts["根"], counts["规范"], counts["事实源"], counts["记录"], counts["报告"], total),
         "",
         "## 二、规范（`规范/`，%d 份）" % counts["规范"],
         "",
         "## 三、事实源（`事实源/`，%d 份）" % counts["事实源"],
+        "",
+        "## 五、报告（`报告/`，%d 份）" % counts["报告"],
         "",
         *rows,
         "",
@@ -577,11 +585,12 @@ def render_report(cells: list[Cell], fx_meta: Fixture, source_root: str) -> str:
                % (SRC_SCOPE_REL,
                   "、".join("`%s/`" % d for d in fx_meta.excluded) or "（无）",
                   fx_meta.facts, fx_meta.file_total))
-    out.append("- 手工造：`INDEX.md`（逐份登记，覆盖行 根 %d + 规范 %d + 事实源 %d + 记录 %d）· "
+    out.append("- 手工造：`INDEX.md`（逐份登记，覆盖行 根 %d + 规范 %d + 事实源 %d + 记录 %d + 报告 %d）· "
                "`规范/SPEC-204-系统架构.md` · `architecture/system-architecture.svg` · "
                "`PORTFOLIO.md` · `记录/交接/2026-11.md`。"
                % (fx_meta.counts.get("根", 0), fx_meta.counts.get("规范", 0),
-                  fx_meta.counts.get("事实源", 0), fx_meta.counts.get("记录", 0)))
+                  fx_meta.counts.get("事实源", 0), fx_meta.counts.get("记录", 0),
+                  fx_meta.counts.get("报告", 0)))
     out.append("- 夹具仓数写 **%d**（真仓不是这个数）：任何一格若读了真仓的数据，会立刻红成"
                "夹具故障，而不是悄悄给出一个「看着合理」的判决。" % FIXTURE_REPOS)
     out.append("- old 层跑的是**子进程**：`docs_index.py --root <夹具根> --no-aliases`，"
@@ -687,7 +696,7 @@ def render_report(cells: list[Cell], fx_meta: Fixture, source_root: str) -> str:
     out.append("")
     out.append("## 6. 复跑\n")
     out.append("```")
-    out.append("python tools/ab_facts.py --report docs/reports/AB-事实层-spike.md")
+    out.append("python tools/ab_facts.py --report docs/报告/AB-事实层-spike_2026-12-11.md")
     out.append("python tools/ab_facts.py --keep .tmp/ab-facts      # 留夹具，逐格自查")
     out.append("python tools/ab_facts.py --json                    # 机读")
     out.append("```")

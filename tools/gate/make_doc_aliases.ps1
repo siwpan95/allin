@@ -11,6 +11,7 @@
         docs/规范/   -> docs/spec/
         docs/事实源/ -> docs/facts/
         docs/记录/   -> docs/records/
+        docs/报告/   -> docs/reports/     （2026-12-12 起第五类）
         docs/历史/   -> docs/md/
 
     为什么用 junction 而不是复制：同一份内容进两次库违反「单一事实源」。
@@ -53,6 +54,7 @@ $map = [ordered]@{
     '规范'   = 'spec'
     '事实源' = 'facts'
     '记录'   = 'records'
+    '报告'   = 'reports'
     '历史'   = 'md'
 }
 

@@ -82,6 +82,8 @@ bin-release/
 /docs/spec/
 /docs/facts/
 /docs/records/
+# 2026-12-12 起「报告」是第五类（中文真身 `docs/报告/` 入库，ASCII 别名 `docs/reports/` 不入库）
+/docs/reports/
 /docs/md/
 
 # ===== 门禁运行产物与基线（2026-09-28）=====

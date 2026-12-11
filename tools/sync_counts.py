@@ -12,7 +12,10 @@
 
 ## 份数口径（必须与 D8 逐项相同）
 
-四类份数 = 按 `docs/` 相对路径的**第一段**分类，`历史/` 与四个 ASCII 别名不参与。
+**五类**份数 = 按 `docs/` 相对路径的**第一段**分类，`历史/` 与五个 ASCII 别名不参与。
+2026-12-12 起「报告」是第五类（`报告/`，别名 `reports/`）—— 本脚本不自己决定分类，
+只跟着 `docs_index.py::ALIASES` 与 `COUNT_LINE` 走：那边扩一类，这里自动跟上
+（`counts` 字典仍然是本脚本自己的，扩类时必须同步，见 `_compute_counts`）。
 这个口径的唯一真相是 `tools/gate/docs_index.py::check_d8` —— 所以本脚本在能导入
 门禁时**直接复用它的 `iter_docs_files` 与 `COUNT_LINE`**，不另写一套 walk：
 两套 walk 一旦分叉，「生成器写进去的数」与「判据算出来的数」会互相对不上，
@@ -66,16 +69,18 @@ PF_HEAD_LINES = 15
 #: 别名目录既可能是 junction（落在 dirs 里）也可能是符号链接/断链（落在 files 里），
 #: 一律按名字跳过，避免把同一份内容数两遍 —— 这条理由与门禁那份完全相同。
 HIST_DIR = "历史"
-ALIASES = {"spec": "规范", "facts": "事实源", "records": "记录", "md": "历史"}
+ALIASES = {"spec": "规范", "facts": "事实源", "records": "记录", "reports": "报告", "md": "历史"}
 
-#: 与 `docs_index.COUNT_LINE` 逐字相同的副本（兜底用）。
+#: 与 `docs_index.COUNT_LINE` 逐字相同的副本（兜底用）。2026-12-12 起五段：
+#: `根 X + 规范 Y + 事实源 Z + 记录 W + 报告 V = **T 份**`（分组 1–6，合计是第 6 组）。
 COUNT_LINE = re.compile(
     r"覆盖\*\*[^\n]*?根\s*(\d+)[^\d\n]+规范\s*(\d+)[^\d\n]+事实源\s*(\d+)[^\d\n]+记录\s*(\d+)"
-    r"\s*=\s*\*\*(\d+)\s*份\*\*")
+    r"[^\d\n]+报告\s*(\d+)\s*=\s*\*\*(\d+)\s*份\*\*")
 
 RE_HEAD_SPEC = re.compile(r"^(##[^\n]*规范（`规范/`，)(\d+)( 份)", re.MULTILINE)
 RE_HEAD_FACT = re.compile(r"^(##[^\n]*事实源（`事实源/`，)(\d+)( 份)", re.MULTILINE)
 RE_HEAD_REC = re.compile(r"^(##[^\n]*记录（`记录/`，)(\d+)( 份)", re.MULTILINE)
+RE_HEAD_REP = re.compile(r"^(##[^\n]*报告（`报告/`，)(\d+)( 份)", re.MULTILINE)
 
 #: SVG 里「N 仓 · 公开 N」是同一句话里的两个事实，两个数字必须一起换；
 #: 用「仓 · 公开」这个相邻结构做锚点，避开图里其它 `公开` 字样（如 Gitee API 公开数）。
@@ -194,8 +199,12 @@ def _load_docs_index():
 
 
 def _compute_counts(docs: str, collector) -> dict[str, int]:
-    """四类份数 —— 分类口径与 `docs_index.check_d8` 同一行代码。"""
-    counts = {"root": 0, "规范": 0, "事实源": 0, "记录": 0}
+    """五类份数 —— 分类口径与 `docs_index.check_d8` 同一行代码。
+
+    ⚠ 字典的键必须与 `docs_index.check_d8` 的 `actual` 完全一致（含 `报告`）：
+    少一类不会报错，只会让那一类「永远算成 0」而被静默跳过 —— 那正是本脚本要消灭的盲门。
+    """
+    counts = {"root": 0, "规范": 0, "事实源": 0, "记录": 0, "报告": 0}
     for rel in sorted(collector(docs)):
         head = rel.split("/")[0]
         if "/" not in rel:
@@ -252,10 +261,12 @@ def _build_points(root: str, counts: dict[str, int], total: int, repos: int,
         SyncPoint(INDEX_REL, "INDEX 覆盖行·规范", count_line, 2, counts["规范"]),
         SyncPoint(INDEX_REL, "INDEX 覆盖行·事实源", count_line, 3, counts["事实源"]),
         SyncPoint(INDEX_REL, "INDEX 覆盖行·记录", count_line, 4, counts["记录"]),
-        SyncPoint(INDEX_REL, "INDEX 覆盖行·合计", count_line, 5, total),
+        SyncPoint(INDEX_REL, "INDEX 覆盖行·报告", count_line, 5, counts["报告"]),
+        SyncPoint(INDEX_REL, "INDEX 覆盖行·合计", count_line, 6, total),
         SyncPoint(INDEX_REL, "INDEX 节标题·规范", RE_HEAD_SPEC, 2, counts["规范"]),
         SyncPoint(INDEX_REL, "INDEX 节标题·事实源", RE_HEAD_FACT, 2, counts["事实源"]),
         SyncPoint(INDEX_REL, "INDEX 节标题·记录", RE_HEAD_REC, 2, counts["记录"], optional=True),
+        SyncPoint(INDEX_REL, "INDEX 节标题·报告", RE_HEAD_REP, 2, counts["报告"]),
         SyncPoint(SVG_REL, "SVG 仓数", RE_SVG_PAIR, 1, repos),
         SyncPoint(SVG_REL, "SVG 公开仓数", RE_SVG_PAIR, 3, repos),
         SyncPoint(spec_rel, "SPEC-204 仓数", RE_SPEC_REPOS, 1, repos),
@@ -349,8 +360,8 @@ def apply_points(ctx: Ctx) -> dict[str, int]:
 # ---------------------------------------------------------------- 输出
 def _summary_line(ctx: Ctx) -> str:
     c = ctx.counts
-    return ("根 %d + 规范 %d + 事实源 %d + 记录 %d = %d 份；仓数 %d"
-            % (c["root"], c["规范"], c["事实源"], c["记录"], ctx.total, ctx.repos))
+    return ("根 %d + 规范 %d + 事实源 %d + 记录 %d + 报告 %d = %d 份；仓数 %d"
+            % (c["root"], c["规范"], c["事实源"], c["记录"], c["报告"], ctx.total, ctx.repos))
 
 
 def _points_line(ctx: Ctx) -> str:
@@ -426,16 +437,19 @@ FIXTURE_ROOT = 2      # docs/README.md + docs/INDEX.md
 FIXTURE_SPEC = 1
 FIXTURE_FACT = 1
 FIXTURE_REC = 1
+FIXTURE_REP = 1       # 第五类：报告（2026-12-12 起）
 FIXTURE_REPOS = 60
 
 
 def build_fixture(base: str) -> None:
-    """最小可核对夹具：INDEX（覆盖行 + 三节标题）+ SVG + SPEC-204 + PORTFOLIO。
+    """最小可核对夹具：INDEX（覆盖行 + 四节标题）+ SVG + SPEC-204 + PORTFOLIO。
 
     故意放一份 `历史/旧文.md`：它必须**不被计入**任何一类份数，否则口径就与 D8 分叉了。
+    第五类（报告）也放一份真文件：`报告` 的自述若没有可比对的实物，这一项的核对
+    永远是 0 == 0（写了但从不执行）。
     """
     docs = os.path.join(base, "docs")
-    for sub in ("规范", "事实源", "记录", "历史"):
+    for sub in ("规范", "事实源", "记录", "报告", "历史"):
         os.makedirs(os.path.join(docs, sub), exist_ok=True)
     _write(os.path.join(base, PORTFOLIO_REL),
            "# 组合索引\n\n**共 %d 个仓库**（公开 %d · 私有 0）。\n" % (FIXTURE_REPOS, FIXTURE_REPOS))
@@ -448,14 +462,15 @@ def build_fixture(base: str) -> None:
            "> **编号** SPEC-204\n\n夹具是 %d 个 Gitee 仓（夹具口径，2026-01-01）。\n" % FIXTURE_REPOS)
     _write(os.path.join(docs, "事实源", "夹具事实.md"), "# 夹具事实\n")
     _write(os.path.join(docs, "记录", "夹具_2026-01-01.md"), "# 夹具记录\n")
+    _write(os.path.join(docs, "报告", "夹具报告_2026-01-01.md"), "# 夹具报告\n")
     _write(os.path.join(docs, "历史", "旧文.md"), "# 历史树里的不算\n")
-    total = FIXTURE_ROOT + FIXTURE_SPEC + FIXTURE_FACT + FIXTURE_REC
+    total = FIXTURE_ROOT + FIXTURE_SPEC + FIXTURE_FACT + FIXTURE_REC + FIXTURE_REP
     index = "\n".join([
         "# 文档总目录（INDEX）",
         "",
         "> **这是什么**：夹具",
-        "> **覆盖** 根 %d + 规范 %d + 事实源 %d + 记录 %d = **%d 份**"
-        % (FIXTURE_ROOT, FIXTURE_SPEC, FIXTURE_FACT, FIXTURE_REC, total),
+        "> **覆盖** 根 %d + 规范 %d + 事实源 %d + 记录 %d + 报告 %d = **%d 份**"
+        % (FIXTURE_ROOT, FIXTURE_SPEC, FIXTURE_FACT, FIXTURE_REC, FIXTURE_REP, total),
         "",
         "## 一、枢纽自身（导航件）",
         "",
@@ -464,6 +479,8 @@ def build_fixture(base: str) -> None:
         "## 三、事实源（`事实源/`，%d 份）" % FIXTURE_FACT,
         "",
         "## 四、记录（`记录/`，%d 份，**只增不改，不作为约束**）" % FIXTURE_REC,
+        "",
+        "## 五、报告（`报告/`，%d 份）" % FIXTURE_REP,
         "",
     ])
     _write(os.path.join(docs, "INDEX.md"), index)
@@ -556,6 +573,22 @@ def selfcheck() -> int:
         named = any("节标题" in d.field for d in drift)
         return rc == EXIT_DRIFT and named, "rc=%d %s" % (rc, [d.render() for d in drift])
 
+    def case_report_drift(base: str):
+        # 第五类（报告）单独验一次：只漂 `报告` 这一项，其余四类与合计都不动 ——
+        # 若这一例能过，说明 `报告` 不是「写进字典但从不核对」的装饰。
+        _patch(base, INDEX_REL, "报告 %d" % FIXTURE_REP, "报告 %d" % (FIXTURE_REP + 2))
+        rc, drift, _problems, _skips = _rc(base)
+        named = any(d.field == "INDEX 覆盖行·报告" for d in drift)
+        return rc == EXIT_DRIFT and named, "rc=%d %s" % (rc, [d.render() for d in drift])
+
+    def case_report_heading_drift(base: str):
+        # 节标题同理（两处计数各漂各的 —— 与 D11 同一条理由）
+        _patch(base, INDEX_REL, "（`报告/`，%d 份）" % FIXTURE_REP,
+               "（`报告/`，%d 份）" % (FIXTURE_REP + 1))
+        rc, drift, _problems, _skips = _rc(base)
+        named = any(d.field == "INDEX 节标题·报告" for d in drift)
+        return rc == EXIT_DRIFT and named, "rc=%d %s" % (rc, [d.render() for d in drift])
+
     def case_missing_anchor(base: str):
         # 空集合不能全过：把自述行整行删掉，--check 必须红（模板变了 ≠ 一致）
         path = _path(base, INDEX_REL)
@@ -593,6 +626,8 @@ def selfcheck() -> int:
     run_case("svg-public-drift", case_svg_public_drift)
     run_case("spec204-drift", case_spec_drift)
     run_case("index-heading-drift", case_heading_drift)
+    run_case("report-count-drift", case_report_drift)
+    run_case("report-heading-drift", case_report_heading_drift)
     run_case("missing-anchor", case_missing_anchor)
     run_case("portfolio-unparsable", case_portfolio_unparsable)
     run_case("collector-parity", case_collector_parity)
