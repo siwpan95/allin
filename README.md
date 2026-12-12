@@ -1,4 +1,4 @@
-# 版本 2.6.0 · allin —— 个人项目治理与文档索引仓库
+# 版本 2.6.1 · allin —— 个人项目治理与文档索引仓库
 
 [![governance-gates](https://github.com/siwpan95/allin/actions/workflows/gates.yml/badge.svg)](https://github.com/siwpan95/allin/actions/workflows/gates.yml)
 [![门面站](https://img.shields.io/badge/%E9%97%A8%E9%9D%A2%E7%AB%99-siwpan95.github.io%2Fallin-1f6feb)](https://siwpan95.github.io/allin/)
@@ -34,7 +34,7 @@
    - `preset/allin/`（**2026-11-30 起迁往 [`agent` 仓](https://gitee.com/siwpan/agent) 的 `preset/allin/`**）—— DeepSeek Harness 治理 preset 的声明式可重装副本；治理大脑已随「总入口」定调整体迁出本仓。
    - [`kernel/`](kernel/README.md) —— Python/Cordis 服务图，[`allin_cli.py`](allin_cli.py) 作统一命令行入口。
 3. **可安装包**：公共核已独立成仓 **[`allin-governance`](https://gitee.com/siwpan/allin-governance)**
-   （PyPI 包同名，**当前版本 `2.6.0`**，版本演进见该仓 CHANGELOG）。本仓按版本号消费它，
+   （PyPI 包同名，**当前版本 `2.6.1`**，版本演进见该仓 CHANGELOG）。本仓按版本号消费它，
    [`packages/allin-governance/`](packages/allin-governance/) 只留旧路径指针，不再内嵌源码。
 
 仓库为公开仓，许可 MIT-0（见 [`LICENSE`](LICENSE)）。

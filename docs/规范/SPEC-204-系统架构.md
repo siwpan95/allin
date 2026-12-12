@@ -14,7 +14,7 @@
 
 ## 1. 总览
 
-`allin` 是 61 个 Gitee 仓（PORTFOLIO.md 2026-12-11 刷新口径；agent / govrule / allin-governance / allin-PKM / cordis-py 已并入 tnt-lang/absorbed，不再单列；SOP 于 2026-12-10 转私有后不计公开清单；冻结子项已归档进 4 个合集仓，dse-core 已并入 novel-generator）的 **「制度 + 文档枢纽 + 执行器 + 数据面」四位一体** 治理仓：
+`allin` 是 62 个 Gitee 仓（PORTFOLIO.md 2026-12-11 刷新口径；agent / govrule / allin-governance / allin-PKM / cordis-py 已并入 tnt-lang/absorbed，不再单列；SOP 于 2026-12-10 转私有后不计公开清单；冻结子项已归档进 4 个合集仓，dse-core 已并入 novel-generator）的 **「制度 + 文档枢纽 + 执行器 + 数据面」四位一体** 治理仓：
 
 - **制度**在 `docs/规范/`（铁律、协作流程、治理准则、文档契约、本机边界、platform 契约、事故响应）。
 - **文档枢纽**在 `docs/`（`INDEX.md` 总目录 + 规范/事实源/记录/报告/历史 五分类）。

@@ -5,7 +5,7 @@
 > 不预先克隆全量仓库。本索引随远端变化而过期，需刷新时重跑：`python tools/build_portfolio.py --apply`。
 > 简介列里的多段盘符路径已按铁律 5 机械去符盘（远端原文可能仍含盘符）。
 
-**共 61 个仓库**（公开 61 · 私有 0）。
+**共 62 个仓库**（公开 62 · 私有 0）。
 
 ## 全量清单（按仓库名排序）
 
@@ -19,6 +19,7 @@
 | [siwpan98/ai-dacao-dnd](https://gitee.com/siwpan98/ai-dacao-dnd.git) | — | 0 | 公开 | 像老鼠一样求生 · 开书包 — DND 同人立项包与每日一章 |
 | [siwpan98/ai-dacao-guozhe](https://gitee.com/siwpan98/ai-dacao-guozhe.git) | — | 0 | 公开 | 廓者：未名夜 — 千禧年平行世界都市奇幻 |
 | [siwpan98/ai-dacao-index](https://gitee.com/siwpan98/ai-dacao-index.git) | — | 0 | 公开 | ai-dacao-index · 总索引仓 |
+| [siwpan98/ai-dacao-methods](https://gitee.com/siwpan98/ai-dacao-methods.git) | — | 0 | 公开 | methods 能力域重组——创作方法论 cordis 应用(RAG + 链路 + 四域插件),从 ai-dacao 拆出 |
 | [siwpan98/ai-dacao-shushan](https://gitee.com/siwpan98/ai-dacao-shushan.git) | — | 0 | 公开 | 蜀山·凡人登天路漫漫 — 卷四润色稿与正文 |
 | [siwpan98/ai-dacao-write](https://gitee.com/siwpan98/ai-dacao-write.git) | — | 0 | 公开 | 《AI大操练》内容仓：小说正文/设定/审校报告 + 内容侧工具（PKM/检查器）。代码与方法论在主仓 ai-dacao。 |
 | [siwpan/allin](https://gitee.com/siwpan/allin.git) | Python | 0 | 公开 | do it better than future |
