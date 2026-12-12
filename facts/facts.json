@@ -1003,6 +1003,15 @@
       "source_file": "platform/registry/projects/tavern-rogue.yaml"
     },
     {
+      "project_id": "tnt-lang",
+      "name": "tnt-lang · tnt（token and token）语言核心与 REPL",
+      "category": "tool",
+      "version": "0.22.0",
+      "path": "repos/tnt-lang",
+      "publish_repo": "siwpan98/tnt-lang",
+      "source_file": "platform/registry/projects/tnt-lang.yaml"
+    },
+    {
       "project_id": "video-generator",
       "name": "随机视频生成器",
       "category": "media",
