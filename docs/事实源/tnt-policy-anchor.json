@@ -1,9 +1,9 @@
 {
   "schema": "tnt/policy-anchor/v0",
   "repo": "tnt-lang",
-  "rules_digest": "sha256:0ccf8e33e0c4281605bdcc2e64a187f836b15c4dab0de6e71ffd6296656f5045",
+  "rules_digest": "sha256:4307883766fa9ae7254de13813a7f434b3401c6b1dd587697de0d43f6babb19f",
   "rules_count": 22,
-  "chain_head": "sha256:f16da1f5ca2a82cac77186b8cbcbd435fea9475ab6ab05607e49e1e99cce1234",
+  "chain_head": "sha256:96d1364cec2cc451fbc8fa7b739a007b2703b70a469b9cb075b701cb3eed9381",
   "keys": [
     {
       "id": "tnt-allin",
@@ -12,6 +12,6 @@
     }
   ],
   "key_id": "tnt-allin",
-  "sig": "c22edc8c9e49663d483d8c928000cbc85910ef3d1b2927b0470ff5d172dd11aed1ccbbca9d711d8667e106ba915d6bbe4fe00e330a5d63da63264732894ae904",
-  "updated": "2026-12-11T06:48:47+00:00"
+  "sig": "b06f8db212d6a38e938173377108ac1e3f4fdced48f91edce1b69f9092ef0793c4907020341a29f233f8eda51cf54467da2ab81e44881924e7d31015055f240c",
+  "updated": "2026-12-12T13:55:26+00:00"
 }
