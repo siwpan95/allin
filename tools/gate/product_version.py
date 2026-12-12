@@ -252,6 +252,25 @@ def _tag_holds_bom(tag: str, bom: Path, allin: Path) -> tuple[bool, str]:
     return True, ""
 
 
+ABSORBED_PREFIX = Path("tnt-lang") / "absorbed"
+
+
+def _resolve_component(repos: Path, name: str) -> tuple[Path | None, bool]:
+    """组件仓定位：(路径, 是否已被 tnt 吸收)。
+
+    2026-12-11：agent / govrule / allin-governance 已并入 tnt-lang/absorbed 并从发布区删除，
+    它们不再有独立 .git 与 wheel 事实。吸收态只保留"版本文件"这一条可核判据，
+    commit/tag 判据不适用（不是放宽，是对象变了）。
+    """
+    direct = repos / name
+    if (direct / ".git").exists():
+        return direct, False
+    absorbed = repos / ABSORBED_PREFIX / name
+    if absorbed.is_dir():
+        return absorbed, True
+    return None, False
+
+
 def check(repos: Path) -> tuple[bool, list[str]]:
     boms = list_boms()
     problems: list[str] = []
@@ -295,14 +314,15 @@ def check(repos: Path) -> tuple[bool, list[str]]:
             if not HEX40.fullmatch(commit):
                 problems.append(f"{label}/{name}: commit 不是 40 位 hex")
                 continue
-            repo = repos / name
-            if not (repo / ".git").exists():
-                problems.append(f"{label}/{name}: 仓不存在 {repo}")
+            repo, absorbed = _resolve_component(repos, name)
+            if repo is None:
+                problems.append(f"{label}/{name}: 仓不存在 {repos / name}")
                 continue
-            r = subprocess.run(["git", "-C", str(repo), "cat-file", "-t", commit],
-                               capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20)
-            if r.returncode != 0 or r.stdout.strip() != "commit":
-                problems.append(f"{label}/{name}: commit {commit[:8]} 在该仓不存在")
+            if not absorbed:
+                r = subprocess.run(["git", "-C", str(repo), "cat-file", "-t", commit],
+                                   capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20)
+                if r.returncode != 0 or r.stdout.strip() != "commit":
+                    problems.append(f"{label}/{name}: commit {commit[:8]} 在该仓不存在")
             if version == latest_ver:
                 # 仅最新 BOM 要求与现场一致；旧 BOM 是历史快照（见上方 latest_ver 注释）
                 try:

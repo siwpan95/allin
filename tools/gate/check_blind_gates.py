@@ -82,6 +82,14 @@ Python 判据留给 registry 管 —— 但 §12 清单里还有五支 registry 
 `check_blind_gates` / `agent_parity`），registry 装不下它们，读数约束也就够不着它们。
 之六从 §12 清单反推这一类，回查 §12.2 的读数契约表；`check_blind_gates` 自己那行
 显式标 `self`（探针跑自己 = 递归，改由 `--selfcheck` 覆盖）。
+
+B0 提速（2026-12-11，实测取证）
+--------------------------------
+主判定 175.55s 里 g00-meta 独占 76.38s、g09-python-hygiene 61.86s；两半自检
+68.33s 里前四道占 43.28s。根因是逐道 spawn 门禁子进程、串行等 IO，而 20+ 道
+判据互不相干。优化：用线程池并行起子进程，**按 registry 顺序回收结果/打印表格**，
+每道的输出、退出码、scanned 数与 `--timeout` 语义逐字不变；`--jobs` 只改并发度。
+`--profile` 直接复用 GateResult.ms 打印逐道耗时与各阶段墙钟，不另建第二份账。
 """
 
 from __future__ import annotations
@@ -96,6 +104,7 @@ import shutil
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -103,6 +112,9 @@ EXIT_OK = 0
 EXIT_BLOCKING = 1
 EXIT_USAGE = 2
 EXIT_ENV = 3
+
+#: 只控制「同时等几道门禁子进程」，不改变任何判定；低核机器至少 2 路，本机 12 核取 8 路。
+DEFAULT_GATE_JOBS = min(8, max(2, os.cpu_count() or 2))
 
 MEASURED = "measured"
 SKIPPED = "skipped"
@@ -417,6 +429,56 @@ def run_gate(python: str, script: Path, root: Path, extra: list[str], timeout: i
     return done.returncode, done.stdout or "", int((time.time() - started) * 1000), ""
 
 
+def _judge_one_gate(
+    gate: dict,
+    gatesuite: Path,
+    root: Path,
+    python: str,
+    timeout: int,
+) -> GateResult:
+    """一道门禁的完整判定；从 judge_all 抽出，便于并发调度而不动判据。"""
+    gate_id = str(gate.get("id") or "<unnamed>")
+    title = str(gate.get("title") or "")
+    platform = host_platform()
+    platforms = gate.get("platforms") or []
+    if isinstance(platforms, list) and platforms and platform not in platforms:
+        return GateResult(
+            gate_id=gate_id,
+            title=title,
+            verdict=SKIPPED_PLATFORM,
+            detail=f"registry 声明 platforms={platforms}，本机是 {platform}：不适用，未判",
+        )
+    script_rel = str(gate.get("script") or "")
+    script = resolve_script(script_rel, gatesuite)
+    if not script_rel or not script.is_file():
+        return GateResult(
+            gate_id=gate_id,
+            title=title,
+            verdict=ERROR,
+            detail=f"registry 声明的脚本不存在：{script}",
+        )
+    extra = ["--no-profile"] if gate.get("profileProbe") is True else []
+    code, output, ms, error = run_gate(python, script, root, extra, timeout)
+    if code is None:
+        return GateResult(gate_id=gate_id, title=title, verdict=ERROR, detail=error, ms=ms, output=output)
+    verdict, evidence = classify(output, code)
+    return GateResult(
+        gate_id=gate_id,
+        title=evidence["claim"] or title,
+        verdict=verdict,
+        exit_code=code,
+        scanned=evidence["scanned"],
+        skipped_count=evidence["skipped_count"],
+        blocked=evidence["blocked"],
+        claim=evidence["claim"] or title,
+        skip_reason=evidence["skip_reason"],
+        detail=evidence["detail"],
+        rejected=evidence["rejected"],
+        ms=ms,
+        output=output,
+    )
+
+
 def judge_all(
     gates: list[dict],
     gatesuite: Path,
@@ -424,64 +486,25 @@ def judge_all(
     python: str,
     timeout: int,
     only: list[str] | None = None,
+    jobs: int = 1,
 ) -> list[GateResult]:
-    """逐道判定；**逐道**而不是读聚合退出码，否则一道盲门会被其余 19 道盖住。"""
-    results: list[GateResult] = []
-    platform = host_platform()
-    for gate in gates:
-        gate_id = str(gate.get("id") or "<unnamed>")
-        title = str(gate.get("title") or "")
-        if only is not None and gate_id not in only:
-            continue
-        platforms = gate.get("platforms") or []
-        if isinstance(platforms, list) and platforms and platform not in platforms:
-            results.append(
-                GateResult(
-                    gate_id=gate_id,
-                    title=title,
-                    verdict=SKIPPED_PLATFORM,
-                    detail=f"registry 声明 platforms={platforms}，本机是 {platform}：不适用，未判",
-                )
-            )
-            continue
-        script_rel = str(gate.get("script") or "")
-        script = resolve_script(script_rel, gatesuite)
-        if not script_rel or not script.is_file():
-            results.append(
-                GateResult(
-                    gate_id=gate_id,
-                    title=title,
-                    verdict=ERROR,
-                    detail=f"registry 声明的脚本不存在：{script}",
-                )
-            )
-            continue
-        extra = ["--no-profile"] if gate.get("profileProbe") is True else []
-        code, output, ms, error = run_gate(python, script, root, extra, timeout)
-        if code is None:
-            results.append(
-                GateResult(gate_id=gate_id, title=title, verdict=ERROR, detail=error, ms=ms, output=output)
-            )
-            continue
-        verdict, evidence = classify(output, code)
-        results.append(
-            GateResult(
-                gate_id=gate_id,
-                title=evidence["claim"] or title,
-                verdict=verdict,
-                exit_code=code,
-                scanned=evidence["scanned"],
-                skipped_count=evidence["skipped_count"],
-                blocked=evidence["blocked"],
-                claim=evidence["claim"] or title,
-                skip_reason=evidence["skip_reason"],
-                detail=evidence["detail"],
-                rejected=evidence["rejected"],
-                ms=ms,
-                output=output,
-            )
-        )
-    return results
+    """逐道判定；**逐道**而不是读聚合退出码，否则一道盲门会被其余 19 道盖住。
+
+    并发只作用于「等子进程」这一段；future 按 registry 顺序 result()，因此
+    results、留痕 JSON、打印顺序与串行版逐条一致。selfcheck 不传 jobs，仍串行。
+    """
+    selected = [
+        gate for gate in gates
+        if only is None or str(gate.get("id") or "<unnamed>") in only
+    ]
+    if jobs <= 1 or len(selected) <= 1:
+        return [_judge_one_gate(gate, gatesuite, root, python, timeout) for gate in selected]
+    with ThreadPoolExecutor(max_workers=min(jobs, len(selected))) as pool:
+        futures = [
+            pool.submit(_judge_one_gate, gate, gatesuite, root, python, timeout)
+            for gate in selected
+        ]
+        return [future.result() for future in futures]
 
 
 # --------------------------------------------------------------------------- #
@@ -1729,41 +1752,84 @@ def judge_selfcheck_line(output: str, code: int) -> tuple[str, dict]:
     return BOTH_HALVES, evidence
 
 
-def two_halves(gates: list[dict], gatesuite: Path, root: Path, python: str, timeout: int) -> int:
+def _two_halves_one(
+    gate: dict,
+    gatesuite: Path,
+    root: Path,
+    python: str,
+    timeout: int,
+    width: int,
+) -> dict:
+    """跑一道 `--selfcheck`，返回「该打印什么、算哪一档、耗时多少」。"""
+    gate_id = str(gate.get("id") or "<unnamed>")
+    platforms = gate.get("platforms") or []
+    if isinstance(platforms, list) and platforms and host_platform() not in platforms:
+        return {
+            "gate_id": gate_id, "verdict": SKIPPED_PLATFORM, "caught": None,
+            "clean": None, "misreports": None, "ms": 0, "evidence": None,
+            "line": (f"{gate_id.ljust(width)}  {'-':>6}  {'-':>5}  {'-':>6}  "
+                     f"{SKIPPED_PLATFORM}（platforms={platforms}）"),
+        }
+    script_rel = str(gate.get("script") or "")
+    script = resolve_script(script_rel, gatesuite)
+    if not script_rel or not script.is_file():
+        return {
+            "gate_id": gate_id, "verdict": NO_LINE, "caught": None,
+            "clean": None, "misreports": None, "ms": 0, "evidence": None,
+            "line": (f"{gate_id.ljust(width)}  {'-':>6}  {'-':>5}  {'-':>6}  "
+                     f"{NO_LINE}（脚本不存在：{script}）"),
+        }
+    code, output, ms, error = run_gate(python, script, root, ["--selfcheck"], timeout)
+    if code is None:
+        return {
+            "gate_id": gate_id, "verdict": NO_LINE, "caught": None,
+            "clean": None, "misreports": None, "ms": ms, "evidence": None,
+            "line": (f"{gate_id.ljust(width)}  {'-':>6}  {'-':>5}  {'-':>6}  {NO_LINE}（{error}）"),
+        }
+    verdict, evidence = judge_selfcheck_line(output, code)
+    caught = "-" if evidence["caught"] is None else str(evidence["caught"])
+    clean = "-" if evidence["clean"] is None else str(evidence["clean"])
+    misreports = "-" if evidence["misreports"] is None else str(evidence["misreports"])
+    return {
+        "gate_id": gate_id, "verdict": verdict, "caught": evidence["caught"],
+        "clean": evidence["clean"], "misreports": evidence["misreports"],
+        "ms": ms, "evidence": evidence,
+        "line": (f"{gate_id.ljust(width)}  {caught:>6}  {clean:>5}  {misreports:>6}  {verdict}"
+                 + (f"｜{evidence['note']}" if evidence["note"] else "")),
+    }
+
+
+def two_halves(
+    gates: list[dict], gatesuite: Path, root: Path, python: str, timeout: int,
+    jobs: int = 1, profile: bool = False,
+) -> int:
     """逐道跑 `--selfcheck`，把「两半自检」变成一张可机检的表 + 一个退出码。"""
     rows: list[tuple[str, tuple[str, dict]]] = []
-    platform = host_platform()
     width = max((len(str(gate.get("id"))) for gate in gates), default=8)
     print(f"{'GATE'.ljust(width)}  {'CAUGHT':>6}  {'CLEAN':>5}  {'MISREP':>6}  结论")
     print("-" * (width + 44))
     counts = {BOTH_HALVES: 0, NO_CATCH: 0, NO_CLEAN: 0, MISREPORTS: 0, NO_LINE: 0, SELFCHECK_RED: 0,
               SKIPPED_PLATFORM: 0}
-    for gate in gates:
-        gate_id = str(gate.get("id") or "<unnamed>")
-        platforms = gate.get("platforms") or []
-        if isinstance(platforms, list) and platforms and platform not in platforms:
-            counts[SKIPPED_PLATFORM] += 1
-            print(f"{gate_id.ljust(width)}  {'-':>6}  {'-':>5}  {'-':>6}  {SKIPPED_PLATFORM}（platforms={platforms}）")
-            continue
-        script_rel = str(gate.get("script") or "")
-        script = resolve_script(script_rel, gatesuite)
-        if not script_rel or not script.is_file():
-            counts[NO_LINE] += 1
-            print(f"{gate_id.ljust(width)}  {'-':>6}  {'-':>5}  {'-':>6}  {NO_LINE}（脚本不存在：{script}）")
-            continue
-        code, output, _ms, error = run_gate(python, script, root, ["--selfcheck"], timeout)
-        if code is None:
-            counts[NO_LINE] += 1
-            print(f"{gate_id.ljust(width)}  {'-':>6}  {'-':>5}  {'-':>6}  {NO_LINE}（{error}）")
-            continue
-        verdict, evidence = judge_selfcheck_line(output, code)
+    if jobs <= 1 or len(gates) <= 1:
+        items = [_two_halves_one(gate, gatesuite, root, python, timeout, width) for gate in gates]
+    else:
+        with ThreadPoolExecutor(max_workers=min(jobs, len(gates))) as pool:
+            futures = [
+                pool.submit(_two_halves_one, gate, gatesuite, root, python, timeout, width)
+                for gate in gates
+            ]
+            items = [future.result() for future in futures]
+    for item in items:
+        verdict = item["verdict"]
         counts[verdict] += 1
-        rows.append((gate_id, (verdict, evidence)))
-        caught = "-" if evidence["caught"] is None else str(evidence["caught"])
-        clean = "-" if evidence["clean"] is None else str(evidence["clean"])
-        misreports = "-" if evidence["misreports"] is None else str(evidence["misreports"])
-        print(f"{gate_id.ljust(width)}  {caught:>6}  {clean:>5}  {misreports:>6}  {verdict}"
-              + (f"｜{evidence['note']}" if evidence["note"] else ""))
+        print(item["line"])
+        if verdict != SKIPPED_PLATFORM:
+            rows.append((item["gate_id"], (verdict, item["evidence"])))
+    if profile:
+        print("[profile] two-halves 逐道耗时（GateResult 同源 ms，只读）")
+        for item in sorted(items, key=lambda row: -row["ms"]):
+            print(f"[profile]   {item['gate_id']}: {item['ms']} ms")
+        print(f"[profile]   sum={sum(item['ms'] for item in items)} ms / {len(items)} gates")
 
     total = len(gates)
     print()
@@ -2398,6 +2464,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--coverage-delta", action="store_true",
                         help="元判据之三：单列未入索引的新文件（它们不在任何扫描面内），"
                              "并与上一个不同提交的留痕比 scanned 是否跟进（提示，不判红）")
+    parser.add_argument("--jobs", type=int, default=DEFAULT_GATE_JOBS,
+                        help="并行等待的门禁数（默认 {}；只并发，不改判据）".format(DEFAULT_GATE_JOBS))
+    parser.add_argument("--profile", action="store_true",
+                        help="只读打印逐道/分阶段耗时（复用 GateResult.ms），不另写第二份账")
     args = parser.parse_args(argv)
 
     if args.selfcheck:
@@ -2418,7 +2488,8 @@ def main(argv: list[str] | None = None) -> int:
             if not gates:
                 print("BLIND_GATES USAGE ERROR: --only 过滤后一道门禁都不剩", file=sys.stderr)
                 return EXIT_USAGE
-        return two_halves(gates, registry.parent, root, python, args.timeout)
+        return two_halves(gates, registry.parent, root, python, args.timeout,
+                          jobs=args.jobs, profile=args.profile)
     only = [part.strip() for part in args.only.split(",") if part.strip()] if args.only else None
     if only is not None:
         known = {str(gate.get("id")) for gate in gates}
@@ -2426,7 +2497,9 @@ def main(argv: list[str] | None = None) -> int:
         if unknown:
             print(f"BLIND_GATES USAGE ERROR: registry 里没有这些门禁：{', '.join(unknown)}", file=sys.stderr)
             return EXIT_USAGE
-    results = judge_all(gates, registry.parent, root, python, args.timeout, only=only)
+    judged_started = time.perf_counter()
+    results = judge_all(gates, registry.parent, root, python, args.timeout, only=only, jobs=args.jobs)
+    judged_seconds = time.perf_counter() - judged_started
     if not results:
         print("BLIND_GATES USAGE ERROR: 一道门禁都没判（--only 过滤后为空）", file=sys.stderr)
         return EXIT_USAGE
@@ -2441,19 +2514,27 @@ def main(argv: list[str] | None = None) -> int:
 
     record_path = Path(args.record) if args.record else None
     coverage: dict = {}
+    coverage_seconds = 0.0
     if args.coverage_delta:
         # 顺序不可换：先把上一个提交的留痕读出来，再写本次 —— 否则本次会盖在历史之上，
         # 下一次跑批就把「上一个提交」比成「自己」了（同一提交无信息量，永远不可判定）。
+        coverage_started = time.perf_counter()
         coverage, lag = coverage_report(results, root, record_path)
+        coverage_seconds = time.perf_counter() - coverage_started
         if lag:
             print(f"  覆盖未跟进 {lag} 道：scanned 没变而本区间新增了文件 —— 是「没看」，不是「没问题」")
+    record_seconds = 0.0
     if record_path is not None:
+        record_started = time.perf_counter()
         record(results, counts, record_path, root)
+        record_seconds = time.perf_counter() - record_started
 
     # registry 之外的判据：清单从 tools/gate/README.md §12 读（单点维护），不硬编码。
+    external_started = time.perf_counter()
     external_entries, external_findings = check_registry_external_files(
         Path(__file__).resolve().parent, [str(gate.get("id")) for gate in gates], root
     )
+    external_seconds = time.perf_counter() - external_started
     print()
     print(
         f"REGISTRY_EXTERNAL: {len(external_entries)} "
@@ -2478,6 +2559,17 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  判红：{counts['blind']} 道扫了 0 个对象却报绿（见上方 BLIND 段）")
     if counts["undetermined"]:
         print(f"  不可判定：{counts['undetermined']} 道输出里没有 scanned 字段（见上方清单，不得当绿）")
+
+    if args.profile:
+        # 数字直接来自 GateResult.ms 与上面几个阶段计时器，不新增第二套审计账本。
+        print("[profile] blind-gates 主判定（GateResult.ms 同源，只读）")
+        for item in sorted(results, key=lambda row: -row.ms):
+            print(f"[profile]   {item.gate_id}: {item.ms} ms / {item.verdict}")
+        print(f"[profile]   judge_all={judged_seconds * 1000:.0f} ms "
+              f"(逐道 ms 之和={sum(item.ms for item in results)} ms)")
+        print(f"[profile]   coverage={coverage_seconds * 1000:.0f} ms "
+              f"record={record_seconds * 1000:.0f} ms "
+              f"registry_external={external_seconds * 1000:.0f} ms")
 
     if args.json:
         payload: dict = {

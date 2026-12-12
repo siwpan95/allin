@@ -25,6 +25,7 @@ layers:
     - "tools/gate/check_hook_layers.py"
     - "tools/gate/check_readme_refs.py"
     - "tools/gate/runtime_defaults_check.py"
+    - "tools/sync_counts.py"   # 计数类派生事实核对（--check），工具本体在 tools/ 下
 
   pre-push:
     # P2-3（2026-12-06）：慢判据（9s/2.2s）从 pre-commit 下移
@@ -40,6 +41,8 @@ layers:
     # 全量、不可绕过
     - "run_all_gates.sh"
     - "tools/gate/check_hook_layers.py"   # 经全量入口间接跑（pre-commit 不直接引用它）
+    - "tools/fact_tokens.py"   # 事实层字节承诺（--check + --selfcheck），只跑全量层（2026-12-11）
+    - "tools/ab_facts.py"      # A/B 覆盖矩阵：盲区 0 才算过；慢判据，只跑全量层
 
 # 明确说明（不参与校验，供人读）：
 #   - `npm run check`（= scripts/run_all_gates.sh）是**全量**，含 g00–g20 全部 20 道，

@@ -41,9 +41,11 @@ ADR 仍留在 `docs/` 之外：ADR 属工程视图，不属四分类文档体系
 | ADR-0015 | [agent 不引入 Cordis 运行时](ADR-0015-agent不引入Cordis运行时.md) | proposed | 2026-12-01 | agent 是一次性 CLI 而非长驻宿主，Cordis 的 fiber/effect/热重载无可兑现收益；家族只留一份 Python Cordis（`vendor/cordis` 4.0.0）；只借「依赖显式声明 + 声明式装配 + 副作用有归属」三条契约；将来要长驻先抽包再装载，不再 vendor、不换 `learn-cordis4py`（其运行时面更窄） |
 | ADR-0016 | [CHANGELOG 不作版本源](ADR-0016-CHANGELOG不作版本源.md) | accepted | 2026-12-01 | 版本真值只有 pyproject/`__init__`/VERSION（硬相等）+ README 展示值；CHANGELOG 是叙事，允许落后，唯一的错是「记未来」；历史由 tag 承担，不回填（回填＝事后重构叙事，形似史实） |
 | ADR-0017 | [门禁即插件](ADR-0017-门禁即插件.md) | proposed | 2026-12-01 | `registry.json` 即插件清单（不再造第二份）；副作用默认「只读+离线」，例外在 `gate-effects.yml` 声明，扫描⊆声明 + net 不得进 pre-commit（C5/C6）；位置一律走 `carriers.yml`；流程化剩两步＝统一 `scan()` 契约、从清单生成编排。薄弱项 W1–W5：契约不齐 13/20、同一判据多处描述、编排 887 行 shell、元治理无主 |
+| ADR-0018 | [报告升为文档契约第五类](ADR-0018-报告升为文档契约第五类.md) | accepted | 2026-12-11 | 一次性交付物（对拍 / 审计 / 评估报告）此前只能塞 `记录/审计/`、`REP-` 前缀无上位条款 ⇒ 报告成第五类（`报告/` 真身 + `reports/` 别名，D6 4→5、D8 四段→五段，门禁数不变）；**不纳入字节承诺**；只增不改，但生成物型报告按重生成口径（SPEC-005 §3.11 第 5 条，重生成前临时路径 diff）。变难点已如实登记：分类点位同步面扩大、生成物靠 diff 纪律、`报告/` 的 D4 命名仍无机器判据 |
 
 ## 何时必须写 ADR
 
 改动满足任一条件即需留下记录：换栈或换执行面、新增/取消一条门禁、放宽一项既有约束、
 引入会长期存在的例外、以及任何「半年后有人问为什么」的取舍。
 一次性调研不写 ADR，写 `docs/记录/审计/` 的一次性记录。
+| ADR-0019 | [基线到期状态机](ADR-0019-基线到期状态机.md) | proposed | 2026-12-11 | 10 份基线/豁免文件仅 exceptions.yml 带 expires+status，其余一次性冻结无限期存活 ⇒ 六态状态机（proposed/accepted/expiring/expired/renewed/closed，到期 fail-closed）+ 文件级注册表 baseline_registry.yml + 条目级 CSV 加列（status/expires/approver）+ g24-baseline-expiry 门禁 + 月度四指标；续期显式昂贵（≥2 次升级批准，≥3 次转架构改造）；迁移分两期，一期存量按 2027-01-31 统一登记 |

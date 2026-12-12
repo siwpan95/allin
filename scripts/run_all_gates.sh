@@ -9,11 +9,22 @@
 # 行为：任一失败继续跑完其余，最后汇总并以非 0 退出码收尾，便于 agent 判定。
 # 用法：bash scripts/run_all_gates.sh
 # 可选：bash scripts/run_all_gates.sh --with-platform   （额外跑 platform 的 check/test/harness）
+# 可选：bash scripts/run_all_gates.sh --profile          （只读打印各步耗时；数字直接取 log_run 的 ms）
 
 set -u
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT" || exit 1
+
+# 只读性能视图开关：不新增计时器、不写第二份账 —— 打印的就是 run() 传给 log_run 的同一个 ms。
+WITH_PLATFORM=0
+PROFILE=0
+for _gate_arg in "$@"; do
+  case "$_gate_arg" in
+    --with-platform) WITH_PLATFORM=1 ;;
+    --profile) PROFILE=1 ;;
+  esac
+done
 
 # 解释器不写死机器路径（g01 判据）：ALLIN_PYTHON 显式指定优先，其次仓内 .venv，
 # 最后才按 PATH 探测 python3 / python。
@@ -80,6 +91,7 @@ fi
 # 正确做法：由具体脚本自己 reconfigure stdio（见 check_gate_drift.py），别动全局环境。
 fail=0
 failures=()
+PROFILE_STEPS=()
 # SKIP 计数（2026-11-07）：SKIP ≠ 通过，但此前它只散落在各步的 echo 里，
 # 汇总段完全不可见 —— 「长期 SKIP 变默认绿灯」的评审意见正中这里。
 # note_skip() 统一三件事：echo 留痕、log_run 记账（标签口径与历史完全一致，
@@ -169,6 +181,7 @@ note_skip() {
   # 注意：SKIP 行**不丢弃** —— 丢了就没法单列计数，逃逸率分母与 p95 的口径
   # 由 tools/gate/gate_metrics.py 统一排除（见该文件 is_skipped / real_runs）。
   log_run "$1" 0 0 true
+  PROFILE_STEPS+=("0 $1")
   if is_environmental_skip "$1"; then
     not_applicable+=("$1")
   else
@@ -330,7 +343,10 @@ run() {
   cat "$out"
   # 第 5 参数把本次输出文件交给留痕：exit=0 时它不会被读（见 log_run 分支），
   # 失败时由它截出 tail。$out 在下面的 rm 之前仍存在，顺序不能调。
-  log_run "$*" "$rc" "$(( $(now_ms) - t0 ))" false "$out"
+  # ms 只算一次：同一数值既进 gate-runs.jsonl，也进 --profile 视图（不是第二套账）。
+  local ms=$(( $(now_ms) - t0 ))
+  log_run "$*" "$rc" "$ms" false "$out"
+  PROFILE_STEPS+=("$ms $*")
   if [ "$rc" -eq 0 ]; then
     echo "    [ok]"
   else
@@ -489,6 +505,25 @@ run "$PY" tools/gate/docs_index.py
 # docs_index 自检（D1–D17 夹具）：此前只在手工跑（「写了不跑」），且 Windows 无符号链接
 # 权限时干净夹具恒被 D6 误报 ⇒ 修为「探测权限后显式 SKIP」并接入跑批。
 run "$PY" tools/gate/docs_index.py --selfcheck
+# 计数类派生事实（Stage 0，2026-12-11）：INDEX 头部/节标题的份数、SVG 与 SPEC-204 的仓数
+#   都是「改一处、漏三处」的派生事实。2026-12-11 把仓数 65→60 时 SVG 第二处漏改，只能等
+#   别的门禁报红才发现。生成器负责算与写（--apply），这里只跑 --check 与 --selfcheck：
+#   前者卡死漂移，后者证明「篡改一个数字必红、改回必绿、自述行被删也红」（防空集合全过）。
+run "$PY" tools/sync_counts.py --check
+run "$PY" tools/sync_counts.py --selfcheck
+# 事实层字节承诺（Stage 1，2026-12-11；2026-12-12 覆盖扩到三棵树）：
+#   `docs/事实源` + `docs/规范` + `docs/记录`（排除 `机器/`）的 `path#sha256` 清单 +
+#   `verify/fact-tokens.tnt`（tnt 侧真读字节复核）。上一段管**语义派生事实**（份数/仓数），
+#   这一段管**另一类故障**：文件改了、语义没变 —— D1–D19 全部看结构/引用/计数，没有一条判字节，
+#   这类改动对它们是空气。两层互补的**逐格证据**见 `docs/报告/AB-事实层-spike_2026-12-11.md`
+#   （`tools/ab_facts.py` 生成的 5 格覆盖矩阵：both-red 2 / semantic-only 1 / bytes-only 1 / clean 1）。
+#   只接**全量层**（本脚本）不进 pre-commit：它要读 169 个文件、还要跑一次夹具自证，
+#   属 SPEC-207 §2.1 的「慢判据」，塞进 pre-commit 会把人逼成 --no-verify。
+run "$PY" tools/fact_tokens.py --check
+run "$PY" tools/fact_tokens.py --selfcheck
+
+# A/B 覆盖矩阵（慢判据：每次复制 6 份事实源；只判盲区，不生成报告）
+run "$PY" tools/ab_facts.py
 # SPEC-007 产品版本 BOM（2026-11-30）：两条同源——① 实测四仓 BOM 的 commit/版本
 #   与现场一致；② --selfcheck 证明空 BOM / 伪造 commit 仍会判红（护栏自身不失效）。
 #   整体打包要一个产品版本做回滚锚点，BOM 一旦过期就等于没有定位点。
@@ -527,7 +562,7 @@ run "$PY" tools/gate/check_machine_ledger.py --root "$ROOT"
 # 判据版本钉在 requirements-dev（govrule==1.31.3）；规则目录默认取并列仓。
 # 缺规则/缺包 ⇒ note_skip（真实 SKIP，不算通过）——「没跑」与「跑过且绿」必须分得开。
 if "$PY" -c "import govrule" >/dev/null 2>&1; then
-  GOVRULE_RULES_DIR="${GOVRULE_RULES:-$ROOT/../govrule/rules}"
+  GOVRULE_RULES_DIR="${GOVRULE_RULES:-$ROOT/../tnt-lang/absorbed/govrule/rules}"
   if [ -d "$GOVRULE_RULES_DIR" ]; then
     run "$PY" -m govrule run --rules "$GOVRULE_RULES_DIR" --root "$ROOT" --quiet
   else
@@ -571,6 +606,12 @@ run "$PY" tools/gate/check_machine_trailer.py --selfcheck
 run "$PY" tools/gate/check_conflict_markers.py
 # 判据自身回归：6 例（含"无尾随空格也红""代码块内仍红""`=======` 单独不判"三条负对照）。
 run "$PY" tools/gate/check_conflict_markers.py --selfcheck
+# ADR-0019 基线到期状态机（2026-12-11 全哥拍板）：baseline_registry.yml + 两份豁免 CSV
+# 的六态台账校验——字段齐备 / 日期格式 / 状态闭集 / 到期未清 fail-closed / proposed 超 30 天。
+# failures/expired 的豁免由 repo_hygiene 与 publish_area_gate 的匹配处按 status 过滤（不生效）。
+run "$PY" tools/gate/check_baseline_expiry.py
+# 判据自证：3 注入（过期未清 / 状态越界 / 日期非法）+ 1 干净样本不误报。
+run "$PY" tools/gate/check_baseline_expiry.py --selfcheck
 # P0 S-4 门禁化回归（2026-11-11 P3 季度复跑补线）：MCP 自有工具面的路径穿越回归
 # （docs.cite / repo.health 的 4 条越界载荷必须 isError + CWE-22）。此前 index.js
 # --selftest 只能手工跑（"写了不跑 = 没有回归"），而它是 S-4 严重级唯一护栏 ——
@@ -639,7 +680,7 @@ run "$PY" tools/gate/runtime_defaults_check.py --check
 # 「无 README / 无 LICENSE / 无依赖声明」等必然假阳性（README 已写明此口径）。
 # 2026-11-09 B 期：facts/（数据面真身）与 deploy/（三栈配置）同为 monorepo 中间目录，
 # 不是独立项目；裸跑会必然产生「无 LICENSE / 无依赖声明 / README 结构不完整」假阳性。
-run "$PY" -m allin_governance repocheck . --profile monorepo --exclude tools,vendor,preset,packages,scripts,website,tests,facts,deploy --fail-on error
+run "$PY" -m allin_governance repocheck . --profile monorepo --exclude tools,vendor,preset,packages,scripts,website,tests,facts,deploy,.codebuddy --fail-on error
 # packages/ 与 website/ 都是 monorepo 的中间目录（与 tools/ 同类），故本行一并排除；
 # packages/ 内部的单个包按「子件」口径单独体检（下方一行）；website/ 则另起 CI job
 # 跑 `npm run smoke`（本地 19/19 全绿），其健康度不靠 repocheck 兜底。
@@ -810,7 +851,20 @@ else
     "当前平台无 PowerShell，无法跑硬编码死根门禁（此前仅文档提及、未接自动化；Windows 专属）"
 fi
 
-if [ "${1:-}" = "--with-platform" ]; then
+# --- ⑫ 接手简报的**只读**接线（2026-12-12，`tools/brief.py`）-------------------
+# 「进仓第一屏」：一条命令回答「现在红不红 / 上一步做了什么 / 下一步该干什么 /
+# 有哪些事在等人拍板」。字段来源全部是既有事实源（git / gate-runs.jsonl /
+# SPEC-005 §3.15 六条 / ops/pending.json），没有第二份清单。
+#
+# 这里接的是**只读**的默认模式（`--fast`，不跑门禁），接进跑批只证明一件事：
+# 它能在这台机器、这次解释器上跑通、且不因仓的状态而红（脚本默认恒退 0 ——
+# 简报不是门禁，红不红由上面那 20+ 道判，见该脚本 docstring「本脚本不是门禁」）。
+# 不接 `--full`：那会把 §3.15 的六条在这里再跑一遍，与上面已有的同名步骤重复计费。
+# `> /dev/null` 是有意的：简报正文进终端没有信息增量（跑批日志已经逐道打了读数），
+# 但 log_run 照常留痕，所以「接没接」这件事在 gate-runs.jsonl 里查得到。
+run "$PY" tools/brief.py --json > /dev/null
+
+if [ "$WITH_PLATFORM" -eq 1 ]; then
   echo "----------------------------------------"
   echo "[with-platform] 额外跑 platform 门禁（需先 cd platform && npm install）"
   # 三项各自 run：原写法 ( cd platform && npm run check && npm test && npm run harness )
@@ -825,6 +879,19 @@ if [ "${1:-}" = "--with-platform" ]; then
   else
     note_skip "platform:skip(no-platform-dir)" "未找到 platform/ 目录"
   fi
+fi
+
+if [ "$PROFILE" -eq 1 ]; then
+  echo "----------------------------------------"
+  echo "[profile] 各步耗时（与 gate-runs.jsonl 的 ms 同源，未另计时）"
+  local_profile_total=0
+  for _step in "${PROFILE_STEPS[@]}"; do
+    _step_ms="${_step%% *}"
+    _step_label="${_step#* }"
+    local_profile_total=$((local_profile_total + _step_ms))
+    printf '  %8d ms  %s\n' "$_step_ms" "$_step_label"
+  done
+  printf '  %8d ms  %s\n' "$local_profile_total" "(合计；不含本脚本自身启动/汇总开销)"
 fi
 
 echo "----------------------------------------"

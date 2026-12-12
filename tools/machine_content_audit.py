@@ -109,6 +109,13 @@ EXEMPT = (
     # 每条豁免的 reason/compensating 必然点名当事机器（否则台账失去指认能力）。
     # 性质同 .govrule-baseline.json 与 git log。2026-12-07 治理批次核实。
     "tools/gate/governance/exceptions.yml",
+    # tools/gate/ledger/baseline_registry.yml 是 ADR-0019 基线到期状态机的**文件级注册表**：
+    # `owner:` 是功能性属主字段（登记/复核责任的机器），机器名是数据值而非特化事实
+    # （同 pkm.entry.yml owner 先例：改了反而破坏状态机语义）。2026-12-11 ADR-0019 一期核实。
+    "tools/gate/ledger/baseline_registry.yml",
+    # architecture/adr/ADR-0019-基线到期状态机.md：ADR 是治理决策文档，机器名出现在
+    # owner 语义段与迁移口径段（登记责任的机器），性质同 SPEC-005 §11 修订记录表先例。
+    "architecture/adr/ADR-0019-基线到期状态机.md",
 )
 
 #: 行内「路径引用」形态（不算特化内容）：`机器/SIWPAN/...`、`(docs/...)`、别名路径等。

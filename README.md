@@ -101,6 +101,13 @@ allin-governance repocheck <目录>       # 离线仓库体检
 > `check_conflict_markers`（入库文件不许留冲突标记残骸）·
 > `machine_ledger`（归属取证工具，产出唯一口径，不判红）。判据与生效日见[新人指南](docs/新人开发上手指南.md) §4.2.3。
 
+> **2026-12-11 新增基线到期状态机**（ADR-0019，同属编排类判据）：
+> `check_baseline_expiry`（`baseline_registry.yml` 12 份文件级基线 + 两份豁免 CSV 84 条目级豁免
+> 全部纳入六态台账——`proposed/accepted/expiring/expired/renewed/closed`；无到期日不得生效、
+> 到期 fail-closed 由 `repo_hygiene` / `publish_area_gate` 匹配处按 status 过滤、
+> proposed 超 30 天判红；存量统一 `expires=2027-01-31`，首轮复核窗口 2027-01）·
+> 设计与迁移口径见 [ADR-0019](architecture/adr/ADR-0019-基线到期状态机.md)（accepted）。
+
 > **门禁入口（2026-11-23 起）**：`scripts/run_all_gates.sh` 默认用 repocheck 的
 > 门禁规则族（规则 31-50）跑那 20 道门禁 —— 判据仍是同一份 `gates/*.py`，只是换了编排者。
 > `npm run check:governance` 作为**回退与对照**保留（判据没漂的证据），要强制走它：

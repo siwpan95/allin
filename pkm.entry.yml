@@ -23,11 +23,11 @@ assets:
     expires: on:状态变化（open→closed）或新增交接节，须重跑 build_handoff_index.py --write
 knowledge:
   refs:
-    - repo: allin-governance
-      path: src/allin_governance/_gatesuite
-      why: 门禁套件（run_all_gates 的判据来源）
-    - repo: govrule
-      path: rules
+    - repo: tnt-lang
+      path: absorbed/allin-governance/src/allin_governance/_gatesuite
+      why: 门禁套件（run_all_gates 的判据来源）；2026-12-11 四仓合一真身转移，原仓退役
+    - repo: tnt-lang
+      path: absorbed/govrule/rules
       why: 12 条通用判据
     - repo: allin-PKM
       path: catalog/federation.md

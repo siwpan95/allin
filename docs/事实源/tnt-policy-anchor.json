@@ -1,0 +1,17 @@
+{
+  "schema": "tnt/policy-anchor/v0",
+  "repo": "tnt-lang",
+  "rules_digest": "sha256:0ccf8e33e0c4281605bdcc2e64a187f836b15c4dab0de6e71ffd6296656f5045",
+  "rules_count": 22,
+  "chain_head": "sha256:f16da1f5ca2a82cac77186b8cbcbd435fea9475ab6ab05607e49e1e99cce1234",
+  "keys": [
+    {
+      "id": "tnt-allin",
+      "alg": "ed25519",
+      "pubkey": "b4f2731d500f75f07c25b0379258a1bb96f2b398163ba44c42eea4ed192704aa"
+    }
+  ],
+  "key_id": "tnt-allin",
+  "sig": "c22edc8c9e49663d483d8c928000cbc85910ef3d1b2927b0470ff5d172dd11aed1ccbbca9d711d8667e106ba915d6bbe4fe00e330a5d63da63264732894ae904",
+  "updated": "2026-12-11T06:48:47+00:00"
+}

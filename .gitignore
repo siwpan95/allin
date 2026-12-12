@@ -82,6 +82,8 @@ bin-release/
 /docs/spec/
 /docs/facts/
 /docs/records/
+# 2026-12-12 起「报告」是第五类（中文真身 `docs/报告/` 入库，ASCII 别名 `docs/reports/` 不入库）
+/docs/reports/
 /docs/md/
 
 # ===== 门禁运行产物与基线（2026-09-28）=====
@@ -132,6 +134,10 @@ tools/reposcan/output/
 #   对照：`moba_battle_platform` / `worldbuilder` 可以整目录忽略，它们的 `.workbuddy/` 里没有入库物。
 #   memory/ 则是 WorkBuddy 每次会话的运行记忆（本机私有，无治理意义），按产物处理。
 .workbuddy/memory/
+# 门禁运行留痕（C 层可重生产物，2026-12-12 补：三次误入库后根除——
+# run_all_gates 的日志与临时 JSON 留工作树即可，audit/ 下的 gate-runs.jsonl 才是留痕真身）
+.workbuddy/gates-*.log
+.workbuddy/pub.json
 
 # ===== 个人机器硬件导出件（2026-11-02，P1-9）=====
 # 腾讯电脑管家导出的本机硬件报告：虽已脱敏唯一标识（序列号/MAC/UUID → <已脱敏>），
@@ -163,9 +169,31 @@ deploy/graphrag/input/
 # AI Agent 变更日志构建产物（输出目录可由 AI_AGENT_CHANGELOG_OUT 覆盖）
 scripts/ai-agent-changelog/out/
 
+# 自动记账钩子的互斥锁（2026-12-12）：`.codebuddy/hooks/facts_autolog.py` 运行时创建，
+# 是**运行态**而非承诺 —— 入库会让两个人 checkout 后抢同一把锁，还会把机器路径 / PID 带进历史。
+# 名字以 `.` 开头且单独列一行（不用 `facts/*.lock` 之类的通配）：
+# 锁的真名固定，写死才能被 `git check-ignore` 明确验证。
+facts/.autolog.lock
+
 # ML 运行时产物（2026-12-01）：模型权重、词表缓存，均由 train 生成，不入库
 .ml/
 
 # 未来月份的月账：明文只在本机，仓内只留机器绑定密文（ADR-0012 补充）
 docs/事实源/机器/*/月账/*.md
 !docs/事实源/机器/*/月账/*.md.tntm
+
+# ===== 每日接手简报的运行态产物（2026-12-12）=====
+# ALLIN-daily-brief（每日 08:30）每次运行会写这两样：
+#   ops/brief-latest.json  最新一份完整简报（原子替换）—— 是**产物**，删了下次自己长回来；
+#   ops/brief-runs.jsonl   一次运行一行的时间序列 —— 是本机跑出来的读数，不是承诺。
+# 两者入库只会带来两点坏处：① 每天一条 commit 噪音；② 别人的机器上「红绿读数」被
+# 误当成事实源（它只反映写它的那台机器当时的树）。真身是 brief.py 本身 + gate-runs 留痕。
+# ⚠ ops/pending.json 是**源**（待决队列，人写的），必须继续入库 —— 故这里只列两个文件名，
+# 不写 `ops/` 或 `ops/*`（那会连 pending.json 一起吞掉）。
+/ops/brief-latest.json
+/ops/brief-runs.jsonl
+# 解释层（`brief.py --explain`，2026-12-12）：本机 Ollama 对**那台机器当时的树**的转述，
+# 比 latest.json 更是「本机产物」—— 同一份 brief 换个模型/换个温度就是另一段话。
+# 它不构成证据（不进 dod.checks / ok / 退出码），入库只会被误当事实源。
+/ops/brief-latest.explain.md
+

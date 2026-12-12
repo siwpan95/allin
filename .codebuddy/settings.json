@@ -1,0 +1,2 @@
+{"hooks": {"PostToolUse": [{"matcher": "Write|Edit", "hooks": [
+  {"type": "command", "command": "python \"$CODEBUDDY_PROJECT_DIR\"/.codebuddy/hooks/facts_autolog.py", "timeout": 30}]}]}}

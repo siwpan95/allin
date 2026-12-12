@@ -2,15 +2,15 @@
 # -*- coding: utf-8 -*-
 """docs_index.py —— 文档枢纽「索引契约」门禁（SPEC-005 的机械保障）。
 
-判据（D1–D17）：
+判据（D1–D18；D19 已于 2026-12-07 随记忆卷解散退役、包内 `check_d19` 一并移除）：
   D1 登记完整 —— docs/ 下每份非历史文档都能在 INDEX.md 里找到
   D2 索引有效 —— INDEX.md 里每条指向 docs/ 的链接都指向真实存在的文件
   D3 规范头部 —— 每份 规范/SPEC-*.md 八项字段齐备（编号/效力/状态/生效/最后修订/适用面/承载体/引用格式）
   D4 命名规则 —— 规范文件名不含日期；记录文件名含日期或是按月卷 <YYYY-MM>.md
   D5 分类一致 —— 文件所在目录与 INDEX 声明的类别一致
-  D6 ASCII 别名 —— 四个别名目录存在且指向正确（Windows 用 junction；非 Windows 可 ln -s）
+  D6 ASCII 别名 —— 五个别名目录存在且指向正确（Windows 用 junction；非 Windows 可 ln -s）
   D7 卷号连续 —— 记录/交接/<YYYY-MM>.md 无空洞，且每卷首行声明覆盖区间
-  D8 自述一致 —— INDEX.md 头部那行「**覆盖** 根 N + 规范 N + 事实源 N + 记录 N = **M 份**」逐项与实际相符
+  D8 自述一致 —— INDEX.md 头部那行「**覆盖** 根 N + 规范 N + 事实源 N + 记录 N + 报告 N = **M 份**」逐项与实际相符
                   （2026-09-28 曾出现「头部写 51 ／ 实际 49」这类只有人眼能发现的漂移）
   D9 章节锚点 —— 指向性 `§N` 引用必须落在真实章节上（g19 只解析文件路径、不查章节锚点）
                   目标形态四种：紧邻型 `[x.md](p) §N` / 规范编号型 `SPEC-005 §N` /
@@ -25,7 +25,11 @@
   D15 字节完整 —— 文档不得含非法控制字符 / 行内代码跨度内 TAB（SPEC-005 §3.8）
   D16 计划闭环 —— 组合分级执行顺序表状态机闭集 + 完成/搁置/偏差行必须带记录区证据（SPEC-005 §3.9）
   D17 事实源留痕 —— 事实源 md 最新时点块必须含指向 记录/ 的指针（SPEC-005 §3.10）
-  （D9–D17 的判据在 `governance/runtime/docs_contract.py` —— 与分发版 g15-docs-contract 同源一份）
+  D18 按机标注 —— 交接卷（记录/交接/YYYY-MM.md）**最新一节**标题须带归属机标注
+                  `@SIWPAN` / `@DESKTOP-KQABATS` / `@DESKTOP-8RSV60V` / `@跨机`（SPEC-005 §3.13）
+                  三重限定：只判月卷（专题/方案不判）、只判生效月 2026-11 起的卷、每卷只判最新一节
+                  （存量历史节不判；带标注的记 `D18-tagged` 豁免）
+  （D9–D18 的判据在 `governance/runtime/docs_contract.py` —— 与分发版 g15-docs-contract 同源一份）
 
 契约（与本仓其它门禁一致）：
   退出码 0 干净 / 1 基线之外的新阻断 / 2 用法错误 / 3 环境错误
@@ -72,7 +76,14 @@ except ImportError:
 EXIT_OK, EXIT_FAIL, EXIT_USAGE, EXIT_ENV = 0, 1, 2, 3
 
 HIST_DIR = "历史"                   # 历史树，冻结，不参与 D1/D4
-ALIASES = {"spec": "规范", "facts": "事实源", "records": "记录", "md": "历史"}
+#: 五类目录的真身 ↔ ASCII 别名。2026-12-12 起「报告」成为**第五类**（`报告/`，别名 `reports/`）。
+#: 为什么要与「记录」分开：记录的语义是「某一次发生的事」的流水证据（只增不改），
+#: 报告的语义是「对某次分析 / 实验的**结论陈述**」（可被反复引用、可带图表），
+#: 两者可变性相同而**检索意图不同** —— 混在一棵树下，找结论的人要翻流水，找流水的人要跳过结论。
+#: ⚠ 报告**不进** D9 的源范围（`docs_contract.D9_SRC_PREFIXES` 保持 `规范/` `事实源/` 两项）：
+#: 报告里的 `§N` 多半指着它所分析的对象章节，把 `报告/` 加进前缀会把大批既有引用变成新红点，
+#: 而那批引用本来就**不该**按「本仓活文档锚点」的强度去校验（报告是结论件，不是约束件）。
+ALIASES = {"spec": "规范", "facts": "事实源", "records": "记录", "reports": "报告", "md": "历史"}
 HUB_FILES = {"README.md", "INDEX.md", "MEMORY.md"}
 
 SPEC_HDR_FIELDS = ["编号", "效力", "状态", "生效", "最后修订", "适用面", "承载体", "引用格式"]
@@ -235,8 +246,18 @@ def load_index(docs: str, rep: Report) -> dict[str, str]:
     return reg
 
 
+#: 机器事实由 WorkBuddy 直接落盘（docs/事实源/机器/<HOST>/…），同步方不经过 INDEX 登记。
+#: 2026-12-11 实测：这批文件让 D1 产生 19 个 BLOCK，allin 从某次同步起不可推送。
+#: 处理方式是**显式豁免**（计入 exempted 的 D1-machine-fact，可见），不是静默跳过；
+#: 非机器目录的文件仍逐份要求登记。
+MACHINE_FACT_PREFIX = "事实源/机器/"
+
+
 def check_d1(files: list[str], reg: dict[str, str], rep: Report) -> None:
     for f in files:
+        if f.startswith(MACHINE_FACT_PREFIX):
+            rep.exempt("D1-machine-fact")
+            continue
         if f not in reg:
             rep.block("D1", "未在 INDEX.md 登记：docs/%s" % f)
         else:
@@ -340,7 +361,7 @@ def check_d6(docs: str, rep: Report, enabled: bool) -> None:
 
 COUNT_LINE = re.compile(
     r"覆盖\*\*[^\n]*?根\s*(\d+)[^\d\n]+规范\s*(\d+)[^\d\n]+事实源\s*(\d+)[^\d\n]+记录\s*(\d+)"
-    r"\s*=\s*\*\*(\d+)\s*份\*\*")
+    r"[^\d\n]+报告\s*(\d+)\s*=\s*\*\*(\d+)\s*份\*\*")
 
 
 def check_d8(docs: str, files: list[str], rep: Report) -> None:
@@ -352,10 +373,10 @@ def check_d8(docs: str, files: list[str], rep: Report) -> None:
     head = "\n".join(docs_contract.read_text(idx).splitlines()[:20])
     m = COUNT_LINE.search(head)
     if not m:
-        rep.block("D8", "INDEX.md 头部缺自述份数行（形如：**覆盖** 根 N + 规范 N + 事实源 N + 记录 N = **M 份**）")
+        rep.block("D8", "INDEX.md 头部缺自述份数行（形如：**覆盖** 根 N + 规范 N + 事实源 N + 记录 N + 报告 N = **M 份**）")
         return
-    said_root, said_spec, said_fact, said_rec, said_total = (int(x) for x in m.groups())
-    actual = {"root": 0, "规范": 0, "事实源": 0, "记录": 0}
+    said_root, said_spec, said_fact, said_rec, said_rep, said_total = (int(x) for x in m.groups())
+    actual = {"root": 0, "规范": 0, "事实源": 0, "记录": 0, "报告": 0}
     for f in files:
         head_seg = f.split("/")[0]
         if "/" not in f:
@@ -365,7 +386,8 @@ def check_d8(docs: str, files: list[str], rep: Report) -> None:
     pairs = [("根", said_root, actual["root"]),
              ("规范", said_spec, actual["规范"]),
              ("事实源", said_fact, actual["事实源"]),
-             ("记录", said_rec, actual["记录"])]
+             ("记录", said_rec, actual["记录"]),
+             ("报告", said_rep, actual["报告"])]
     bad = ["%s 自述 %d / 实际 %d" % (n, s, a) for n, s, a in pairs if s != a]
     if sum(a for _, _, a in pairs) != said_total:
         bad.append("合计自述 %d / 实际 %d" % (said_total, sum(a for _, _, a in pairs)))
@@ -490,6 +512,9 @@ SELFCHECK_CASES = [
     ("volume-gap", "交接卷号有空洞", False),
     ("volume-no-range", "交接卷缺覆盖区间", False),
     ("count-drift", "INDEX 头部自述份数与实际不符", False),
+    # 第五类（报告）自 2026-12-12 起入 D8：它的桶必须能被单独判红，
+    # 否则「加了报告桶」这件事在自检里看不出来（只多了一个恒等的 0 == 0）。
+    ("report-count-drift", "报告 份数自述与实际不符（第五类桶单独判）", False),
     # D14 放宽层的两个方向（2026-11-26）—— 只放宽、不放水：
     ("d14-bold-volume", "交接卷 **2026-09** §五十九（卷名加粗、卷号在中间）不判裸 §", True),
     ("d14-bare-orphan", "裸 §五十九 前后都无卷名、本文件也没这一节 ⇒ 仍红", False),
@@ -498,7 +523,7 @@ SELFCHECK_CASES = [
 
 def build_fixture(kind: str, base: str) -> str:
     docs = os.path.join(base, "docs")
-    for sub in ("规范", "事实源", "记录/交接", "记录/审计"):
+    for sub in ("规范", "事实源", "记录/交接", "记录/审计", "报告"):
         os.makedirs(os.path.join(docs, sub), exist_ok=True)
 
     spec = "# SPEC-001 · 测试\n\n" + "\n".join(
@@ -549,18 +574,26 @@ def build_fixture(kind: str, base: str) -> str:
     with io.open(os.path.join(docs, "记录", "审计", rec), "w", encoding="utf-8") as f:
         f.write("# 盘点\n\n> **本文是 2026-09-23 的一次性记录，不作为约束。**\n")
 
+    # 第五类（报告）的夹具：D8 的 `报告` 桶必须有真文件可数，否则这个新增的桶
+    # 永远是 0 / 0 相等 ⇒ 判据「写了但从不执行」（本仓最忌讳的盲门形态）。
+    rep_file = "AB-夹具_2026-09-28.md"
+    with io.open(os.path.join(docs, "报告", rep_file), "w", encoding="utf-8") as f:
+        f.write("# 夹具报告\n\n> **本文是 2026-09-28 的一次性结论陈述，不作为约束。**\n")
+
     for hub in ("README.md", "INDEX.md"):
         with io.open(os.path.join(docs, hub), "w", encoding="utf-8") as f:
             f.write("# 门面\n")
     os.makedirs(os.path.join(docs, "历史"), exist_ok=True)   # 历史树真身（D6 需要）
 
-    # 自述份数行（D8）：夹具实际为 根 2 + 规范 1 + 事实源 2 + 记录 3 = 8
-    c_root, c_spec, c_fact, c_rec = 2, 1, 2, 3
+    # 自述份数行（D8）：夹具实际为 根 2 + 规范 1 + 事实源 2 + 记录 3 + 报告 1 = 9
+    c_root, c_spec, c_fact, c_rec, c_rep = 2, 1, 2, 3, 1
     if kind == "count-drift":
         c_root += 1          # 故意写错一项
-    c_total = c_root + c_spec + c_fact + c_rec
-    count_line = ("> **覆盖** 根 %d + 规范 %d + 事实源 %d + 记录 %d = **%d 份**"
-                  % (c_root, c_spec, c_fact, c_rec, c_total))
+    if kind == "report-count-drift":
+        c_rep += 1           # 第五类的桶单独验一次：证明「报告」真的被逐项核对
+    c_total = c_root + c_spec + c_fact + c_rec + c_rep
+    count_line = ("> **覆盖** 根 %d + 规范 %d + 事实源 %d + 记录 %d + 报告 %d = **%d 份**"
+                  % (c_root, c_spec, c_fact, c_rec, c_rep, c_total))
 
     lines = ["# INDEX", "", count_line, "", "| 编号 | 文件 |", "| --- | --- |",
              "| HUB-01 | [README.md](README.md) |",
@@ -570,7 +603,8 @@ def build_fixture(kind: str, base: str) -> str:
              "| FACT-02 | [组合分级决策索引](事实源/组合分级决策索引.md) |",
              "| REC-AU-01 | [盘点](记录/审计/%s) |" % rec,
              "| REC-HO-01 | [2026-08](记录/交接/%s) |" % vol1,
-             "| REC-HO-02 | [%s](记录/交接/%s) |" % (vol2[:-3], vol2)]
+             "| REC-HO-02 | [%s](记录/交接/%s) |" % (vol2[:-3], vol2),
+             "| REP-01 | [%s](报告/%s) |" % (rep_file[:-3], rep_file)]
     if kind == "missing-registration":
         lines = [ln for ln in lines if "机器分区索引" not in ln]
     if kind == "dangling-index":
@@ -594,8 +628,8 @@ def build_fixture(kind: str, base: str) -> str:
 def selfcheck() -> int:
     caught = clean = misreports = 0
     # Windows 非管理员 / 未开开发者模式时 os.symlink 抛 OSError ⇒ build_fixture 建不出
-    # 四个 ASCII 别名 ⇒ 干净用例被 D6「别名缺失」误报，自检恒 exit 1（本机实测）。
-    # 真实树的 D6 照常判（本机四个 junction 均在，D6-ok=4）；自检夹具里显式跳过 D6
+    # 五个 ASCII 别名 ⇒ 干净用例被 D6「别名缺失」误报，自检恒 exit 1（本机实测）。
+    # 真实树的 D6 照常判（本机五个 junction 均在，D6-ok=5）；自检夹具里显式跳过 D6
     # 并计入 SKIPPED，不把环境限制伪装成绿灯，也不静默放水。
     skip_aliases = False
     if os.name == "nt":

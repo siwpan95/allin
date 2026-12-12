@@ -94,6 +94,11 @@ def check_svg_gates(rep: Report) -> None:
         gates_dir = os.path.join(os.path.dirname(allin_governance.__file__), "_gatesuite", "gates")
     except Exception:  # noqa: BLE001
         gates_dir = ""
+    if not gates_dir or not os.path.isdir(gates_dir):
+        # 注释说"包未装时明确 SKIP"，但原实现直接 os.listdir("") 会抛 FileNotFoundError。
+        # 这里按注释本意跳过（可见的 SKIP，而不是崩溃、也不是假装通过）。
+        print("  [skip] allin_governance 未安装或 gates 目录不存在：跳过 SVG 门禁数对账")
+        return
     ids = sorted(
         m.group(1)
         for name in os.listdir(gates_dir)
