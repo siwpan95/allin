@@ -67,7 +67,7 @@
 {"path": "docs/规范/SPEC-201-引擎接口契约.md", "sha256": "1b412f1c8d1fa55bbfd8fa5c9d42fc64e8014bccfa250dfb2b358451e0e43836", "size": 6941}
 {"path": "docs/规范/SPEC-202-foolproof-operation契约.md", "sha256": "002300ceae0939bb8d7d98874ed7962d5f07cb3c7d18865bd015904b5dd8c390", "size": 2435}
 {"path": "docs/规范/SPEC-203-allin-platform契约.md", "sha256": "849a83d76f7fa18cb3b2155ae31773c390bf514fcbc09eea0f219412932088b3", "size": 22849}
-{"path": "docs/规范/SPEC-204-系统架构.md", "sha256": "cb19795b8162d225bea273dc7673bea374cb16847f2aa817c0426121dc0d52b8", "size": 30971}
+{"path": "docs/规范/SPEC-204-系统架构.md", "sha256": "6918c4dfe0c187776181cf612951d7a741a66744edd43962cae37d1d419eb24f", "size": 30971}
 {"path": "docs/规范/SPEC-206-公共核边界.md", "sha256": "137138b3ba68d19bc32afd52f6beb57d3f102f31fd4ac6baec0ce11835d76cde", "size": 11683}
 {"path": "docs/规范/SPEC-207-门禁三层分工与防漂移.md", "sha256": "76a2745ddd4e314d25b486de8b9e98cb2228401516ad880b0253ec5463b8e9a3", "size": 6302}
 {"path": "docs/规范/SPEC-901-治理persona段存档.md", "sha256": "cb294a9ac28435dc25025c926fb9a516dcd2650ea82b255d15a6ff0c85552346", "size": 8054}
