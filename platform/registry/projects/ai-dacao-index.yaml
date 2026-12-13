@@ -1,0 +1,21 @@
+id: ai-dacao-index
+name: ai-dacao-index · ai-dacao 系列仓总索引与跨仓链接解析
+category: tool
+version: 1.0.0
+path: repos/ai-dacao-index
+checkout: local
+status: active
+manual: true
+note: >-
+  2026-12-13 新登记（拆仓体系配套）：repos.yaml 为 ai-dacao 系列仓「别名→相对路径→
+  远端」的唯一事实源，bootstrap 据此解析 ws://别名/仓内路径；各机盘符可不同、相对布局
+  一致。2026-12-09 @DESKTOP-KQABATS clone 就绪（2026-12-08 首测 404）；与组合分级
+  索引 #142 guozhe、#31 ai-dacao-write 的跨仓解析配套。alias 只增不改，改名须留
+  redirect 条目。
+launch:
+  command: explorer .
+publish:
+  repo: siwpan98/ai-dacao-index
+  branch: master
+verify:
+  command: git log --oneline -1

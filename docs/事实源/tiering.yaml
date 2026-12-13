@@ -1044,3 +1044,13 @@ tiering:
   action: 持续投入：开放数据（Z-Anatomy/BodyParts3D）+ 自研 pyglet 查看器的人体解剖教育程序；**v1.0.0 定版发布**（2026-11-24：M0–M4 全通 + tag/Release 匿名可达 + 反哺 P1/P2/P6/P16 闭环），后续按用户需求迭代
   archive_target: ''
   note: 2026-11-23 建仓（用户指令「按独立项目建仓推进」）；代码 MIT / 数据 CC BY-SA 双轨授权
+- repo: guozhe
+  seq: 142
+  domain: 小说/网文
+  tier: ①核心推进
+  action: 廓者：未名夜 正文/设定/素材库创作仓——2026-12-08 自 `write` 拆出独立仓（目录 `ai-dacao-guozhe`，唯一远端
+    gitee.com/siwpan98/ai-dacao-guozhe.git，master IN_SYNC）；正文 01–35 章 75,887 净字 ＋ 12 份 SSOT ＋
+    素材库 74 张制式索引卡（2026-12-13 建库——00-总索引／01-模板／四架位 SJ5·QW13·LC16·SF40／90-采集日志；
+    正向循环＝先查库、缺卡才联网调研、调研即写卡入库）；每日 10:00 正文日更自动化（每章必推、推空闸门）
+  archive_target: ''
+  note: 2026-12-13 入册（迁仓结构性变化补登＋素材库建库时点）；分级层①核心推进（用户定）

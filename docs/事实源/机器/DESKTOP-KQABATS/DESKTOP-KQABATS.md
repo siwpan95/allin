@@ -5,7 +5,7 @@
 >   ① allin 治理批次两笔已推送双端核验（bf4e2a3 治理批 + bf4e2a3 后追加月账落账，rebase 远端
 >   遣返批次后重落地）；② **check_tags**：13 笔轻量 tag 核实（轻量+已推无 ^{} 解引用+主线
 >  +BOM ok，与 1.0.4–1.0.9 同构）→ LEGACY_TAGS 豁免登记，fail=0；
->   ③ **check_machine_trailer**：核实 9 笔窗口内红（3 笔本机 @ 格式错已推不可改写、666564aa
+>   ③ **check_machine_trailer**：核实 9 笔窗口内红（3 笔本机（DESKTOP-KQABATS）@ 格式错已推不可改写、666564aa
 >   SIWPAN 跨机、3 笔 SIWPAN 无 trailer 改 KQABATS 分区、3 笔授权代机遣返批（交接卷 2026-12 第 263 节））→
 >   修 judge 顺序缺陷（UNKNOWN-MACHINE 先计 blocking 后豁免的双重重计数）+ 仓内台账
 >   `tools/gate/governance/exceptions.yml`（EX-001..017）+ runner 显式 --exceptions 同源 →

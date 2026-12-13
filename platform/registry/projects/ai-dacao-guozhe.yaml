@@ -1,0 +1,25 @@
+id: ai-dacao-guozhe
+name: ai-dacao-guozhe · 廓者：未名夜（连载正文/设定/素材库创作仓）
+category: content
+version: 0.35.0
+path: repos/ai-dacao-guozhe
+checkout: local
+status: active
+manual: true
+note: >-
+  2026-12-13 新登记（组合分级决策索引 #142，①核心推进，用户放行「按建议内容执行」）：
+  廓者《未名夜》2026-12-08 自 ai-dacao-write 拆出独立仓（旧工作区 write/廓者未名夜 已
+  git rm，不可写不可推；向它提交即推空）。正文 01–35 章 75,887 净字 + 12 份 SSOT +
+  素材库 74 张制式索引卡（2026-12-13 建库：00-总索引/01-模板/四架位 SJ5·QW13·LC16·SF40/
+  90-采集日志；正向循环＝先查库、缺卡才联网调研、调研即写卡入库）。每日 10:00 正文
+  日更自动化（每章必推、推空闸门；正文 UTF-8 with BOM）。version 0.35.0 取章数口径。
+  创作工作区无运行入口 ⇒ launch 为打开目录（同 ai-dacao-write 先例）；verify 用
+  git log --oneline -1（仓级审校依赖工具仓 ai-dacao-write 的 tools 与 methods junction，
+  不宜作 registry verify）。
+launch:
+  command: explorer .
+publish:
+  repo: siwpan98/ai-dacao-guozhe
+  branch: master
+verify:
+  command: git log --oneline -1
