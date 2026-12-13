@@ -252,20 +252,21 @@ def _tag_holds_bom(tag: str, bom: Path, allin: Path) -> tuple[bool, str]:
     return True, ""
 
 
-ABSORBED_PREFIX = Path("tnt-lang") / "absorbed"
+STUDIO_PREFIX = Path("tnt-lang") / "src" / "tntlang"
+STUDIO_NAMES = {"allin-governance": "gates", "cordis-py": "dse", "allin-PKM": "pkm", "SOP": "sop"}
 
 
 def _resolve_component(repos: Path, name: str) -> tuple[Path | None, bool]:
     """组件仓定位：(路径, 是否已被 tnt 吸收)。
 
-    2026-12-11：agent / govrule / allin-governance 已并入 tnt-lang/absorbed 并从发布区删除，
+    2026-12-12：六域已并入 tnt-lang/src/tntlang 并从发布区删除，
     它们不再有独立 .git 与 wheel 事实。吸收态只保留"版本文件"这一条可核判据，
     commit/tag 判据不适用（不是放宽，是对象变了）。
     """
     direct = repos / name
     if (direct / ".git").exists():
         return direct, False
-    absorbed = repos / ABSORBED_PREFIX / name
+    absorbed = repos / STUDIO_PREFIX / STUDIO_NAMES.get(name, name)
     if absorbed.is_dir():
         return absorbed, True
     return None, False
