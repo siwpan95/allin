@@ -1,11 +1,11 @@
 # Gitee 项目组合索引（siwpan98）
 
-> 本文件由 [`tools/build_portfolio.py`](tools/build_portfolio.py) 从 Gitee API 自动生成（生成于 2026-12-12），是**索引**而非源码镜像。
+> 本文件由 [`tools/build_portfolio.py`](tools/build_portfolio.py) 从 Gitee API 自动生成（生成于 2026-12-15），是**索引**而非源码镜像。
 > **治理原则：源码按需懒拉取**——只有开始具体开发某项目时，才 `git clone` 到本地 `/repos/<仓名>`；
 > 不预先克隆全量仓库。本索引随远端变化而过期，需刷新时重跑：`python tools/build_portfolio.py --apply`。
 > 简介列里的多段盘符路径已按铁律 5 机械去符盘（远端原文可能仍含盘符）。
 
-**共 62 个仓库**（公开 62 · 私有 0）。
+**共 64 个仓库**（公开 64 · 私有 0）。
 
 ## 全量清单（按仓库名排序）
 
@@ -22,6 +22,7 @@
 | [siwpan98/ai-dacao-methods](https://gitee.com/siwpan98/ai-dacao-methods.git) | — | 0 | 公开 | methods 能力域重组——创作方法论 cordis 应用(RAG + 链路 + 四域插件),从 ai-dacao 拆出 |
 | [siwpan98/ai-dacao-shushan](https://gitee.com/siwpan98/ai-dacao-shushan.git) | — | 0 | 公开 | 蜀山·凡人登天路漫漫 — 卷四润色稿与正文 |
 | [siwpan98/ai-dacao-write](https://gitee.com/siwpan98/ai-dacao-write.git) | — | 0 | 公开 | 《AI大操练》内容仓：小说正文/设定/审校报告 + 内容侧工具（PKM/检查器）。代码与方法论在主仓 ai-dacao。 |
+| [siwpan98/ai-dacao-yisheng](https://gitee.com/siwpan98/ai-dacao-yisheng.git) | — | 0 | 公开 | 《属于你的一生》历史奇幻长篇（罗马角斗士 452-1099；methods P13 立项测试载体） |
 | [siwpan/allin](https://gitee.com/siwpan/allin.git) | Python | 0 | 公开 | do it better than future |
 | [siwpan/an-engine](https://gitee.com/siwpan/an-engine.git) | Python | 0 | 公开 | 统一 Python 游戏引擎：ECS + 事件总线 + 世界模型 + 卡牌战斗 + AI 叙事 + 音频合成 + TRPG 规则内核 |
 | [siwpan/anatomy3d](https://gitee.com/siwpan/anatomy3d.git) | — | 0 | 公开 | 人体解剖 3D 教育查看器：开放数据（Z-Anatomy/BodyParts3D）+ 自研 pyglet 查看器，教学用途非临床 |
@@ -43,6 +44,7 @@
 | [siwpan/dwarf-scrolls](https://gitee.com/siwpan/dwarf-scrolls.git) | — | 0 | 公开 | dwarf_scrolls（自 game-collection 拆分） |
 | [siwpan/four-repo-env](https://gitee.com/siwpan/four-repo-env.git) | — | 0 | 公开 | 四仓协同开发虚拟机环境配置：Hyper-V Windows DevVM + Multipass Ubuntu parity |
 | [siwpan/game-prototypes](https://gitee.com/siwpan/game-prototypes.git) | — | 0 | 公开 | Tier③ 收敛归档仓：收纳薄原型/薄工具/薄游戏，保留 git 历史（archive/<repo> 分支） |
+| [siwpan98/ianua-fabulae](https://gitee.com/siwpan98/ianua-fabulae.git) | — | 0 | 公开 | 文字版博德之门 · D&D 5e SRD 中文 · dse-core + roleplayer 双引擎复刻 |
 | [siwpan/lab](https://gitee.com/siwpan/lab.git) | — | 0 | 公开 | /projects/lab — 多语言国际象棋引擎移植实验场 |
 | [siwpan/magic-tower](https://gitee.com/siwpan/magic-tower.git) | Python | 0 | 公开 | 手冲味道好 |
 | [siwpan/media-prototypes](https://gitee.com/siwpan/media-prototypes.git) | — | 0 | 公开 | Tier③ 收敛归档仓：收纳薄原型/薄工具/薄游戏，保留 git 历史（archive/<repo> 分支） |
